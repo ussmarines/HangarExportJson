@@ -1,5 +1,9 @@
 # Juliet interoperability contract — canonical format 2
 
+## 0.3.0 update — 2026-12-03
+
+The current local Juliet checkout now contains the native `HangarExportJson` importer. The legacy-parser rejection described below is historical. The extension adds a separate reviewed synchronization screen using Juliet's existing session, catalogue and own-hangar APIs; see [SYNCHRONISATION.md](SYNCHRONISATION.md). Producer format 2 and its diagnostics are unchanged. Synthetic extension tests do not establish the state of the deployed Juliet consumer or a live authenticated integration.
+
 ## Decision and current status
 
 Keep the existing canonical export and add a small **consumer-side adapter in Juliet**. No second export mode, legacy-array conversion, invented model code, network call or extension UI is required. The legacy array has no place for completeness, collection errors, unresolved entries or inclusion provenance. A separate sidecar would be easy to omit, so it is not the recommended contract.

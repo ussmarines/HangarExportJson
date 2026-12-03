@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-12-03
+
+- Add a French Juliet comparison page, opened from the toolbar or the new RSI synchronization button. Accept a fresh export directly or an existing format-2 JSON file.
+- Read the connected user's own hangar and the full active catalogue through an explicitly permitted Juliet tab. Compare quantities, exact variants, callsigns and included-vehicle provenance; keep game purchases separate.
+- Add missing matched instances after explicit report acknowledgment. Recheck account/catalogue/hangar, serialize synchronization across extension tabs, use CSRF and idempotency keys, stop on the first failure, and read back the result. Name differences, unmatched models and Juliet-only copies remain available for manual review; no automatic removal or rename.
+- Offer automatic comparison after each user-triggered export. No unattended collection or write. Store only this preference persistently and the latest report in session storage.
+- Package separate Manifest V3 Chrome 121+ and Firefox 142+ archives. Firefox uses an event page and optional built-in data-transmission consent; Chrome uses a service worker. No signing or store publication performed.
+- Audit corrections: validate every creation receipt and its final hangar readback, retain `application/problem+json` diagnostics, and lock controls while the optional host request is pending.
+- Add native Firefox/Chrome acceptance with unmodified packages, real permission approval/refusal, pagination, authenticated writes, partial failures, recovery, cross-tab locking, incoming-export interruption and timeout handling. Publish the audit and reproducible test instructions.
+
 ## 0.2.7 — 2026-11-01
 
 - Document a shared desktop WebExtension package for Firefox and Chromium browsers, with installation steps for Chrome, Edge, Opera, Opera GX, Brave and Vivaldi.

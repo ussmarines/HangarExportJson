@@ -3,3 +3,5 @@ output/
 .playwright-cli/
 *.zip
 *.xpi
+__pycache__/
+*.pyc

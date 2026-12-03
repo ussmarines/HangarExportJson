@@ -1,5 +1,39 @@
 # Validation and remaining work
 
+## Final native synchronization audit — 2026-12-03
+
+The initial qualification below is superseded by the [native audit](AUDIT-2026-12-03.md). The shipped Firefox 161.0.1 package passes 29 full-flow checks and the native Google Chrome 158.0.8127.88 package passes 26. Both additionally pass the targeted inconsistent-readback scenario (four Firefox checks / three Chrome checks, including loading and real consent prompts). All use unmodified manifests, fresh profiles, real browser permission approval/refusal and synthetic network responses. No existing profile, authentication cookie or production inventory is used.
+
+Audit fixes validate POST receipts and final readback, retain problem+json errors and serialize UI changes during host approval. Node tests pass (31); npm audit reports zero advisories. The original exporter runtime is unchanged. Current source/ZIP integrity and Mozilla manifest validation remain recorded in the audit. Live deployment/API acceptance on the owner's account, Mozilla signing and store distribution are separate from synthetic native tests and GitHub delivery.
+
+Reproduce the native flows after packaging:
+
+```powershell
+python -m pip install --target output/native-deps -r tests/requirements-native.txt
+npm run test:sync-native -- --browser firefox
+npm run test:sync-native -- --browser chrome
+npm run test:sync-native -- --browser all --scenario readback
+```
+
+Chrome's real permission dialog uses Windows UI Automation and requires an interactive desktop. Firefox uses its browser-chrome WebDriver context in a new headless test profile. The test-scoped `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS` variable is supplied only to that owned Firefox process. The Chrome debugging flag is confined to its fresh automation profile. Firefox network responses are supplied through BiDi; native Chrome uses Playwright interception while Selenium drives the same window. The fixture binds only to loopback, blocks external hosts and never forwards requests. No certificate exception or system security change is required.
+
+## Initial 0.3.0 local qualification — superseded by native audit above
+
+- `npm test`: 31 passing tests, including seven new synchronization tests. Cases cover multiplicity, exact-name priority, retained extras, game-purchase exclusion, included-child provenance, unknown/ambiguous/inactive models, variants, malformed and oversized reports, stale snapshots, account changes, pagination rejection, CSRF and idempotency headers.
+- `npm run test:browser`: the original 24 synthetic browser scenarios pass with the actual updated extension installed in Chromium 156.0.8078.4. Collection remains click-triggered and the local JSON download is retained.
+- The dedicated Chrome package also passes those 24 synthetic scenarios in native Google Chrome 158.0.8127.88, in an isolated automation profile. This validates package loading and export; the new synchronization workflow was exercised in Chromium as described below.
+- `npm run test:sync-browser`: Chromium loads a test copy of the extension with **only the mocked Juliet host pre-granted in the test manifest**. Runtime files are copied unchanged. Headless automation cannot accept the native optional-permission prompt; this is not evidence that the shipped prompt was clicked. The suite verifies comparison, no writes before acknowledgment, rejection of a changed snapshot, four sequential missing-instance additions, authenticated-header shape, final readback, repeat prevention, the RSI-to-worker-to-comparison transfer, acknowledgment reset and stopping at the first 403. Desktop and 390px screenshots are generated under `output/sync-browser/` and inspected; no page-level horizontal overflow.
+- `powershell -NoProfile -File scripts/package.ps1`: separate allowlisted Chrome and Firefox archives with root-level manifests and SHA-256 files. No live export or browser profile is packaged.
+- Mozilla `web-ext lint` against the dedicated Firefox build: **0 errors**, one existing `UNSAFE_VAR_ASSIGNMENT` warning at the inert `template.innerHTML` RSI parser. Firefox-specific manifest warnings are absent from this build. The parser boundary remains documented in [SECURITY.md](SECURITY.md).
+- The dedicated Firefox archive directory was successfully installed as a temporary add-on in native Firefox 161.0.1 via `web-ext run`, with a new disposable profile. The owned test browser was stopped afterward. This proves loading, not the complete synchronization flow or its native data-consent prompt.
+- Impeccable's mechanical UI detector returned an empty finding list for tracked changes. The new comparison page was also rendered and inspected directly.
+
+At this initial qualification, real browser permission prompts and Firefox synchronization had not yet been tested. The native audit above subsequently resolved those test gaps without using a real account. Remaining limits are the deployed API version, live account/RSI acceptance and Mozilla signing. Automatic mode still prepares comparisons only; it does not apply additions without acknowledgment.
+
+The final synchronization browser run additionally verifies automatic comparison after an ordinary JSON export and acknowledgment reset for a fresh export with identical content. It starts with a new isolated profile on each run to avoid cached extension workers and retained preferences. ZIP integrity checks verify the exact allowlist, current runtime bytes, browser-specific background/manifest fields, scoped permissions and both SHA-256 files.
+
+Historical evidence below concerns the named versions and does not replace these limits.
+
 ## Evidence recorded on 2026-10-31
 
 ### Authorized live RSI inspection

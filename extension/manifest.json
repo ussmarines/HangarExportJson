@@ -1,8 +1,16 @@
 {
   "manifest_version": 3,
   "name": "HangarExportJson",
-  "version": "0.2.7",
-  "description": "Export RSI hangar vehicle candidates locally, with explicit uncertainty reporting.",
+  "version": "0.3.0",
+  "description": "Export RSI vehicles as JSON, compare with Juliet and synchronize missing hangar entries after review.",
+  "permissions": ["storage", "scripting"],
+  "optional_host_permissions": ["https://juliet.sibylla.fr/*"],
+  "action": { "default_title": "Comparer mon hangar avec Juliet" },
+  "background": {
+    "scripts": ["sync-core.js", "background.js"],
+    "service_worker": "background.js"
+  },
+  "minimum_chrome_version": "121",
   "content_scripts": [
     {
       "matches": [
@@ -21,10 +29,14 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "hangarexportjson@ussmarines",
-      "strict_min_version": "140.0",
+      "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": [
           "none"
+        ],
+        "optional": [
+          "websiteContent",
+          "personallyIdentifyingInfo"
         ]
       }
     }

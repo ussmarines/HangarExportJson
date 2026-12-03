@@ -1,24 +1,25 @@
 # HangarExportJson
 
-**[Download the add-on](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.2.7) · [Support this project on PayPal](https://www.paypal.com/paypalme/ussmarinesdot) · [Français](README.fr.md)**
+**[Download version 0.3.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) · [Support this project on PayPal](https://www.paypal.com/paypalme/ussmarinesdot) · [Français](README.fr.md)**
 
-Export RSI hangar vehicle candidates to a local JSON file. A small Manifest V3 extension with no runtime dependencies, targeting desktop Firefox, Chrome, Edge, Opera, Opera GX, Brave and Vivaldi. See [browser compatibility and evidence](docs/BROWSERS.md).
+Export RSI hangar vehicles as JSON, compare them with your Juliet hangar and add missing instances after review. No runtime dependencies. Targets Firefox 142+ and Chrome 121+; other desktop Chromium browsers remain compatibility targets. [Browser evidence](docs/BROWSERS.md).
 
-**Status: experimental, with explicit incomplete-result reporting.** Current RSI markup was inspected on an authorized real hangar, and the installed extension passed synthetic Chromium browser checks. The user confirmed a real-account Firefox export. Chrome and Edge have synthetic extension checks; Opera, Opera GX, Brave and Vivaldi are intended compatible targets not executed here. Every export is marked `complete: false`; do not treat it as an authoritative inventory.
+**Juliet synchronization:** click **Synchroniser avec Juliet** in RSI, or open the extension to select an existing format-2 file. Grant optional site access to discover your connected Juliet tab. Compare quantities, unknown models, name differences and Juliet-only possessions. Automatic mode opens a comparison after each export; additions still require explicit review. [Usage guide (French)](docs/SYNCHRONISATION.md).
 
-[French README](README.fr.md) · [JSON format](docs/FORMAT.md) · [Included vehicles](docs/INCLUDED_VEHICLES.md) · [Security and privacy](docs/SECURITY.md) · [Code review](docs/CODE_REVIEW.md) · [Validation and remaining work](docs/VALIDATION.md)
+**Experimental inventory: all exports report `complete: false`.** Missing export rows never trigger automatic deletion. Native Firefox 161 and Chrome 158 synchronization tests use real permission prompts and entirely synthetic inventories. Live-account acceptance remains a separate step. [Audit and results (French)](docs/AUDIT-2026-12-03.md).
 
-## Quick installation
+## Installation
 
-**“Manifest file is missing or unreadable”:** the selected directory must contain `manifest.json` directly. With the old 0.2.4 source archive, open `HangarExportJson-0.2.4` and select its **extension** subfolder. Click **Retry** and choose that subfolder.
+Download and extract your browser's archive:
 
-To build a directly loadable archive locally, run `powershell -File scripts/package.ps1` from this repository. Extract `output/installable/HangarExportJson-0.2.7.zip` and load the extracted directory itself: its manifest is at the root. The published ZIP uses the same layout.
+- [Chrome and Chromium browsers — ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.3.0/HangarExportJson-0.3.0-chrome.zip)
+- [Firefox — ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.3.0/HangarExportJson-0.3.0-firefox.zip)
 
-[Download HangarExportJson 0.2.7](https://github.com/ussmarines/HangarExportJson/releases/download/v0.2.7/HangarExportJson-0.2.7.zip), then extract it. The [release page](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.2.7) also provides a SHA-256 checksum. No build, npm installation or additional account is required. Select the extracted folder containing **manifest.json** directly. Your normal RSI login is needed to read your hangar.
+Load the extracted directory containing `manifest.json` directly, then reload RSI. No build or npm installation is needed. The [release page](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) includes SHA-256 files. Distribution is experimental and manual; no signed XPI or store listing is supplied.
 
-The release is an experimental prerelease for manual installation, not a signed store add-on. For GitHub **Code → Download ZIP** source downloads, select the `extension` subfolder instead.
+Build from source with `powershell -NoProfile -File scripts/package.ps1`. Both archives are written under `output/installable/`; verify them with `python scripts/verify-package.py`. With **Code → Download ZIP**, the development directory is `extension`; dedicated browser archives are recommended.
 
-See the [release guide](docs/RELEASES.md) for archive contents, checksum verification and updating an existing installation. Version 0.2.7 adds browser compatibility guidance and Chrome/Edge checks; collection and summary behavior are unchanged.
+**“Manifest file is missing or unreadable”:** select the extracted directory containing `manifest.json`, not a parent directory or repository root. See the [release guide](docs/RELEASES.md) for updates.
 
 ### Chrome
 
@@ -45,7 +46,7 @@ Opera uses the shared Chromium manifest and code. Actual Opera loading has not y
 3. Choose `manifest.json` in the extracted folder.
 4. Open or reload [My Hangar](https://robertsspaceindustries.com/account/pledges). If Firefox requests site access, grant it for this site only.
 
-**This installation is temporary and ends when Firefox restarts.** Persistent installation in standard Firefox requires a Mozilla-signed extension, either listed on AMO or signed for self-distribution. This project does not yet provide a signed XPI or store listing. Do not disable browser security protections. Firefox 140+ is declared. The user confirmed a working installation without supplying an exact browser version.
+**This installation is temporary and ends when Firefox restarts.** Persistent installation in standard Firefox requires a Mozilla-signed extension, either listed on AMO or signed for self-distribution. No signed XPI or store listing is supplied. Local 0.3.0 declares Firefox 142+ for its optional transmission consent; the earlier user-confirmed export concerned 0.2.x.
 
 ### Edge, Brave and Vivaldi
 
@@ -61,21 +62,21 @@ The collector starts from page 1 without the current page's filters and uses the
 
 ## Scope and privacy
 
-Only the HTTPS RSI hangar path, with or without the observed `/en` prefix, is used. Exact static content-script matches are the entire permission surface; a runtime path check also excludes unrelated pages. No cookies, storage, downloads, tabs, background-worker or broad host permissions are requested. The script uses ordinary authenticated same-origin GET requests; it never extracts session secrets or changes the account. No permanent polling or retries occur; see the [collection limits](docs/SECURITY.md).
+The RSI collector stays restricted to the HTTPS hangar paths and authenticated same-origin GET requests. It never changes the RSI account. Version 0.3.0 adds `storage`, `scripting`, a browser-specific background context and optional host access only to `https://juliet.sibylla.fr`. No cookie API, broad host access, intermediary server, polling or automatic retry is used. See [security](docs/SECURITY.md).
 
-No server, analytics, third-party requests, remote code, project update mechanism or Juliet integration. Fleet fields are limited to model, manufacturer, category, quantity, names and source/parent references. Purchase IDs, prices, payment details, account identity and purchase dates are not selected or exported. Names and labels remain untrusted page data; inspect a file before sharing it.
+No analytics or remote code. Synchronization transmits only matched model IDs and callsigns to your own Juliet hangar after review, using the existing Juliet tab's session. Exported fleet fields remain limited to model, manufacturer, category, quantity, names and source/parent references. Purchase IDs, prices, payment details, account identity and purchase dates are not exported. Review names before sharing or synchronizing them.
 
 Direct ship and ground-vehicle candidates require supported item labels. Variants remain distinct; quantities are not guessed from titles. Unapplied upgrades, paints and equipment never become ships based on a title alone. The observed upgraded pack supplies its current model through included contents. General completeness across all RSI representations is **not qualified** yet.
 
 ## Included vehicles, without temporary loaners
 
-Version 0.2.7 exports JSON format **2**, including four officially documented secondary models: **85X** with the 890 Jump, **Skylark** with the Constellation Mk V Centaurus, and **C8X Pisces Expedition + Ursa** with the Carrack Expedition C8X variant. Exact current parent/manufacturer matches trigger a local, dated rule table; no extra web request occurs. [Rules and official sources](docs/INCLUDED_VEHICLES.md).
+Version 0.3.0 exports JSON format **2**, including four officially documented secondary models: **85X** with the 890 Jump, **Skylark** with the Constellation Mk V Centaurus, and **C8X Pisces Expedition + Ursa** with the Carrack Expedition C8X variant. Exact current parent/manufacturer matches trigger a local, dated rule table; no extra web request occurs. [Rules and official sources](docs/INCLUDED_VEHICLES.md).
 
 Each instance identifies `source: "pledge"` or `source: "included"`. Included instances list their parents in `includedWith`. Multiple parents do not multiply a secondary allocation under the current RSI rule; independently pledged copies remain separate. Ambiguous same-pledge overlaps are reported rather than silently counted twice. Temporary replacement and Arena Commander loaners are never inferred. The rule table covers only these parents and always declares that limited coverage.
 
 ## Development
 
-Since 0.2.2, the distribution includes the [native format-2 Juliet consumer contract](docs/JULIET_CONTRACT.md) and its [synthetic fixture](contracts/juliet-v2.synthetic.json). A consumer adapter must preserve incomplete-result diagnostics and require acknowledgment before import. The last inspected legacy Juliet parser rejected this object; integration with a newer consumer has not been verified here. No lossy legacy-array export mode has been added. Runtime export behavior is unchanged from 0.2.1.
+The [native format-2 Juliet contract](docs/JULIET_CONTRACT.md) and [synthetic fixture](contracts/juliet-v2.synthetic.json) remain available. The local Juliet checkout inspected for 0.3.0 now includes a native importer; synchronization targets its existing session, catalogue and own-hangar APIs. This does not establish which version is deployed. Collection diagnostics remain visible and require acknowledgment before additions.
 
 Requires Node.js 22+ for tests only; the installed extension has no dependencies. Playwright is a development-only dependency for actual browser checks.
 
@@ -95,7 +96,7 @@ If you find HangarExportJson useful, you can [make an optional donation through 
 
 ## Uninstall
 
-Open your browser's extensions manager and remove HangarExportJson. Remove downloaded JSON files separately if desired. The extension stores no persistent data. For an unpacked install, remove it before deleting its source directory.
+Open your browser's extensions manager and remove HangarExportJson. Remove downloaded JSON files separately if desired. Only the automatic-comparison preference is stored persistently; the latest report uses session storage. For an unpacked install, remove it before deleting its source directory.
 
 ## Browser references
 

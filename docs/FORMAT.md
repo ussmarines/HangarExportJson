@@ -1,14 +1,14 @@
 # JSON format — version 2
 
-The format is independent of Juliet and every other importer. No compatibility with Juliet has been tested.
+The format is independent of Juliet and every other importer. Version 0.3.0 adds a separately tested synchronization adapter against synthetic Juliet responses; live authenticated compatibility remains unverified.
 
-The [Juliet consumer contract](JULIET_CONTRACT.md) describes a native format-2 adapter and provides a shared synthetic fixture. The last inspected legacy-array parser rejected this object; this repository has not validated integration with a newer Juliet adapter. This is an implementation contract, not an integration-success claim.
+The [Juliet consumer contract](JULIET_CONTRACT.md) provides a shared synthetic fixture. The local Juliet checkout inspected for 0.3.0 now accepts this format. Its deployed version has not been verified. See the [synchronization guide](SYNCHRONISATION.md).
 
 | Field            | Meaning                                                                                       |
 | ---------------- | --------------------------------------------------------------------------------------------- |
 | `format`         | Exactly `HangarExportJson`.                                                                   |
 | `version`        | Integer `2`. Consumers must reject unsupported versions.                                      |
-| `complete`       | Always `false` in 0.2.4. Finishing pagination does not establish a fully qualified inventory. |
+| `complete`       | Always `false`, including 0.3.0. Finishing pagination does not establish a fully qualified inventory. |
 | `inclusionRules` | Local rule revision, public source URL and quantity policy. No runtime catalogue fetch.       |
 | `fleet`          | Groups of directly observed vehicle candidates and supported included craft.                  |
 | `unresolved`     | Entries or items that cannot safely be interpreted.                                           |

@@ -1,11 +1,13 @@
 {
   "name": "hangarexportjson",
-  "version": "0.2.7",
+  "version": "0.3.0",
   "private": true,
-  "description": "Local-only RSI fleet export",
+  "description": "RSI fleet JSON export and reviewed Juliet hangar synchronization",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
-    "test:browser": "node tests/browser.cjs"
+    "test:browser": "node tests/browser.cjs",
+    "test:sync-browser": "node tests/sync-browser.cjs",
+    "test:sync-native": "python tests/native_sync.py"
   },
   "devDependencies": {
     "playwright": "^1.64.1"

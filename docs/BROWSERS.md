@@ -1,6 +1,14 @@
-# Browser compatibility — 0.2.7
+# Browser compatibility — 0.3.0
 
-One desktop WebExtension ZIP is shared by Firefox and Chromium browsers. It uses Manifest V3, static RSI-only content scripts and standard DOM/fetch/download APIs; no browser-specific runtime API, background service worker or remote code is used. Firefox-specific manifest settings are ignored by Chrome ([MDN](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings)).
+Version 0.3.0 builds two Manifest V3 archives with identical runtime scripts and browser-specific manifests. Chrome 121+ uses `background.service_worker`; Firefox 142+ uses `background.scripts` and optional built-in data-transmission consent. The source manifest includes both background entries for development; the packaging script removes the irrelevant entry for each browser. This follows the documented [cross-browser background fallback](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background).
+
+Build with `powershell -NoProfile -File scripts/package.ps1`. The Chrome archive also targets desktop Chromium derivatives. The Firefox archive has no Chrome-only manifest fields; the Chrome archive has no Gecko-only fields. Runtime access to Juliet is optional and limited to `https://juliet.sibylla.fr/*`; there is no `<all_urls>` permission. See [the synchronization guide](SYNCHRONISATION.md).
+
+Current native synchronization evidence on Windows: **Firefox 161.0.1: 29 full-flow checks; Chrome 158.0.8127.88: 26 full-flow checks.** Both dedicated packages keep their shipped manifests unchanged. Optional site permissions are approved and denied through the real browser prompts; Firefox's optional data consent is also tested in both directions. Each browser additionally rejects a final hangar readback that disagrees with the saved receipts. HTTPS application responses are synthetic and provided through browser network interception; no real-account session or production write is used. See [audit and exact evidence](AUDIT-2026-12-03.md). Earlier Chrome/Edge/Firefox evidence below belongs to 0.2.x.
+
+## Historical 0.2.7 evidence
+
+The following table and download examples describe the previously published package. They do not establish native synchronization support for 0.3.0 in every browser.
 
 ## Evidence and installation
 

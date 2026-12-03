@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Synchroniser avec Juliet · HangarExportJson</title><link rel="stylesheet" href="sync.css"></head>
+<body><main>
+  <header><p>HangarExportJson</p><h1>Synchroniser avec Juliet</h1><p>Comparez votre export RSI avec votre hangar Juliet, puis ajoutez les exemplaires manquants.</p></header>
+  <section aria-labelledby="source-title"><h2 id="source-title">Votre hangar RSI</h2>
+    <p>Exportez depuis le hangar RSI avec « Synchroniser avec Juliet », ou choisissez un fichier JSON existant.</p>
+    <label for="file">Fichier HangarExportJson (format 2, 2 Mio maximum)</label><input id="file" type="file" accept=".json,application/json">
+    <p id="source">Aucun export chargé.</p>
+    <label class="check"><input id="automatic" type="checkbox"> Ouvrir automatiquement la comparaison après chaque export RSI</label>
+    <p class="muted">La collecte démarre à votre clic dans RSI. Le dernier export reste en mémoire jusqu’à la fermeture du navigateur.</p>
+  </section>
+  <section aria-labelledby="juliet-title"><h2 id="juliet-title">Votre compte Juliet</h2>
+    <p>Gardez Juliet ouvert et connecté dans ce navigateur. L’accès à ce site sera demandé uniquement à la connexion.</p>
+    <button id="connect">Détecter mon onglet Juliet</button>
+    <label for="tab">Onglet Juliet à utiliser</label><select id="tab" disabled><option value="">Connectez Juliet pour afficher les onglets</option></select>
+    <button id="compare" disabled>Comparer les hangars</button>
+  </section>
+  <p id="status" role="status" aria-live="polite">Prêt à comparer.</p>
+  <section id="review" hidden aria-labelledby="review-title"><h2 id="review-title">Résultat de la comparaison</h2>
+    <p id="identity"></p><p id="summary"></p>
+    <p>Les véhicules achetés en jeu restent hors comparaison. Un écart de nom demande une vérification dans Juliet. Les véhicules absents de l’export ne sont jamais supprimés automatiquement.</p>
+    <details><summary>Diagnostics de la collecte RSI</summary><pre id="diagnostics"></pre></details>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Exemplaires RSI et correspondances Juliet, tableau défilant"><table><caption>Exemplaires RSI et correspondances Juliet</caption><thead><tr><th scope="col">Modèle</th><th scope="col">Nom</th><th scope="col">Origine RSI</th><th scope="col">Comparaison</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <details id="extras"><summary id="extras-title"></summary><ul id="extra-rows"></ul></details>
+    <label class="check"><input id="ack" type="checkbox"> J’ai vérifié les modèles et les diagnostics ; j’accepte l’ajout des seuls exemplaires manquants de cet export potentiellement incomplet.</label>
+    <button id="apply" disabled>Synchroniser les exemplaires manquants</button>
+  </section>
+</main><script src="sync-core.js"></script><script src="juliet-client.js"></script><script src="sync.js"></script></body></html>

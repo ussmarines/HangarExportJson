@@ -1,6 +1,16 @@
 # Downloading and updating releases
 
-Current package: **0.2.7**, experimental prerelease dated **2026-11-01** (Europe/Paris). [Release page](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.2.7) · [ZIP download](https://github.com/ussmarines/HangarExportJson/releases/download/v0.2.7/HangarExportJson-0.2.7.zip).
+## 0.3.0
+
+Download the dedicated [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.3.0/HangarExportJson-0.3.0-chrome.zip) or [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.3.0/HangarExportJson-0.3.0-firefox.zip), then extract and load its root directory. Firefox requires 142+, Chrome 121+. The [GitHub prerelease](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) includes SHA-256 files. Signing and browser-store publication are separate and have not been performed.
+
+Run `powershell -NoProfile -File scripts/package.ps1` to reproduce both archives under `output/installable/`, then `python scripts/verify-package.py` to verify their allowlist, current source bytes, browser manifests and checksums.
+
+The allowlist contains `manifest.json`, `core.js`, `content.js`, `sync-core.js`, `juliet-client.js`, `background.js`, `sync.html`, `sync.css`, `sync.js` and `LICENSE`. Both archives carry the same scripts; the Chrome manifest uses a service worker, while the Firefox manifest uses event-page scripts and declares optional data-transmission consent. The packager archives only these listed files, even when its staging directory already exists. See [synchronization](SYNCHRONISATION.md) and [validation](VALIDATION.md).
+
+## Previously published 0.2.7
+
+Previous package: **0.2.7**, experimental prerelease dated **2026-11-01** (Europe/Paris). [Release page](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.2.7) · [ZIP download](https://github.com/ussmarines/HangarExportJson/releases/download/v0.2.7/HangarExportJson-0.2.7.zip). The remaining archived instructions describe the code at that tag; the current packaging command creates the dedicated 0.3.0 archives described above.
 
 ## Contents and installation
 

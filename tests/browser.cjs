@@ -11,10 +11,11 @@ const api = require('../extension/core.js');
   const output = path.resolve(channel === 'chromium' ? 'output/playwright' : `output/playwright-${channel}`);
   await fs.mkdir(output, { recursive: true });
   const extension = path.resolve(process.env.HANGAR_EXTENSION_PATH || 'extension');
+  const profile = await fs.mkdtemp(path.join(output, 'synthetic-profile-'));
   let browser;
   let context;
   if (channel === 'chromium') {
-    context = await chromium.launchPersistentContext(path.join(output, 'synthetic-profile'), {
+    context = await chromium.launchPersistentContext(profile, {
       channel,
       headless: true,
       acceptDownloads: true,
@@ -22,7 +23,7 @@ const api = require('../extension/core.js');
     });
   } else {
     // CDP loading is restricted to this fresh automation browser, never a user profile.
-    context = await chromium.launchPersistentContext(path.join(output, 'synthetic-profile'), {
+    context = await chromium.launchPersistentContext(profile, {
       channel, headless: true, acceptDownloads: true,
       ignoreDefaultArgs: ['--disable-extensions'],
       args: ['--enable-unsafe-extension-debugging'],

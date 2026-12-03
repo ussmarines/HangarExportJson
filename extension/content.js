@@ -16,22 +16,27 @@
   panel.setAttribute('aria-label', 'HangarExportJson');
   const button = document.createElement('button');
   button.textContent = 'Export my fleet as JSON';
+  const sync = document.createElement('button');
+  sync.textContent = 'Synchroniser avec Juliet';
   const cancel = document.createElement('button');
   cancel.textContent = 'Cancel';
   cancel.hidden = true;
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
   status.textContent = 'Ready to export your vehicles as JSON.';
-  panel.append(button, cancel, status);
+  panel.append(button, sync, cancel, status);
   shadow.append(style, panel);
   document.body.append(host);
   let controller;
   cancel.onclick = () => controller?.abort();
-  button.onclick = async () => {
+  button.onclick = () => run(false);
+  sync.onclick = () => run(true);
+  async function run(openSync) {
     if (controller) return;
     controller = new AbortController();
     const { signal } = controller;
     button.disabled = true;
+    sync.disabled = true;
     cancel.hidden = false;
     let totalBytes = 0;
     const start = Date.now();
@@ -109,6 +114,14 @@
         },
       });
       signal.throwIfAborted();
+      if (openSync) {
+        const ext = globalThis.browser || globalThis.chrome;
+        const reply = await ext.runtime.sendMessage({ type: 'HANGAR_EXPORT_READY', report: output, open: true });
+        status.textContent = reply?.ok
+          ? 'Export prêt. Vérifiez la comparaison dans l’onglet de synchronisation Juliet.'
+          : 'Export non transféré (limite : 1 000 exemplaires / 2 Mio). Utilisez l’export JSON et l’importeur Juliet.';
+        return;
+      }
       const blob = new Blob([JSON.stringify(output, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -127,6 +140,10 @@
         : count === 0
           ? '0 vehicles exported to JSON. No vehicles could be confirmed. Download requested.'
           : `${summary} Download requested.`;
+      try {
+        const ext = globalThis.browser || globalThis.chrome;
+        await ext.runtime.sendMessage({ type: 'HANGAR_EXPORT_READY', report: output });
+      } catch { /* The local download remains usable if synchronization is unavailable. */ }
     } catch (error) {
       status.textContent = signal.aborted
         ? signal.reason === 'TIME_LIMIT'
@@ -137,7 +154,8 @@
       clearTimeout(overallTimer);
       controller = null;
       button.disabled = false;
+      sync.disabled = false;
       cancel.hidden = true;
     }
-  };
+  }
 })();
