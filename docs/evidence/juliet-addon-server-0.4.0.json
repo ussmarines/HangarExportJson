@@ -1,0 +1,160 @@
+{
+  "status": "PASS_TARGETED",
+  "environment": {
+    "node": "24.21.0",
+    "php": "8.4.27",
+    "mysql": "8.4.11",
+    "os": "Windows native",
+    "tls": "verified owned loopback"
+  },
+  "receipt": ".local/mysql84-owned-BWEZc2/result.json",
+  "selectedDomains": [
+    "addon_hangar.php",
+    "catalog.php",
+    "fleet.php",
+    "hangars.php",
+    "identity_admin.php",
+    "tenure.php"
+  ],
+  "executed": {
+    "foundations": 5,
+    "domains": 6,
+    "passed": 11,
+    "failed": 0
+  },
+  "inventoryOnly": 138,
+  "sourceStable": true,
+  "sourceBeforeSha256": "9c456cde9dee18f5000641a249141b6a455a887ee8ddd3f93c86c318399ff1fe",
+  "sourceAfterSha256": "9c456cde9dee18f5000641a249141b6a455a887ee8ddd3f93c86c318399ff1fe",
+  "stopped": true,
+  "shutdownStatus": 0,
+  "serverExitStatus": 0,
+  "proof": {
+    "status": "PASS",
+    "transport": "Application + RuntimeFactory router, synthetic HTTP requests + real SQL session",
+    "checks": [
+      {
+        "case": "anonymous catalogue",
+        "status": 401,
+        "code": "AUTH_REQUIRED",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "anonymous addition",
+        "status": 401,
+        "code": "AUTH_REQUIRED",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "unverified GET /api/v1/catalog/models",
+        "status": 403,
+        "code": "RSI_VERIFICATION_REQUIRED",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "unverified GET /api/v1/hangar/me",
+        "status": 403,
+        "code": "RSI_VERIFICATION_REQUIRED",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "unverified POST /api/v1/hangar/me",
+        "status": 403,
+        "code": "RSI_VERIFICATION_REQUIRED",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "ordinary assisted addition",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "invalid CSRF",
+        "status": 403,
+        "code": "CSRF_INVALID",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "hangars withdrawn after comparison",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "hangars withdrawn before committed replay",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "catalog withdrawn after comparison",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "catalog withdrawn before committed replay",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "rsi withdrawn after comparison",
+        "status": 403,
+        "code": "RSI_VERIFICATION_REQUIRED",
+        "businessEffectsAdded": 0
+      },
+      {
+        "case": "rsi withdrawn before committed replay",
+        "status": 403,
+        "code": "RSI_VERIFICATION_REQUIRED",
+        "businessEffectsAdded": 0
+      }
+    ],
+    "authorizedUniqueAdditions": 3,
+    "completedReplays": 3,
+    "businessCounts": {
+      "possessions": 3,
+      "audits": 3,
+      "receipts": 3
+    },
+    "realProviderCalls": 0,
+    "requestGateResets": 0
+  },
+  "sourceHashes": [
+    {
+      "path": "apps/php/tests/MysqlFixtures.php",
+      "sha256": "49b11e453d79363a6da6d7ee63dd4cfb1814057e642da9b750b8f69f54ca70cd"
+    },
+    {
+      "path": "apps/php/tests/domain/addon_hangar.php",
+      "sha256": "356e4cd2396a0f4e798c234b84f685111cc589e7a1238c71eb8ca34aeb284d66"
+    },
+    {
+      "path": "apps/php/tests/domain/catalog.php",
+      "sha256": "3466a2f5d895fad33874663df6f102820f1eac800bbd957f5bde2519721b3de9"
+    },
+    {
+      "path": "apps/php/tests/domain/fleet.php",
+      "sha256": "1d5bdad5dedc1fcc1f7cbce26f0372c6195bd0a41c9248828bd3e9b72dc7b952"
+    },
+    {
+      "path": "apps/php/tests/domain/hangars.php",
+      "sha256": "937f8477c95f85d9764869868b09ce7c232a64ea5ca538250e4cd8a5b3378657"
+    },
+    {
+      "path": "apps/php/tests/domain/identity_admin.php",
+      "sha256": "dd64b9da2b937001c2085d9ffa51ae86923dc504b7232c0c1b328edcaed350ff"
+    },
+    {
+      "path": "apps/php/tests/domain/tenure.php",
+      "sha256": "92fb980ec551fd669745caa7d17f29e46626228ab824f89cffea360f1a4fe590"
+    }
+  ],
+  "limits": [
+    "Synthetic HTTP requests through Application and the real composed router, not a listening browser endpoint",
+    "No real OAuth, Discord, extension archive, production DNS/TLS or production operation",
+    "Other domain suites are not qualified by the 138-file inventory"
+  ]
+}

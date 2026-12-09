@@ -1,5 +1,9 @@
 # Juliet interoperability contract — canonical format 2
 
+## 0.4.0 access contract — 2026-12-09
+
+Public JSON export remains independent of Juliet. The bridge requires an authenticated account, `catalog.read`, `hangars.read`, `hangars.write.own`, enabled `catalog`/`hangars` modules, and mandatory boolean `rsiVerified: true`. Missing/nonboolean verification is an invalid session; false requires RSI verification. Older deployments without this field are not declared compatible. The strictly checked web tab calls only the fixed separate API origin with credentialed CORS and browser-managed cookies. Access is checked before inventory reads, after snapshot reads and before each addition; the server remains the authority. This was coordinated with Juliet’s agent against its new PHP session contract, whose production delivery remains separate. See [synchronization](SYNCHRONISATION.md), [error codes](ERRORS.md) and [validation limits](VALIDATION.md).
+
 ## 0.3.0 update — 2026-12-03
 
 The current local Juliet checkout now contains the native `HangarExportJson` importer. The legacy-parser rejection described below is historical. The extension adds a separate reviewed synchronization screen using Juliet's existing session, catalogue and own-hangar APIs; see [SYNCHRONISATION.md](SYNCHRONISATION.md). Producer format 2 and its diagnostics are unchanged. Synthetic extension tests do not establish the state of the deployed Juliet consumer or a live authenticated integration.

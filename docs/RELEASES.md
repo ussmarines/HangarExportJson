@@ -1,5 +1,15 @@
 # Downloading and updating releases
 
+## Local 0.4.0 public candidate
+
+The owner-selected delivery is now an unsigned manual test build. [Firefox/Chrome ZIPs in the repository](../deliverables/0.4.0/README.md) and the [test guide](../TESTING.md) are available before any official 0.4.0 release. Signing, store submission and official release remain deferred until the owner's test acceptance.
+
+The source version is 0.4.0. No tag, GitHub release, signed XPI or browser-store publication is created by this preparation. Existing 0.3.0 download links still refer to that older version.
+
+Build with `powershell -NoProfile -File scripts/package.ps1` and verify with `python scripts/verify-package.py`. The output is `output/installable/HangarExportJson-0.4.0-{chrome,firefox}.zip` with SHA-256 files; it additionally includes `errors.js` and six PNG icon sizes. Load the extracted browser-specific directory for local acceptance.
+
+The [publication dossier](publication/README.md) contains original icons, synthetic screenshots, promotional artwork, French/English listing text, reviewer instructions, permission disclosures and release notes. The [privacy policy](../PRIVACY.md) must become publicly accessible before submission. `python scripts/build-publication.py` creates the source archive, a local submission bundle and a manifest with exact source/artifact hashes. Firefox signing, store review and authenticated acceptance against the deployed Juliet version remain separate steps. JSON inventory still reports `complete: false`; synchronization adds reviewed missing instances only. See [access and error behavior](ERRORS.md) and [validation](VALIDATION.md).
+
 ## 0.3.0
 
 Download the dedicated [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.3.0/HangarExportJson-0.3.0-chrome.zip) or [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.3.0/HangarExportJson-0.3.0-firefox.zip), then extract and load its root directory. Firefox requires 142+, Chrome 121+. The [GitHub prerelease](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) includes SHA-256 files. Signing and browser-store publication are separate and have not been performed.

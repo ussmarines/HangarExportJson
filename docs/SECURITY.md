@@ -1,5 +1,11 @@
 # Security and privacy
 
+## Public candidate 0.4.0
+
+JSON download requires no Juliet access. Synchronization denies sessions without catalog/hangar read permissions, own-hangar write permission or enabled catalog/hangar modules, before any inventory read. Missing session contract fields and explicit negative RSI verification also block access. Authorization is checked again after snapshot reads and before each addition; failures discard the reviewed plan. These checks complement the server’s per-request authority and cannot grant access.
+
+Errors use a fixed local catalog with stable codes, families and recovery text. Raw exception messages, HTML and server messages are never displayed as connection errors. Only uppercase server codes of at most 80 characters may be preserved separately. No new diagnostic persistence or telemetry is added. Explicit HTTP refusals differ from writes whose outcome is uncertain; neither is retried automatically. See [error reference](ERRORS.md).
+
 ## Trust boundaries
 
 The extension uses Manifest V3 with a static RSI content script, a local comparison page, and a background service worker (Chrome) or event page (Firefox). It has no backend, runtime dependency, telemetry, remote code or project update URL. Playwright is development-only and is not part of the installed extension. Version 0.3.0 can read Juliet and add reviewed missing possessions using the existing authenticated Juliet tab.
@@ -20,7 +26,7 @@ There are no purchases, POST requests, upgrade applications, gifts, exchanges, r
 
 ## Juliet synchronization boundary
 
-Juliet reads and writes execute in the isolated world of the chosen tab with ordinary same-origin session authentication and rejected redirects. The origin is checked on every injected call. No authentication cookie is read. Each addition obtains a current session, verifies its account ID and `hangars.write.own` capability, and sends the current CSRF token plus a fresh idempotency key. Tokens never leave this tab context for extension storage. The server remains the authority for authentication and permissions.
+Juliet reads and writes execute in the isolated world of the strictly checked `https://juliet.sibylla.fr` tab. The closed mapping targets only `https://api.juliet.sibylla.fr`, with `credentials: include`, CORS and rejected redirects. The ordinary browser sends the API’s host-only session cookie; the extension never reads it. There is no arbitrary origin, web-origin fallback or CORS relaxation. Each addition obtains a current session, verifies account and access, and sends the current CSRF token plus a fresh idempotency key. Tokens never leave this tab context for extension storage. The server remains the authority for authentication, CORS and permissions. Earlier same-origin mocks did not cover this deployment boundary.
 
 Only session, model catalogue and own-hangar GETs, and own-hangar POSTs, are used. Pages are sequential and bounded at 10,000 rows per resource; missing, repeated or changing totals are rejected. Responses are streamed with a 5 MiB cap and 15-second timeout. Reports are restricted to 2 MiB and 1,000 instances, and validated against consumer name limits. No diagnostics, parent references, raw JSON or account identity are included in possession-write bodies.
 

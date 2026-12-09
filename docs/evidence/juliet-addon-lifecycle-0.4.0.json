@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "stopped": true,
+  "shutdownStatus": 0,
+  "serverExitStatus": 0,
+  "sourceStable": true,
+  "sourceBeforeSha256": "3963436d1d3038527837a278f0da9a234989459dfb0d61cd0b042393d8cfebc5",
+  "sourceAfterSha256": "3963436d1d3038527837a278f0da9a234989459dfb0d61cd0b042393d8cfebc5",
+  "receipt": "Juliet .local/mysql84-owned-SBRNpo/result.json",
+  "scope": "Targeted lifecycle and two-browser transport requalification; original first parent remains FAIL"
+}

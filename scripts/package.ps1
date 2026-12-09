@@ -4,7 +4,8 @@ $manifestPath = Join-Path $projectRoot 'extension/manifest.json'
 $sourceManifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
 $releaseRoot = Join-Path $projectRoot 'output/installable'
 # Explicit allowlist: never ship profiles, exports, dependencies or old build files.
-$extensionFiles = @('core.js', 'content.js', 'sync-core.js', 'juliet-client.js', 'background.js', 'sync.html', 'sync.css', 'sync.js')
+$extensionFiles = @('errors.js', 'core.js', 'content.js', 'sync-core.js', 'juliet-client.js', 'background.js', 'sync.html', 'sync.css', 'sync.js')
+$iconFiles = @('16', '32', '48', '64', '96', '128') | ForEach-Object { "icons/icon-$_.png" }
 foreach ($browserTarget in @('chrome', 'firefox')) {
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
     if ($browserTarget -eq 'chrome') {
@@ -20,10 +21,27 @@ foreach ($browserTarget in @('chrome', 'firefox')) {
     foreach ($name in $extensionFiles) {
         Copy-Item -LiteralPath (Join-Path $projectRoot "extension/$name") -Destination $packageRoot
     }
+    New-Item -ItemType Directory -Force -Path (Join-Path $packageRoot 'icons') | Out-Null
+    foreach ($name in $iconFiles) {
+        Copy-Item -LiteralPath (Join-Path $projectRoot "extension/$name") -Destination (Join-Path $packageRoot $name)
+    }
     Copy-Item -LiteralPath (Join-Path $projectRoot 'LICENSE') -Destination $packageRoot
     $archive = "$packageRoot.zip"
-    $packageFiles = @('manifest.json', 'LICENSE') + $extensionFiles | ForEach-Object { Join-Path $packageRoot $_ }
-    Compress-Archive -LiteralPath $packageFiles -DestinationPath $archive -Force
+    # Preserve allowlisted relative paths and fix metadata before opening each entry.
+    Add-Type -AssemblyName System.IO.Compression
+    $stream = [System.IO.File]::Open($archive, [System.IO.FileMode]::Create)
+    $zip = [System.IO.Compression.ZipArchive]::new($stream, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($name in (@('manifest.json', 'LICENSE') + $extensionFiles + $iconFiles)) {
+            $entry = $zip.CreateEntry($name, [System.IO.Compression.CompressionLevel]::Optimal)
+            $entry.LastWriteTime = [DateTimeOffset]::new(1980, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
+            $sourceStream = [System.IO.File]::OpenRead((Join-Path $packageRoot $name))
+            try {
+                $entryStream = $entry.Open()
+                try { $sourceStream.CopyTo($entryStream) } finally { $entryStream.Dispose() }
+            } finally { $sourceStream.Dispose() }
+        }
+    } finally { $zip.Dispose(); $stream.Dispose() }
     Get-FileHash -LiteralPath $archive -Algorithm SHA256 | ForEach-Object {
         "$($_.Hash.ToLowerInvariant())  $(Split-Path $archive -Leaf)" | Set-Content -LiteralPath "$archive.sha256" -Encoding ascii
     }

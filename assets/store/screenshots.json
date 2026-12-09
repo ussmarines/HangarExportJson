@@ -1,0 +1,17 @@
+{
+  "version": "0.4.0",
+  "browser": "156.0.8078.4",
+  "synthetic": true,
+  "source": "tests/sync-browser.cjs; runtime copied unchanged; optional mocked Juliet host pre-granted only in test copy",
+  "screenshots": [
+    "export-1280x800.png",
+    "comparison-1280x800.png",
+    "access-denied-1280x800.png"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "realAccounts": false,
+  "productionRequests": false
+}

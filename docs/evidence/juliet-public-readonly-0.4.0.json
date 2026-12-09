@@ -1,0 +1,73 @@
+{
+  "checkedAtUtc": "2026-12-09T15:12:44.773511+00:00",
+  "origin": "https://juliet.sibylla.fr",
+  "auth": false,
+  "cookiesSent": false,
+  "productionReadOnly": true,
+  "results": [
+    {
+      "path": "/api/v1/session",
+      "httpStatus": 410,
+      "contentType": "text/html; charset=iso-8859-1",
+      "serverCode": null,
+      "anonymous": true,
+      "mutation": false
+    },
+    {
+      "path": "/api/v1/catalog/models",
+      "httpStatus": 410,
+      "contentType": "text/html; charset=iso-8859-1",
+      "serverCode": null,
+      "anonymous": true,
+      "mutation": false
+    },
+    {
+      "path": "/api/v1/hangar/me",
+      "httpStatus": 410,
+      "contentType": "text/html; charset=iso-8859-1",
+      "serverCode": null,
+      "anonymous": true,
+      "mutation": false
+    }
+  ],
+  "limits": [
+    "No authenticated acceptance",
+    "No production writes",
+    "No assertion about deployed source commit"
+  ],
+  "retiredWebPathsExpected": true,
+  "apiOrigin": "https://api.juliet.sibylla.fr",
+  "apiCheckedAtUtc": "2026-12-09T15:17:40.378309+00:00",
+  "apiResults": [
+    {
+      "path": "/api/v1/session",
+      "httpStatus": 401,
+      "contentType": "application/json; charset=utf-8",
+      "serverCode": "AUTH_REQUIRED",
+      "anonymous": true,
+      "mutation": false,
+      "corsOrigin": "https://juliet.sibylla.fr",
+      "corsCredentials": "true"
+    },
+    {
+      "path": "/api/v1/catalog/models",
+      "httpStatus": 401,
+      "contentType": "application/json; charset=utf-8",
+      "serverCode": "AUTH_REQUIRED",
+      "anonymous": true,
+      "mutation": false,
+      "corsOrigin": "https://juliet.sibylla.fr",
+      "corsCredentials": "true"
+    },
+    {
+      "path": "/api/v1/hangar/me",
+      "httpStatus": 401,
+      "contentType": "application/json; charset=utf-8",
+      "serverCode": "AUTH_REQUIRED",
+      "anonymous": true,
+      "mutation": false,
+      "corsOrigin": "https://juliet.sibylla.fr",
+      "corsCredentials": "true"
+    }
+  ]
+}

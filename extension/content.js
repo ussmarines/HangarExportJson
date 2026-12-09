@@ -119,7 +119,7 @@
         const reply = await ext.runtime.sendMessage({ type: 'HANGAR_EXPORT_READY', report: output, open: true });
         status.textContent = reply?.ok
           ? 'Export prêt. Vérifiez la comparaison dans l’onglet de synchronisation Juliet.'
-          : 'Export non transféré (limite : 1 000 exemplaires / 2 Mio). Utilisez l’export JSON et l’importeur Juliet.';
+          : HangarErrors.format(reply, 'HEJ_EXPORT_TRANSFER');
         return;
       }
       const blob = new Blob([JSON.stringify(output, null, 2)], { type: 'application/json' });
@@ -136,7 +136,8 @@
       const count = output.fleet.reduce((sum, group) => sum + group.quantity, 0);
       const summary = `${count} vehicle${count === 1 ? '' : 's'} exported to JSON.`;
       status.textContent = output.errors.length
-        ? `${summary} Collection interrupted — partial export. Download requested.`
+        ? `${summary} Collection interrupted — partial export. Download requested. ` +
+          output.errors.map((error) => `[${error.code}] ${HangarErrors.collection(error.code).message}`).join(' ')
         : count === 0
           ? '0 vehicles exported to JSON. No vehicles could be confirmed. Download requested.'
           : `${summary} Download requested.`;
@@ -147,9 +148,9 @@
     } catch (error) {
       status.textContent = signal.aborted
         ? signal.reason === 'TIME_LIMIT'
-          ? 'Time limit reached — no file downloaded.'
-          : 'Cancelled — no file downloaded.'
-        : 'Export failed — no file downloaded.';
+          ? HangarErrors.format(null, 'HEJ_EXPORT_TIME_LIMIT')
+          : HangarErrors.format(null, 'HEJ_EXPORT_CANCELLED')
+        : HangarErrors.format(null, openSync ? 'HEJ_EXPORT_TRANSFER' : 'HEJ_EXPORT_FAILED');
     } finally {
       clearTimeout(overallTimer);
       controller = null;

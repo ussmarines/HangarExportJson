@@ -1,0 +1,1754 @@
+{
+  "status": "FAIL_FINAL_SERVER_GUARD",
+  "archiveFlows": [
+    {
+      "browser": "firefox",
+      "checks": 13,
+      "businessCounts": {
+        "authorized": {
+          "possessions": 5,
+          "receipts": 5,
+          "audits": 5
+        },
+        "afterLostResponse": {
+          "possessions": 1,
+          "receipts": 1,
+          "audits": 1
+        },
+        "afterRecovery": {
+          "possessions": 5,
+          "receipts": 5,
+          "audits": 5
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chrome",
+      "checks": 12,
+      "businessCounts": {
+        "authorized": {
+          "possessions": 5,
+          "receipts": 5,
+          "audits": 5
+        },
+        "afterLostResponse": {
+          "possessions": 1,
+          "receipts": 1,
+          "audits": 1
+        },
+        "afterRecovery": {
+          "possessions": 5,
+          "receipts": 5,
+          "audits": 5
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "server": {
+    "status": "FAIL",
+    "code": "OPENING_ADDON_RESULT_INVALID",
+    "phase": "peer",
+    "frontendOrigin": "https://juliet.sibylla.fr",
+    "apiOrigin": "https://api.juliet.sibylla.fr",
+    "stats": {
+      "requests": 156,
+      "active": 0,
+      "writes": 20,
+      "dropped201": 2,
+      "rejected": 0,
+      "failures": 1,
+      "observations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 401
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 204
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 204
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 204
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        }
+      ]
+    },
+    "phpStopped": true,
+    "phpExitCode": null,
+    "phpSignal": "SIGTERM",
+    "proxyStopped": true,
+    "providerEffects": 0,
+    "productionWrites": false
+  },
+  "limits": [
+    "No global PASS: server proxy failure counter is nonzero",
+    "PHP and proxy stopped; coordinator MySQL shutdown receipt still required",
+    "Investigate startup versus peer failures before rerun"
+  ],
+  "browsers": [
+    {
+      "status": "PASS",
+      "browser": "firefox",
+      "version": "161.0.1",
+      "checks": [
+        "unmodified dedicated package loaded in fresh profile",
+        "native permission prompt displayed",
+        "real PHP session/catalogue/hangar comparison, no writes before approval",
+        "real anonymous API session refused, zero SQL business effects",
+        "RSI revocation on existing SQL session refused without writes",
+        "native permission prompt displayed",
+        "real hangars module closure after comparison refused before POST",
+        "real catalog module closure after comparison refused before POST",
+        "five reviewed archive additions match SQL possessions/receipts/audits exactly",
+        "repeat import disabled after authoritative readback",
+        "lost real 201 after SQL commit stops archive at exactly one business effect",
+        "fresh comparison recovers four remaining additions without duplicate SQL effect",
+        "no unexpected bridge paths or transport failures"
+      ],
+      "unmodifiedPackage": true,
+      "realPhpMysql": true,
+      "syntheticSessions": true,
+      "origins": [
+        "https://juliet.sibylla.fr",
+        "https://api.juliet.sibylla.fr"
+      ],
+      "productionWrites": false,
+      "oauth": "NOT_EXECUTED",
+      "browserGeneratedPreflight": "NOT_OBSERVED_WITH_INTERCEPTION",
+      "businessCounts": {
+        "authorized": {
+          "possessions": 5,
+          "receipts": 5,
+          "audits": 5
+        },
+        "afterLostResponse": {
+          "possessions": 1,
+          "receipts": 1,
+          "audits": 1
+        },
+        "afterRecovery": {
+          "possessions": 5,
+          "receipts": 5,
+          "audits": 5
+        }
+      },
+      "observations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        }
+      ],
+      "statusLedger": [
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200,
+          "count": 12
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200,
+          "count": 12
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200,
+          "count": 37
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 401,
+          "count": 1
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 403,
+          "count": 1
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201,
+          "count": 9
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "browser": "chrome",
+      "version": "158.0.8127.108",
+      "checks": [
+        "unmodified dedicated package loaded in fresh profile",
+        "native permission prompt displayed",
+        "real PHP session/catalogue/hangar comparison, no writes before approval",
+        "real anonymous API session refused, zero SQL business effects",
+        "RSI revocation on existing SQL session refused without writes",
+        "real hangars module closure after comparison refused before POST",
+        "real catalog module closure after comparison refused before POST",
+        "five reviewed archive additions match SQL possessions/receipts/audits exactly",
+        "repeat import disabled after authoritative readback",
+        "lost real 201 after SQL commit stops archive at exactly one business effect",
+        "fresh comparison recovers four remaining additions without duplicate SQL effect",
+        "no unexpected bridge paths or transport failures"
+      ],
+      "unmodifiedPackage": true,
+      "realPhpMysql": true,
+      "syntheticSessions": true,
+      "origins": [
+        "https://juliet.sibylla.fr",
+        "https://api.juliet.sibylla.fr"
+      ],
+      "productionWrites": false,
+      "oauth": "NOT_EXECUTED",
+      "browserGeneratedPreflight": "NOT_OBSERVED_WITH_INTERCEPTION",
+      "businessCounts": {
+        "authorized": {
+          "possessions": 5,
+          "receipts": 5,
+          "audits": 5
+        },
+        "afterLostResponse": {
+          "possessions": 1,
+          "receipts": 1,
+          "audits": 1
+        },
+        "afterRecovery": {
+          "possessions": 5,
+          "receipts": 5,
+          "audits": 5
+        }
+      },
+      "observations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        }
+      ],
+      "statusLedger": [
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200,
+          "count": 12
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200,
+          "count": 12
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200,
+          "count": 37
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 401,
+          "count": 1
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201,
+          "count": 9
+        }
+      ]
+    }
+  ],
+  "archiveSha256": {
+    "firefox": "725d8985bebe428b73deef3df7fdf69a5b361862d9f4594b2c9818530ce972b2",
+    "chrome": "880ae445c24ef3f18a71052f3a0092b01423d9f3fb10b86c97a97d446af4d830"
+  },
+  "harnessSha256": "999feddc130df4123a36cca1769abba390ce0e609fca7cee5ebc2899145c8de1",
+  "expectedUiRefusals": [
+    "HEJ_AUTH_REQUIRED",
+    "HEJ_ACCESS_RSI_REQUIRED",
+    "HEJ_ACCESS_DENIED"
+  ],
+  "lostResponseExpected": "uncertain write; no automatic retry; exactly one SQL effect before fresh comparison",
+  "shutdownCoordinatorReported": {
+    "phpStopped": true,
+    "proxyStopped": true,
+    "mysqlShutdownStatus": 0,
+    "mysqlServerExitStatus": 0,
+    "formalReceipt": "PENDING"
+  }
+}

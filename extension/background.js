@@ -1,5 +1,5 @@
 'use strict';
-if (!globalThis.HangarSync && typeof importScripts === 'function') importScripts('sync-core.js');
+if (!globalThis.HangarSync && typeof importScripts === 'function') importScripts('errors.js', 'sync-core.js');
 const ext = globalThis.browser || globalThis.chrome;
 async function openSync() {
   const url = ext.runtime.getURL('sync.html');
@@ -17,6 +17,6 @@ ext.runtime.onMessage.addListener((message, sender, respond) => {
     const { compareAfterExport } = await ext.storage.local.get('compareAfterExport');
     if (message.open === true || compareAfterExport === true) await openSync();
     return { ok: true };
-  })().then(respond, () => respond({ ok: false }));
+  })().then(respond, (error) => respond({ ok: false, code: error.code || 'HEJ_EXPORT_TRANSFER' }));
   return true;
 });

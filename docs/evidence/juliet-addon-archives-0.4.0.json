@@ -1,0 +1,508 @@
+{
+  "status": "PASS",
+  "scenario": "transport",
+  "version": "0.4.0",
+  "archiveSha256": {
+    "chrome": "2e5f65e5c6b22f6909ed00d227b8adb03af2d5e6f0e08edabcb449cc42300f14",
+    "firefox": "1a1269220e196b957acb1a75bb7e33c55fcdbd3c4f279079ba2c456837233826"
+  },
+  "browsers": [
+    {
+      "status": "PASS",
+      "scenario": "transport",
+      "browser": "firefox",
+      "version": "161.0.1",
+      "checks": [
+        "unmodified dedicated package loaded in fresh profile",
+        "native permission prompt displayed",
+        "targeted real API comparison after transport header correction",
+        "native permission prompt displayed",
+        "one archive addition and readback match exactly one SQL receipt/audit/possession",
+        "no bridge transport error after header preservation"
+      ],
+      "unmodifiedPackage": true,
+      "realPhpMysql": true,
+      "syntheticSessions": true,
+      "productionWrites": false,
+      "businessCounts": {
+        "possessions": 1,
+        "receipts": 1,
+        "audits": 1
+      },
+      "browserPreflights": [],
+      "observations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        }
+      ],
+      "corsPolicy": {
+        "allowedOrigin": 204,
+        "foreignOrigin": 403,
+        "transport": "real PHP CorsPolicy; explicit OPTIONS, not an observed browser-generated preflight"
+      }
+    },
+    {
+      "status": "PASS",
+      "scenario": "transport",
+      "browser": "chrome",
+      "version": "158.0.8127.108",
+      "checks": [
+        "unmodified dedicated package loaded in fresh profile",
+        "native permission prompt displayed",
+        "targeted real API comparison after transport header correction",
+        "one archive addition and readback match exactly one SQL receipt/audit/possession",
+        "no bridge transport error after header preservation"
+      ],
+      "unmodifiedPackage": true,
+      "realPhpMysql": true,
+      "syntheticSessions": true,
+      "productionWrites": false,
+      "businessCounts": {
+        "possessions": 1,
+        "receipts": 1,
+        "audits": 1
+      },
+      "browserPreflights": [],
+      "observations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        }
+      ],
+      "corsPolicy": {
+        "allowedOrigin": 204,
+        "foreignOrigin": 403,
+        "transport": "real PHP CorsPolicy; explicit OPTIONS, not an observed browser-generated preflight"
+      }
+    }
+  ],
+  "server": {
+    "status": "PASS",
+    "code": null,
+    "phase": "peer",
+    "frontendOrigin": "https://juliet.sibylla.fr",
+    "apiOrigin": "https://api.juliet.sibylla.fr",
+    "stats": {
+      "requests": 39,
+      "active": 0,
+      "writes": 2,
+      "dropped201": 0,
+      "rejected": 0,
+      "failures": 1,
+      "phases": {
+        "startup": {
+          "requests": 7,
+          "writes": 0,
+          "dropped201": 0,
+          "rejected": 0,
+          "failures": 1
+        },
+        "peer": {
+          "requests": 32,
+          "writes": 2,
+          "dropped201": 0,
+          "rejected": 0,
+          "failures": 0
+        }
+      },
+      "observations": [
+        {
+          "phase": "startup",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 502,
+          "code": "OPENING_ADDON_RESULT_INVALID"
+        },
+        {
+          "phase": "startup",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "startup",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 401
+        },
+        {
+          "phase": "startup",
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 204
+        },
+        {
+          "phase": "startup",
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 403
+        },
+        {
+          "phase": "startup",
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "phase": "startup",
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 204
+        },
+        {
+          "phase": "peer",
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 403
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 204
+        },
+        {
+          "phase": "peer",
+          "method": "OPTIONS",
+          "path": "/api/v1/hangar/me",
+          "status": 403
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "POST",
+          "path": "/api/v1/hangar/me",
+          "status": 201
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/catalog/models",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/hangar/me",
+          "status": 200
+        },
+        {
+          "phase": "peer",
+          "method": "GET",
+          "path": "/api/v1/session",
+          "status": 200
+        }
+      ],
+      "peerStartedAtUtc": "2026-12-09T15:35:57.692Z"
+    },
+    "peerHealthy": true,
+    "phpStopped": true,
+    "phpPid": 19964,
+    "phpExitCode": null,
+    "phpSignal": "SIGTERM",
+    "proxyStopped": true,
+    "providerEffects": 0,
+    "productionWrites": false
+  },
+  "mysqlShutdown": {
+    "status": "PASS",
+    "stopped": true,
+    "shutdownStatus": 0,
+    "serverExitStatus": 0,
+    "sourceStable": true,
+    "sourceBeforeSha256": "3963436d1d3038527837a278f0da9a234989459dfb0d61cd0b042393d8cfebc5",
+    "sourceAfterSha256": "3963436d1d3038527837a278f0da9a234989459dfb0d61cd0b042393d8cfebc5",
+    "receipt": "Juliet .local/mysql84-owned-SBRNpo/result.json",
+    "scope": "Targeted lifecycle and two-browser transport requalification; original first parent remains FAIL"
+  },
+  "privateConfigCopied": false,
+  "earlierScopedFlows": {
+    "status": "PASS_REUSED_BY_SCOPE",
+    "firefoxChecks": 13,
+    "chromeChecks": 12,
+    "receipt": "docs/evidence/juliet-addon-archives-first-attempt-0.4.0.json",
+    "limits": "Original parent remains FAIL. Positive true/false branches unchanged; mandatory missing/nonboolean RSI negatives separately covered by current unit tests. Harness transport headers requalified here."
+  }
+}

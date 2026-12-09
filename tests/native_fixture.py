@@ -14,6 +14,7 @@ from urllib.parse import urlparse, parse_qs
 
 
 JULIET = 'juliet.sibylla.fr'
+API = 'api.juliet.sibylla.fr'
 RSI = 'robertsspaceindustries.com'
 
 def identifier(label):
@@ -45,6 +46,8 @@ class State:
         self.receipts = {}
         self.reads = []
         self.errors = []
+        self.preflights = 0
+        self.api_origins = 0
         self.release.set()
 
     def possession(self, label, model, callsign=None, origin='pledge'):
@@ -80,6 +83,9 @@ class Fixture:
                     self.send_header('Content-Type', content_type + '; charset=utf-8')
                     self.send_header('Content-Length', str(len(body)))
                     self.send_header('Cache-Control', 'no-store')
+                    if self.headers.get('Host','').split(':')[0] == API and self.headers.get('Origin') == f'https://{JULIET}':
+                        self.send_header('Access-Control-Allow-Origin', f'https://{JULIET}')
+                        self.send_header('Access-Control-Allow-Credentials', 'true')
                     for k, v in (headers or {}).items(): self.send_header(k, v)
                     self.end_headers(); self.wfile.write(body)
                 except (BrokenPipeError, ConnectionResetError):
@@ -88,6 +94,15 @@ class Fixture:
             def do_CONNECT(self):
                 self.send('Fixture blocks external hosts',502,'text/plain');self.close_connection=True
 
+            def do_OPTIONS(self):
+                allowed={'content-type','x-csrf-token','idempotency-key'}
+                requested={v.strip().lower() for v in self.headers.get('Access-Control-Request-Headers','').split(',') if v.strip()}
+                if self.headers.get('Host','').split(':')[0] != API or self.headers.get('Origin') != f'https://{JULIET}' or self.headers.get('Access-Control-Request-Method') not in ('GET','POST') or not requested.issubset(allowed):
+                    state.errors.append('INVALID_PREFLIGHT');self.send({'code':'CORS_REJECTED'},403);return
+                state.preflights += 1
+                self.send('',204,'text/plain',{'Access-Control-Allow-Methods':'GET, POST, OPTIONS',
+                    'Access-Control-Allow-Headers':', '.join(sorted(allowed))})
+
             def do_GET(self):
                 parsed = urlparse(self.path)
                 host = self.headers.get('Host', '').split(':')[0]
@@ -95,16 +110,23 @@ class Fixture:
                     if parsed.path not in ('/account/pledges', '/en/account/pledges'):
                         self.send('Not found', 404, 'text/plain'); return
                     self.send(state.rsi_html(), content_type='text/html'); return
-                if host != JULIET: self.send('Blocked', 502, 'text/plain'); return
-                if not parsed.path.startswith('/api/'):
+                if host == JULIET and not parsed.path.startswith('/api/'):
                     self.send('<!doctype html><meta charset="utf-8"><title>Juliet native synthetic</title><h1>Juliet synthetic</h1>',
-                              content_type='text/html', headers={'Set-Cookie':'native_session=synthetic; Secure; HttpOnly; SameSite=Lax; Path=/'}); return
+                              content_type='text/html'); return
+                if host != API: self.send('Retired web API',410,'text/plain');return
+                if parsed.path == '/native-login':
+                    self.send('Synthetic API session',content_type='text/html',headers={'Set-Cookie':'native_session=synthetic; Secure; HttpOnly; SameSite=Lax; Path=/api/v1'});return
+                if parsed.path == '/favicon.ico': self.send('',404,'text/plain');return
+                if self.headers.get('Origin') != f'https://{JULIET}':
+                    state.errors.append('INVALID_ORIGIN');self.send({'code':'CORS_REJECTED'},403);return
+                state.api_origins += 1
                 if 'native_session=synthetic' not in self.headers.get('Cookie', ''):
                     self.send({'code':'SESSION_EXPIRED'}, 401); return
                 state.reads.append(parsed.path + ('?' + parsed.query if parsed.query else ''))
                 if parsed.path == '/api/v1/session':
                     self.send(dict(accountId=state.account, discordName='Compte synthétique natif',
-                        capabilities=['hangars.read'] + (['hangars.write.own'] if state.can_write else []), csrfToken='csrf-native-only')); return
+                        capabilities=['catalog.read','hangars.read'] + (['hangars.write.own'] if state.can_write else []),
+                        enabledModules=['catalog','hangars'], rsiVerified=True, csrfToken='csrf-native-only')); return
                 if parsed.path not in ('/api/v1/catalog/models','/api/v1/hangar/me'):
                     state.errors.append(parsed.path); self.send({'code':'NOT_FOUND'},404); return
                 query = parse_qs(parsed.query)
@@ -119,7 +141,7 @@ class Fixture:
                 self.send(dict(data=data, page=dict(offset=offset,limit=limit,total=len(rows)))); return
 
             def do_POST(self):
-                if self.headers.get('Host','').split(':')[0] != JULIET or self.path != '/api/v1/hangar/me':
+                if self.headers.get('Host','').split(':')[0] != API or self.path != '/api/v1/hangar/me' or self.headers.get('Origin') != f'https://{JULIET}':
                     state.errors.append(self.path); self.send({'code':'FORBIDDEN'},403); return
                 draft = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
                 key = self.headers.get('idempotency-key','')

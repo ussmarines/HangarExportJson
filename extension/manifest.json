@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "HangarExportJson",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Export RSI vehicles as JSON, compare with Juliet and synchronize missing hangar entries after review.",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "64": "icons/icon-64.png", "96": "icons/icon-96.png", "128": "icons/icon-128.png" },
   "permissions": ["storage", "scripting"],
   "optional_host_permissions": ["https://juliet.sibylla.fr/*"],
-  "action": { "default_title": "Comparer mon hangar avec Juliet" },
+  "action": { "default_title": "Comparer mon hangar avec Juliet", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "64": "icons/icon-64.png" } },
   "background": {
-    "scripts": ["sync-core.js", "background.js"],
+    "scripts": ["errors.js", "sync-core.js", "background.js"],
     "service_worker": "background.js"
   },
   "minimum_chrome_version": "121",
@@ -20,6 +21,7 @@
         "https://robertsspaceindustries.com/en/account/pledges?*"
       ],
       "js": [
+        "errors.js",
         "core.js",
         "content.js"
       ],

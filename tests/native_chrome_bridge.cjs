@@ -19,11 +19,11 @@ const timeout = setTimeout(() => process.exit(1), 30000);
   await context.route('**/*', async (route) => {
     const request = route.request(), url = new URL(request.url());
     if (!['http:', 'https:'].includes(url.protocol)) return route.continue();
-    if (!['juliet.sibylla.fr', 'robertsspaceindustries.com'].includes(url.hostname)) return route.abort();
+    if (!['juliet.sibylla.fr', 'api.juliet.sibylla.fr', 'robertsspaceindustries.com'].includes(url.hostname)) return route.abort();
     try {
       const headers = await request.allHeaders();
       const allowed = Object.fromEntries(Object.entries(headers).filter(([key]) =>
-        ['cookie', 'content-type', 'x-csrf-token', 'idempotency-key', 'origin'].includes(key)));
+        ['cookie', 'content-type', 'x-csrf-token', 'idempotency-key', 'origin', 'access-control-request-method', 'access-control-request-headers'].includes(key)));
       const response = await new Promise((resolve, reject) => {
         const upstream = http.request({ hostname: '127.0.0.1', port: fixturePort,
           path: url.pathname + url.search, method: request.method(), headers: { ...allowed, host: url.hostname } }, (res) => {

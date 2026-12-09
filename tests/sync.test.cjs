@@ -65,9 +65,12 @@ test('real Juliet adapter bounds pagination, rejects changed accounts and uses C
   const oldFetch = global.fetch, oldLocation = global.location;
   t.after(() => { global.fetch = oldFetch; global.location = oldLocation; });
   global.location = { origin: 'https://juliet.sibylla.fr' };
-  const session = { accountId: 'owner', discordName: 'Synthetic', capabilities: ['hangars.write.own'], csrfToken: 'synthetic-only' };
+  const session = { accountId: 'owner', discordName: 'Synthetic', capabilities: ['catalog.read', 'hangars.read', 'hangars.write.own'], enabledModules: ['catalog', 'hangars'], rsiVerified: true, csrfToken: 'synthetic-only' };
   let mode = 'normal', sessionCalls = 0, writes = [];
   global.fetch = async (path, init) => {
+    assert.equal(new URL(path).origin, 'https://api.juliet.sibylla.fr');
+    assert.equal(init.credentials, 'include'); assert.equal(init.mode, 'cors'); assert.equal(init.redirect, 'error');
+    path = path.slice('https://api.juliet.sibylla.fr'.length);
     let data;
     if (path === '/api/v1/session') { sessionCalls++; data = { ...session, accountId: mode === 'switch' && sessionCalls > 1 ? 'other' : 'owner' }; }
     else if (init.method === 'POST') { writes.push({ path, init }); const draft = JSON.parse(init.body); data = {

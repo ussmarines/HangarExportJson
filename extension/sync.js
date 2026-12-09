@@ -5,6 +5,7 @@ const $ = (id) => document.getElementById(id);
 let report, plan, snapshot, target, busy = false, generation = 0;
 const states = { present: 'Déjà présent', missing: 'À ajouter', unresolved: 'Modèle inconnu ou ambigu', 'name-difference': 'Nom différent dans Juliet' };
 function status(text, error = false) { $('status').textContent = text; $('status').classList.toggle('error', error); }
+function showError(error, fallback) { status(HangarErrors.format(error, fallback), true); }
 function invalidate() { generation++; plan = snapshot = target = null; $('ack').checked = false; $('review').hidden = true; controls(); }
 function controls() {
   $('compare').disabled = busy || !report || !$('tab').value;
@@ -13,9 +14,11 @@ function controls() {
   $('tab').disabled = busy || !$('tab').value;
 }
 async function execute(tabId, operation, input) {
-  const results = await ext.scripting.executeScript({ target: { tabId }, func: julietRequest, args: [JULIET, operation, input || null] });
+  let results;
+  try { results = await ext.scripting.executeScript({ target: { tabId }, func: julietRequest, args: [JULIET, operation, input || null] }); }
+  catch { throw HangarErrors.create('HEJ_CONNECTION_TAB_UNAVAILABLE', { uncertain: operation === 'add' }); }
   const result = results.find((r) => r.frameId === 0)?.result;
-  if (!result?.ok) throw new Error(result?.error || 'Onglet Juliet inaccessible. Reconnectez-vous et relancez la comparaison.');
+  if (!result?.ok) throw HangarErrors.create(result?.code || 'HEJ_CONNECTION_TAB_UNAVAILABLE', result || { uncertain: operation === 'add' });
   return result;
 }
 function render() {
@@ -33,7 +36,8 @@ function render() {
     $('rows').append(tr);
   }
   $('diagnostics').textContent = `Inventaire déclaré complet : ${report.complete ? 'oui' : 'non'}\n` +
-    JSON.stringify({ warnings: report.warnings, errors: report.errors, unresolved: report.unresolved, inclusionRules: report.inclusionRules }, null, 2);
+    JSON.stringify({ warnings: report.warnings, errors: report.errors.map((error) => ({ ...error, ...HangarErrors.collection(error.code) })),
+      unresolved: report.unresolved, inclusionRules: report.inclusionRules }, null, 2);
   $('extra-rows').replaceChildren();
   for (const item of plan.extras) {
     const li = document.createElement('li'); li.textContent = `${item.model?.name || item.shipModelId} — ${item.callsign || 'sans nom'} (conservé)`; $('extra-rows').append(li);
@@ -52,7 +56,7 @@ async function compare() {
     snapshot = result;
     plan = HangarSync.compare(report, snapshot.models, snapshot.hangar);
     render(); status(snapshot.canWrite ? 'Comparaison prête. Vérifiez le bilan avant de synchroniser.' : 'Comparaison prête. Votre compte ne dispose pas du droit d’ajout au hangar.');
-  } catch (error) { invalidate(); status(error.message, true); }
+  } catch (error) { invalidate(); showError(error); }
   finally { busy = false; controls(); }
 }
 async function loadReport(value) {
@@ -62,20 +66,20 @@ async function loadReport(value) {
     $('source').textContent = `${report.fleet.reduce((s, g) => s + g.quantity, 0)} exemplaires RSI chargés. Inventaire ${report.complete ? 'déclaré complet' : 'potentiellement incomplet'}.`;
     status('Export chargé. Détectez votre onglet Juliet pour comparer les hangars.');
     controls(); if ($('tab').value) await compare();
-  } catch (error) { $('source').textContent = 'Aucun export valide chargé.'; status(error.message, true); controls(); }
+  } catch (error) { $('source').textContent = 'Aucun export valide chargé.'; showError(error, 'HEJ_EXPORT_INVALID'); controls(); }
 }
 $('connect').onclick = async () => {
   if (busy) return;
   invalidate(); busy = true; controls();
   try {
     // Called directly from the click: Firefox requires a live user gesture.
-    if (!await ext.permissions.request({ origins: [`${JULIET}/*`] })) throw new Error('Accès à Juliet refusé. Vous pouvez continuer à exporter vos JSON.');
+    if (!await ext.permissions.request({ origins: [`${JULIET}/*`] })) throw HangarErrors.create('HEJ_PERMISSION_SITE_DENIED');
     const tabs = await ext.tabs.query({ url: `${JULIET}/*` });
     $('tab').replaceChildren();
     for (const tab of tabs) { const option = document.createElement('option'); option.value = tab.id; option.textContent = tab.title || JULIET; $('tab').append(option); }
     if (!tabs.length) { const option = document.createElement('option'); option.value = ''; option.textContent = 'Aucun onglet Juliet ouvert'; $('tab').append(option); }
     controls(); status(tabs.length ? 'Onglet Juliet détecté.' : 'Ouvrez juliet.sibylla.fr, connectez-vous, puis relancez la détection.');
-  } catch (error) { status(error.message, true); }
+  } catch (error) { showError(error, 'HEJ_CONNECTION_TAB_UNAVAILABLE'); }
   finally { busy = false; controls(); }
   if (report && $('tab').value) await compare();
 };
@@ -88,14 +92,14 @@ $('file').onchange = async () => {
   $('file').value = '';
   invalidate(); report = undefined; controls(); const current = generation;
   try {
-    if (file.size > HangarSync.MAX_BYTES) throw new Error('Le fichier dépasse la limite de 2 Mio.');
+    if (file.size > HangarSync.MAX_BYTES) throw HangarErrors.create('HEJ_EXPORT_SIZE');
     const text = await file.text(); if (current !== generation) return;
     await loadReport(JSON.parse(text.replace(/^\uFEFF/, '')));
-  } catch (error) { status(error instanceof SyntaxError ? 'JSON illisible. Exportez à nouveau votre hangar.' : error.message, true); }
+  } catch (error) { showError(error, error instanceof SyntaxError ? 'HEJ_EXPORT_JSON' : 'HEJ_EXPORT_INVALID'); }
 };
 $('automatic').onchange = async () => {
   try { await ext.storage.local.set({ compareAfterExport: $('automatic').checked }); }
-  catch { status('Impossible d’enregistrer la préférence. Réessayez.', true); }
+  catch { showError(null, 'HEJ_STORAGE_UNAVAILABLE'); }
 };
 $('apply').onclick = async () => {
   if (busy || !plan?.additions.length || !snapshot?.canWrite || !$('ack').checked) return;
@@ -107,16 +111,16 @@ $('apply').onclick = async () => {
   try {
     // Firefox data consent is separate from site access, and requested at this click.
     if (ext.runtime.getBrowserInfo && !await ext.permissions.request({ data_collection: ['websiteContent', 'personallyIdentifyingInfo'] }))
-      throw new Error('Transmission à Juliet refusée. Aucun ajout effectué.');
+      throw HangarErrors.create('HEJ_PERMISSION_DATA_DENIED');
     await navigator.locks.request('hangarexportjson-juliet-sync', { ifAvailable: true }, async (lock) => {
-    if (!lock) throw new Error('Une synchronisation est déjà en cours dans un autre onglet.');
+    if (!lock) throw HangarErrors.create('HEJ_SYNC_BUSY');
     status('Vérification du hangar avant synchronisation…');
     const fresh = await execute(tabId, 'snapshot');
     if (HangarSync.fingerprint(fresh) !== HangarSync.fingerprint(before))
-      throw new Error('Le compte, le catalogue ou le hangar a changé. Rechargez et validez la nouvelle comparaison.');
+      throw HangarErrors.create('HEJ_SYNC_STALE');
     // Stop at the first uncertain write; never retry automatically after a timeout.
     for (const row of approved.additions) {
-      if (current !== generation) throw new Error('Export remplacé. Nouvelle validation nécessaire.');
+      if (current !== generation) throw HangarErrors.create('HEJ_EXPORT_REPLACED');
       status(`Synchronisation : ${added + 1} / ${approved.additions.length}…`);
       const response = await execute(tabId, 'add', { accountId: before.accountId, key: crypto.randomUUID(), modelId: row.modelId, callsign: row.callsign });
       created.push(response.saved);
@@ -124,24 +128,25 @@ $('apply').onclick = async () => {
     }
     status(`${added} exemplaire(s) ajouté(s). Lecture de vérification…`);
     const verified = await execute(tabId, 'snapshot');
-    if (current !== generation) throw new Error('Export remplacé. Nouvelle validation nécessaire.');
+    if (current !== generation) throw HangarErrors.create('HEJ_EXPORT_REPLACED');
     if (verified.accountId !== before.accountId || created.some((saved) => !verified.hangar.some((item) =>
         item.id === saved.id && item.shipModelId === saved.shipModelId && item.origin === saved.origin && item.callsign === saved.callsign)))
-      throw new Error('Les ajouts ne sont pas tous retrouvés dans le hangar relu. Rechargez la comparaison avant de reprendre.');
+      throw HangarErrors.create('HEJ_SYNC_READBACK');
     snapshot = verified; plan = HangarSync.compare(reviewedReport, snapshot.models, snapshot.hangar); render();
     status(`${added} exemplaire(s) ajouté(s). ${plan.additions.length} encore manquant(s) après vérification. Actualisez le hangar ouvert dans Juliet.`);
     });
-  } catch (error) { invalidate(); status(`${added} ajout(s) confirmé(s). ${error.message} Une requête interrompue peut avoir été enregistrée : comparez à nouveau avant toute reprise.`, true); }
+  } catch (error) { invalidate(); status(`${added} ajout(s) confirmé(s). ${HangarErrors.format(error)}` +
+      (error.uncertain ? ' Une requête interrompue peut avoir été enregistrée : comparez à nouveau avant toute reprise.' : ''), true); }
   finally { busy = false; $('ack').checked = false; controls(); }
 };
 ext.storage.onChanged.addListener((changes, area) => {
   if (area !== 'session' || !changes.latestReportRevision) return;
   // An incoming export invalidates consent, including during an in-flight apply.
-  if (busy) { report = undefined; invalidate(); status('Un nouvel export est disponible. Terminez cette opération puis rechargez la page.', true); return; }
+  if (busy) { report = undefined; invalidate(); showError(null, 'HEJ_EXPORT_REPLACED'); return; }
   (async () => {
     const value = changes.latestReport?.newValue || (await ext.storage.session.get('latestReport')).latestReport;
     await loadReport(value);
-  })().catch((error) => status(error.message, true));
+  })().catch((error) => showError(error, 'HEJ_STORAGE_UNAVAILABLE'));
 });
 (async () => {
   try {
@@ -155,5 +160,5 @@ ext.storage.onChanged.addListener((changes, area) => {
         controls(); if (report) await compare();
       }
     }
-  } catch (error) { status(error.message, true); }
+  } catch (error) { showError(error, 'HEJ_STORAGE_UNAVAILABLE'); }
 })();

@@ -22,9 +22,21 @@ L’option **Ouvrir automatiquement la comparaison après chaque export RSI** pr
 
 ## Contrat et limites
 
+### Accès réservé à Juliet (candidat 0.4.0)
+
+L’export JSON est public et ne nécessite ni compte Juliet ni permission d’accès au site Juliet. Pour comparer puis synchroniser, `/api/v1/session` doit fournir un `accountId` non vide, les permissions `catalog.read`, `hangars.read`, `hangars.write.own`, les modules activés `catalog` et `hangars`, et le booléen obligatoire `rsiVerified: true`. Un champ absent ou de mauvais type bloque la session ; `rsiVerified: false` indique que la vérification RSI est requise. Les catégories d’affichage ne confèrent aucun droit.
+
+Cette synchronisation exige le nouveau contrat de session Juliet qualifié avec le plugin. Une ancienne instance n’exposant pas ce booléen ne peut pas être déclarée compatible : elle reçoit `HEJ_AUTH_SESSION_INVALID`. La livraison du candidat Juliet reste une étape séparée et autorisée par son propriétaire ; l’export JSON reste utilisable pendant cette transition.
+
+Un visiteur non connecté reçoit `HEJ_AUTH_REQUIRED` avec « Accès refusé ». Un compte connecté sans les droits nécessaires reçoit `HEJ_ACCESS_DENIED`. Une fermeture de module connue de la session reçoit `HEJ_ACCESS_MODULE_DISABLED`. Le contrôle précède la lecture du catalogue/hangar, se répète après la lecture et avant chaque ajout. Un refus invalide le bilan et sa confirmation ; aucune reprise automatique n’est effectuée. Le serveur Juliet reste l’autorité pour chaque requête, même si les droits changent après le contrôle client.
+
+Le contrat a été coordonné avec l’agent Juliet et documenté côté Juliet dans `docs/ouverture-2026-12-13/03-extension-hangar.md`. Cela ne prouve pas sa présence en production. Les [codes d’erreur](ERRORS.md) distinguent refus, consentement navigateur, problèmes de session et écritures incertaines.
+
 La lecture utilise les API existantes inspectées dans le checkout local de Juliet : `GET /api/v1/session`, `GET /api/v1/catalog/models` et `GET /api/v1/hangar/me?origin=all`. Les ajouts utilisent uniquement `POST /api/v1/hangar/me` avec `shipModelId`, `origin: pledge`, `details.callsign`, `x-csrf-token` et `idempotency-key`. Aucune API de modification, de suppression, d’administration ou de compte tiers n’est appelée.
 
 Les requêtes sont exécutées dans le monde isolé de l’onglet Juliet, avec sa session normale. Le jeton CSRF reste dans ce contexte et n’est pas enregistré dans le stockage de l’extension. Le compte est vérifié lors des lectures et avant chaque ajout. Le serveur conserve la responsabilité des permissions et des validations.
+
+Le site web `https://juliet.sibylla.fr` et son API `https://api.juliet.sibylla.fr` sont deux origines distinctes. Le client utilise ce seul mapping fermé, `credentials: include` et le CORS existant de Juliet. Le navigateur envoie le cookie de session host-only de l’API ; l’extension ne le lit pas. Aucun repli vers une origine arbitraire ou vers les anciennes routes `/api/v1` du site web, désormais retirées avec HTTP 410, n’est autorisé. Les anciens tests same-origin ne prouvaient pas cette compatibilité de déploiement.
 
 Le bilan devient invalide si le fichier ou l’onglet change, ou si un nouvel export arrive. Avant écriture, le compte, le catalogue et les possessions sont relus et comparés au bilan approuvé. Les écritures sont séquentielles, protégées par un verrou entre écrans de l’extension, avec arrêt à la première erreur et lecture finale. Une modification faite dans Juliet pendant la série d’ajouts reste possible : il n’existe pas d’API transactionnelle de synchronisation dans le contrat inspecté. En cas d’interruption, des ajouts antérieurs peuvent être enregistrés ; relancez une comparaison avant de reprendre. Aucun réessai automatique n’est effectué après une réponse incertaine.
 

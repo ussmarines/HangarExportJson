@@ -1,6 +1,7 @@
 /* Pure comparison logic shared by the extension and synthetic tests. */
 (function (root) {
   'use strict';
+  const errors = typeof module !== 'undefined' ? require('./errors.js') : root.HangarErrors;
   const MAX_BYTES = 2 * 1024 * 1024;
   const MAX_ROWS = 1000;
   const record = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -14,7 +15,7 @@
   }));
   const modelName = (v) => aliases.get(normalize(v)) || normalize(v);
   function validate(report) {
-    const invalid = () => { throw new Error('Export HangarExportJson format 2 invalide ou trop volumineux.'); };
+    const invalid = () => { throw errors.create('HEJ_EXPORT_INVALID'); };
     if (new TextEncoder().encode(JSON.stringify(report)).length > MAX_BYTES) invalid();
     if (!record(report) || report.format !== 'HangarExportJson' || report.version !== 2 ||
         typeof report.complete !== 'boolean' || !Array.isArray(report.fleet) ||
@@ -49,7 +50,7 @@
           record(m.manufacturer) && label(m.manufacturer.name) && label(m.manufacturer.code)) ||
         !hangar.every((h) => record(h) && label(h.id) && label(h.shipModelId) &&
           ['pledge', 'in_game'].includes(h.origin) && name(h.callsign)))
-      throw new Error('Réponse Juliet invalide. Rechargez la comparaison.');
+      throw errors.create('HEJ_CONTRACT_RESPONSE');
     const rows = [];
     const remaining = hangar.filter((h) => h.origin === 'pledge');
     for (const group of report.fleet) {

@@ -1,0 +1,90 @@
+{
+  "version": "0.4.0",
+  "status": "TEST_DELIVERY_READY_PENDING_OWNER_ACCEPTANCE",
+  "runtimeChecks": {
+    "unit": "PASS 35; including fixed API origin, credentials/include, CORS mode, redirect rejection and HTTP410",
+    "export": "PASS_REUSED 24: unchanged collector and local download logic",
+    "nativeSynthetic": {
+      "firefox": {
+        "checks": 30,
+        "version": "161.0.1",
+        "receipt": "output/native-sync/firefox-q0enodw8/result.json"
+      },
+      "chrome": {
+        "checks": 27,
+        "version": "158.0.8127.108",
+        "receipt": "output/native-sync/chrome-9ste9j7c/result.json"
+      }
+    },
+    "readback": {
+      "firefox": "PASS 4, firefox-lyo9ezps",
+      "chrome": "PASS 3, chrome-8ry7put1"
+    }
+  },
+  "storeCaptureSuite": "PASS: cross-origin Chromium sync with API host-only HttpOnly session and web Origin; test-only host grant; synthetic data",
+  "lint": {
+    "tool": "web-ext",
+    "version": "10.9.0",
+    "errors": 0,
+    "warnings": [
+      {
+        "code": "UNSAFE_VAR_ASSIGNMENT",
+        "file": "content.js",
+        "line": 105,
+        "reason": "detached inert template; external-resource trap tests; reviewer note"
+      }
+    ],
+    "receipt": "docs/evidence/web-ext-0.4.0.json"
+  },
+  "server": {
+    "receipt": "docs/evidence/juliet-addon-server-0.4.0.json",
+    "status": "PASS_TARGETED",
+    "executed": {
+      "foundations": 5,
+      "domains": 6,
+      "passed": 11,
+      "failed": 0
+    },
+    "sourceStable": true,
+    "stopped": true
+  },
+  "nativeArchivesIntegration": {
+    "scopedFlows": "PASS_REUSED_BY_SCOPE: 13 Firefox + 12 Chrome real PHP/MySQL checks; original parent FAIL retained",
+    "targetedTransport": "PASS 6 Firefox + 5 Chrome on final archives with mandatory RSI boolean and preserved preflight headers",
+    "receipt": "docs/evidence/juliet-addon-archives-0.4.0.json",
+    "lifecycle": "PASS, sourceStable, PHP/proxy/MySQL stopped; startup failure retained separately from peer failures=0",
+    "lifecycleReceipt": "docs/evidence/juliet-addon-lifecycle-0.4.0.json"
+  },
+  "productionOAuthAndLiveRsi": "NOT_EXECUTED",
+  "storeSubmission": "DEFERRED_BY_OWNER",
+  "publicReadOnly": {
+    "receipt": "docs/evidence/juliet-public-readonly-0.4.0.json",
+    "correctApi": "401 AUTH_REQUIRED on session/catalogue/hangar, expected credentialed CORS",
+    "retiredWebPaths": "expected HTTP410"
+  },
+  "requiredReleaseDependency": "Deploy the newly qualified Juliet session contract with mandatory boolean rsiVerified before claiming authenticated public synchronization compatibility",
+  "productionAuthenticatedAcceptance": "NOT_EXECUTED",
+  "officialRelease": "DEFERRED_BY_OWNER",
+  "delivery": {
+    "version": "0.4.0",
+    "directory": "deliverables/0.4.0",
+    "runtimeCanonicalSha256": {
+      "background.js": "26261c09e9fbb7ab159e6612142c98532ad4f278b1806f0db329f3f0c84ef717",
+      "content.js": "fe5a5217896189ba7b50a8a0f978b5b3fdef70a0e33c49df65179c7de23080b3",
+      "core.js": "e1428ec74bc79024954b3a17a76fced186ada41b8413dfdb1c4d6a9e994b5a95",
+      "errors.js": "bfefa8931e2f318c681fc4ba9f388ee3fd32042416bd04741d57f4b099752c33",
+      "juliet-client.js": "4a7084efb8f27afdc5d407a91c5717e312f7ac02954735dfc22846437035872d",
+      "manifest.json": "4d11d6f0b3ae45e9174e68c85101959073bdadcbd6cc2ed941b79c4608403bac",
+      "sync-core.js": "2d22a615c49c196719554a8461c7e3a460467dfb7a9a73ba68edaa478a7884b6",
+      "sync.css": "be6cd595d14a43cac6273c952cc4f791ad5e9a5744c6935799510fd9cea44305",
+      "sync.html": "73db19a2460f361db5206ba4b37e543dd06254c2d3b5e99e62bfb2ad6617794c",
+      "sync.js": "719214e6b38410e27e6b12c3990c67fa1e8240603732e5cf514f894d244a049f"
+    },
+    "runtimeChange": "LF normalization only; canonical runtime bytes unchanged",
+    "packaging": "Deterministic timestamps; two builds have identical SHA-256",
+    "archives": {
+      "chrome": "b0926a143d9b41d93b419e2179223c7e2270f567ccd8514d36d9d2cc12323062",
+      "firefox": "d0284e414d72087d77e07add4deea0689a9d08e4ca3778bbeeeb6573aa26751e"
+    }
+  }
+}

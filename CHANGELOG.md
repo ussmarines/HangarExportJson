@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 — Unreleased
+
+- Keep public JSON export independent of Juliet. Refuse synchronization before reading inventory unless the connected session has catalog/hangar access, own-hangar write permission and both modules enabled.
+- Recheck access after reading and before every addition; clear the approved plan on refusal. Honor the RSI verification restriction exposed by Juliet. Coordinate the server contract and revocation behavior with Juliet’s release preparation.
+- Add stable HEJ error codes, business families and French recovery messages for authentication, access, browser consent, connectivity, responses, exports, synchronization and storage. Preserve bounded server codes separately, suppress raw exception text and distinguish uncertain writes from explicit refusals.
+- Explain existing format-2 collection errors without changing their codes or JSON schema. Add refusal/revocation tests and package the shared error catalog in both browser archives.
+- Local candidate only; signing and public store submission remain separate.
+- Prepare original PNG icons, synthetic store screenshots, promotional images, French/English listings, privacy policy, permission disclosures, reviewer notes and an allowlisted submission dossier with source provenance and artifact checksums.
+- Correct the deployed web/API split: from the strictly selected Juliet web tab, call only `https://api.juliet.sibylla.fr` with credentialed CORS and browser-managed API session cookies. Do not call the retired web `/api/v1` routes or broaden permissions/CORS. Update synthetic/native fixtures to exercise both origins; retain HTTP 410 as an explicit API-unavailable diagnostic.
+- Require a boolean RSI verification field in the new Juliet session contract; reject missing/nonboolean values before inventory access and false before synchronization. Qualify final archives against isolated real PHP/MySQL, retaining prior scoped successes, the initial failed lifecycle guard and the passing targeted lifecycle/transport requalification separately.
+- Deliver unsigned browser-specific test ZIPs with checksums and a manual test guide in `deliverables/0.4.0/`. Keep official release/signing deferred until owner acceptance. Normalize text to the repository's LF policy, produce deterministic ZIP metadata and support archive verification against a committed Git ref.
+
 ## 0.3.0 — 2026-12-03
 
 - Add a French Juliet comparison page, opened from the toolbar or the new RSI synchronization button. Accept a fresh export directly or an existing format-2 JSON file.

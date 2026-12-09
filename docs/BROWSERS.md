@@ -1,4 +1,8 @@
-# Browser compatibility — 0.3.0
+# Browser compatibility — 0.4.0 candidate
+
+Current corrected 0.4.0 packages pass native Windows full-flow tests in Firefox 161.0.1 (**30 checks**) and Chrome 158.0.8127.108 (**27 checks**), plus inconsistent-readback scenarios. Both use a strict Juliet web tab and the separate API origin with the browser-managed host-only HttpOnly session. Native optional permissions are approved/refused in fresh profiles. These runs use synthetic intercepted responses; PHP/MySQL integration and public read-only results are recorded separately in [validation](VALIDATION.md). They do not prove OAuth or live-account writes. Declared minima remain Firefox 142 and Chrome 121; no claim is made for every intermediate version or untested branded browser.
+
+## Historical 0.3.0 evidence
 
 Version 0.3.0 builds two Manifest V3 archives with identical runtime scripts and browser-specific manifests. Chrome 121+ uses `background.service_worker`; Firefox 142+ uses `background.scripts` and optional built-in data-transmission consent. The source manifest includes both background entries for development; the packaging script removes the irrelevant entry for each browser. This follows the documented [cross-browser background fallback](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background).
 

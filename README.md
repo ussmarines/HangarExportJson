@@ -1,6 +1,8 @@
 # HangarExportJson
 
-**[Download version 0.3.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) · [Support this project on PayPal](https://www.paypal.com/paypalme/ussmarinesdot) · [Français](README.fr.md)**
+**[0.4.0 test build: Firefox and Chrome ZIPs](deliverables/0.4.0/README.md) · [Latest official release: 0.3.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) · [Français](README.fr.md)**
+
+**0.4.0 is a manual test delivery**, without an official release or store signature. The repository includes [browser-specific ZIPs](deliverables/0.4.0/README.md) and a [test guide](TESTING.md). JSON export works without Juliet. Synchronization requires a signed-in, RSI-verified Juliet session with catalog access, own-hangar read/write permissions and enabled modules; public users receive an explicit access refusal. See the [error codes (French)](docs/ERRORS.md), [privacy policy](PRIVACY.md) and [publication dossier (French)](docs/publication/README.md).
 
 Export RSI hangar vehicles as JSON, compare them with your Juliet hangar and add missing instances after review. No runtime dependencies. Targets Firefox 142+ and Chrome 121+; other desktop Chromium browsers remain compatibility targets. [Browser evidence](docs/BROWSERS.md).
 

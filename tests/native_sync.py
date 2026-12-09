@@ -29,13 +29,13 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.firefox.service import Service as FirefoxService
-from native_fixture import Fixture, JULIET, RSI, identifier
+from native_fixture import Fixture, JULIET, API, RSI, identifier
 
 class NativeRun:
-    def __init__(self,browser):
+    def __init__(self,browser,fixture=None):
         self.browser=browser
         self.output=pathlib.Path(tempfile.mkdtemp(prefix=browser+'-',dir=ROOT/'output/native-sync'))
-        self.fixture=Fixture(self.output,json.loads((ROOT/'contracts/juliet-v2.synthetic.json').read_text('utf-8')))
+        self.fixture=fixture or Fixture(self.output,json.loads((ROOT/'contracts/juliet-v2.synthetic.json').read_text('utf-8')))
         self.state=self.fixture.state
         self.checks=[]
         self.driver=None
@@ -79,6 +79,7 @@ class NativeRun:
         if self.browser=='firefox':self.install_interception()
         d.set_page_load_timeout(25);d.set_script_timeout(20)
         self.version=d.capabilities['browserVersion']
+        d.get(f'https://{API}/native-login')
         d.get(f'https://{JULIET}/hangar');self.juliet=d.current_window_handle
         d.switch_to.new_window('tab');d.get(self.extension);self.sync=d.current_window_handle
         self.wait=WebDriverWait(d,25,poll_frequency=.1)
@@ -91,7 +92,7 @@ class NativeRun:
         def intercept(request):
             parsed=urlparse(request.url)
             if parsed.scheme not in ('http','https'):return
-            if parsed.hostname not in (JULIET,RSI):request.fail();return
+            if parsed.hostname not in (JULIET,API,RSI):request.fail();return
             expected_timeout=self.state.mode=='timeout' and request.method=='POST'
             try:
                 body=None
@@ -99,7 +100,7 @@ class NativeRun:
                     value=network.get_data(data_type='request',request=request._request_id)['bytes']
                     body=base64.b64decode(value['value']) if value['type']=='base64' else value['value'].encode('utf-8')
                 headers={k:v for k,v in request.headers.items() if k.lower() in
-                    ('cookie','content-type','x-csrf-token','idempotency-key','origin')}
+                    ('cookie','content-type','x-csrf-token','idempotency-key','origin','access-control-request-method','access-control-request-headers')}
                 if not any(k.lower()=='cookie' for k in headers) and request.cookies:
                     headers['Cookie']='; '.join(c['name']+'='+c['value'] for c in request.cookies)
                 headers['Host']=parsed.hostname
@@ -197,13 +198,14 @@ class NativeRun:
         self.load();self.apply();self.wait_text('après vérification')
         self.check('four missing instances saved and verified',len(s.posts)==4 and len(s.receipts)==4)
         self.check('null callsigns, cookies, CSRF and idempotency preserved',sum(p['draft']['details']['callsign'] is None for p in s.posts)==3 and not s.errors)
+        self.check('API cross-origin Origin and host-only session verified',s.api_origins>0)
         self.check('repeat synchronization disabled',not self.element('apply').is_enabled())
         self.check('game purchases and Juliet-only entries retained',len(s.hangar)==108)
         d.save_screenshot(str(self.output/'comparison.png'))
 
         self.reset_plan();s.account=identifier('another-owner');self.apply();self.wait_text('Propriétaire du hangar inattendu')
         self.check('changed account rejected before write',not s.posts)
-        self.reset_plan();s.can_write=False;self.compare()
+        self.reset_plan();s.can_write=False;self.element('compare').click();self.idle();self.wait_text('HEJ_ACCESS_DENIED')
         self.check('read-only account cannot synchronize',not self.element('apply').is_enabled() and not s.posts)
 
         self.reset_plan();s.mode='partial';self.apply();self.wait_text('FORBIDDEN')
@@ -264,7 +266,8 @@ class NativeRun:
 
     def finish(self,scenario):
         result=dict(browser=self.browser,version=self.version,checks=self.checks,synthetic=True,
-                    scenario=scenario,unmodifiedPackage=True,nativePermissionPrompts=True,productionRequests=False)
+                    scenario=scenario,unmodifiedPackage=True,nativePermissionPrompts=True,productionRequests=False,
+                    preflightsObserved=self.state.preflights)
         (self.output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
         print(json.dumps(dict(browser=self.browser,version=self.version,passed=len(self.checks),result=str(self.output/'result.json'))),flush=True)
 

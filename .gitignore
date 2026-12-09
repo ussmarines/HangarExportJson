@@ -2,6 +2,7 @@ node_modules/
 output/
 .playwright-cli/
 *.zip
+!deliverables/0.4.0/*.zip
 *.xpi
 __pycache__/
 *.pyc

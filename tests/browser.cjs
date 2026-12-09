@@ -230,7 +230,7 @@ const api = require('../extension/core.js');
       false,
     );
     await tab.getByRole('button', { name: 'Cancel', exact: true }).click();
-    await tab.getByRole('status').filter({ hasText: 'Cancelled' }).waitFor();
+    await tab.getByRole('status').filter({ hasText: 'HEJ_EXPORT_CANCELLED' }).waitFor();
     assert.equal(downloads, 0);
     scenario = 'timeout';
     const timedOut = await downloadOutput();

@@ -3,43 +3,68 @@
 (function (root) {
   'use strict';
   async function julietRequest(expectedOrigin, operation, input) {
+    // This function is serialized by scripting.executeScript: keep it self-contained.
+    const webOrigin = 'https://juliet.sibylla.fr', apiOrigin = 'https://api.juliet.sibylla.fr';
+    let writeStarted = false;
+    const fail = (code, details = {}) => { throw Object.assign(new Error(code), { code, ...details }); };
+    const httpCode = (status) => status === 401 ? 'HEJ_AUTH_REQUIRED' : status === 403 ? 'HEJ_ACCESS_DENIED' :
+      status === 429 ? 'HEJ_NETWORK_RATE_LIMITED' : status === 410 ? 'HEJ_CONTRACT_API_UNAVAILABLE' : status >= 500 ? 'HEJ_NETWORK_SERVER' : 'HEJ_CONTRACT_HTTP';
+    function authorize(session) {
+      if (session?.accountId === null || session?.accountId === '') fail('HEJ_AUTH_REQUIRED');
+      if (typeof session?.accountId !== 'string' || !Array.isArray(session.capabilities) ||
+          !session.capabilities.every((v) => typeof v === 'string') || !Array.isArray(session.enabledModules) ||
+          !session.enabledModules.every((v) => typeof v === 'string') || typeof session.rsiVerified !== 'boolean') fail('HEJ_AUTH_SESSION_INVALID');
+      if (session.rsiVerified === false) fail('HEJ_ACCESS_RSI_REQUIRED');
+      if (session.accessCategory === 'public' ||
+          !['catalog.read', 'hangars.read', 'hangars.write.own'].every((cap) => session.capabilities.includes(cap)))
+        fail('HEJ_ACCESS_DENIED');
+      if (!['catalog', 'hangars'].every((mod) => session.enabledModules.includes(mod))) fail('HEJ_ACCESS_MODULE_DISABLED');
+    }
     try {
-      if (location.origin !== expectedOrigin || !['snapshot', 'add'].includes(operation))
-        throw new Error('Onglet Juliet remplacé. Recommencez la comparaison.');
+      if (expectedOrigin !== webOrigin || location.origin !== webOrigin || !['snapshot', 'add'].includes(operation))
+        fail('HEJ_CONNECTION_TAB_CHANGED');
       async function request(path, init = {}) {
-        const response = await fetch(path, { ...init, credentials: 'same-origin', redirect: 'error',
+        if (init.method === 'POST') writeStarted = true;
+        const response = await fetch(apiOrigin + path, { ...init, credentials: 'include', mode: 'cors', redirect: 'error',
           signal: AbortSignal.timeout(15000), headers: { Accept: 'application/json', ...init.headers } });
+        // Authentication refusals remain explicit even when a proxy returns HTML.
         if (!/^application\/(?:json|problem\+json)(?:\s*;|$)/i.test(response.headers.get('content-type') || ''))
-          throw new Error('Réponse inattendue. Connectez-vous dans Juliet puis recommencez.');
+          fail(response.ok ? 'HEJ_CONTRACT_RESPONSE' : httpCode(response.status), { httpStatus: response.status });
+        if (!response.body) fail('HEJ_CONTRACT_RESPONSE', { httpStatus: response.status });
         const reader = response.body.getReader(), decoder = new TextDecoder();
         let text = '', bytes = 0;
         try {
           for (;;) {
             const { done, value } = await reader.read(); if (done) break;
             bytes += value.byteLength;
-            if (bytes > 5 * 1024 * 1024) throw new Error('Réponse Juliet trop volumineuse.');
+            if (bytes > 5 * 1024 * 1024) fail('HEJ_CONTRACT_RESPONSE_LIMIT');
             text += decoder.decode(value, { stream: true });
           }
           text += decoder.decode();
         } finally { await reader.cancel().catch(() => {}); }
-        const data = JSON.parse(text);
-        if (!response.ok) throw new Error(`Juliet : ${typeof data?.code === 'string' ? data.code : response.status}. Rechargez la comparaison avant de réessayer.`);
+        let data;
+        try { data = JSON.parse(text); }
+        catch { fail(response.ok ? 'HEJ_CONTRACT_RESPONSE' : httpCode(response.status), { httpStatus: response.status }); }
+        if (!response.ok) {
+          const serverCode = typeof data?.code === 'string' && /^[A-Z][A-Z0-9_]{0,79}$/.test(data.code) ? data.code : undefined;
+          const code = response.status === 403 && serverCode === 'CSRF_INVALID' ? 'HEJ_AUTH_CSRF' :
+            response.status === 403 && serverCode === 'RSI_VERIFICATION_REQUIRED' ? 'HEJ_ACCESS_RSI_REQUIRED' : httpCode(response.status);
+          fail(code, { httpStatus: response.status, serverCode });
+        }
         return data;
       }
       const session = await request('/api/v1/session');
-      if (typeof session.accountId !== 'string' || !Array.isArray(session.capabilities))
-        throw new Error('Session Juliet invalide. Reconnectez-vous.');
+      authorize(session);
       if (operation === 'add') {
-        if (session.accountId !== input.accountId || typeof session.csrfToken !== 'string' ||
-            !session.capabilities.includes('hangars.write.own'))
-          throw new Error('Compte ou droits Juliet modifiés. Rechargez la comparaison.');
+        if (session.accountId !== input?.accountId) fail('HEJ_AUTH_ACCOUNT_CHANGED');
+        if (typeof session.csrfToken !== 'string' || !session.csrfToken) fail('HEJ_AUTH_SESSION_INVALID');
         const saved = await request('/api/v1/hangar/me', { method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-csrf-token': session.csrfToken, 'idempotency-key': input.key },
           body: JSON.stringify({ shipModelId: input.modelId, origin: 'pledge', details: { callsign: input.callsign ?? null } }) });
         if (!saved || typeof saved.id !== 'string' || !saved.id || saved.ownerId !== session.accountId ||
             saved.shipModelId !== input.modelId || saved.origin !== 'pledge' || saved.callsign !== (input.callsign ?? null) ||
             !Number.isSafeInteger(saved.version) || saved.version < 1)
-          throw new Error('Réponse d’ajout Juliet invalide. Vérifiez le hangar et rechargez la comparaison avant de reprendre.');
+          fail('HEJ_CONTRACT_RECEIPT');
         return { ok: true, saved };
       }
       async function pages(path) {
@@ -47,29 +72,33 @@
         let total;
         for (let page = 0; page < 101; page++) {
           const result = await request(`${path}${path.includes('?') ? '&' : '?'}limit=100&offset=${rows.length}&q=`);
-          if (!Array.isArray(result.data) || !Number.isSafeInteger(result.page?.total) || result.page.total < 0 ||
+          if (!Array.isArray(result?.data) || !Number.isSafeInteger(result.page?.total) || result.page.total < 0 ||
               result.page.total > 10000 || result.data.length > 100 ||
               total !== undefined && total !== result.page.total)
-            throw new Error('Pagination Juliet incomplète ou modifiée. Rechargez la comparaison.');
+            fail('HEJ_CONTRACT_PAGINATION');
           total = result.page.total;
           for (const row of result.data) {
-            if (!row || typeof row.id !== 'string' || ids.has(row.id)) throw new Error('Pagination Juliet répétée.');
+            if (!row || typeof row.id !== 'string' || !row.id || ids.has(row.id)) fail('HEJ_CONTRACT_PAGINATION');
             ids.add(row.id); rows.push(row);
           }
           if (rows.length === total) return rows;
-          if (!result.data.length || rows.length > total) throw new Error('Pagination Juliet incomplète.');
+          if (!result.data.length || rows.length > total) fail('HEJ_CONTRACT_PAGINATION');
         }
-        throw new Error('Limite de pagination Juliet atteinte.');
+        fail('HEJ_CONTRACT_PAGINATION');
       }
       const models = await pages('/api/v1/catalog/models');
       const hangar = await pages('/api/v1/hangar/me?origin=all');
-      if (hangar.some((h) => h.ownerId !== session.accountId)) throw new Error('Propriétaire du hangar inattendu.');
+      if (hangar.some((h) => h.ownerId !== session.accountId)) fail('HEJ_CONTRACT_OWNER');
       const after = await request('/api/v1/session');
-      if (after.accountId !== session.accountId) throw new Error('Compte Juliet modifié pendant la lecture.');
+      authorize(after);
+      if (after.accountId !== session.accountId) fail('HEJ_AUTH_ACCOUNT_CHANGED');
       return { ok: true, accountId: session.accountId, displayName: session.discordName || session.accountId,
-        canWrite: session.capabilities.includes('hangars.write.own'), models, hangar };
+        canWrite: true, models, hangar };
     } catch (error) {
-      return { ok: false, error: error.name === 'TimeoutError' ? 'Juliet ne répond pas. Rechargez la comparaison.' : error.message };
+      const code = typeof error.code === 'string' && /^HEJ_[A-Z_]+$/.test(error.code) ? error.code : (error.name === 'TimeoutError' ? 'HEJ_NETWORK_TIMEOUT' :
+        error instanceof SyntaxError ? 'HEJ_CONTRACT_RESPONSE' : 'HEJ_NETWORK_UNAVAILABLE');
+      return { ok: false, error: code, code, httpStatus: error.httpStatus, serverCode: error.serverCode,
+        uncertain: writeStarted && !(error.httpStatus >= 400 && error.httpStatus < 500) };
     }
   }
   if (typeof module !== 'undefined') module.exports = julietRequest;
