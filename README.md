@@ -1,10 +1,12 @@
 # HangarExportJson
 
-**[0.4.0 test build: Firefox and Chrome ZIPs](deliverables/0.4.0/README.md) · [Latest official release: 0.3.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) · [Français](README.fr.md)**
+**[0.4.1 test build: Firefox and Chrome ZIPs](deliverables/0.4.1/README.md) · [Latest official release: 0.3.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) · [Français](README.fr.md)**
 
-**0.4.0 is a manual test delivery**, without an official release or store signature. The repository includes [browser-specific ZIPs](deliverables/0.4.0/README.md) and a [test guide](TESTING.md). JSON export works without Juliet. Synchronization requires a signed-in, RSI-verified Juliet session with catalog access, own-hangar read/write permissions and enabled modules; public users receive an explicit access refusal. See the [error codes (French)](docs/ERRORS.md), [privacy policy](PRIVACY.md) and [publication dossier (French)](docs/publication/README.md).
+**0.4.1 is a manual test delivery**, without an official release or store signature. The repository includes [browser-specific ZIPs](deliverables/0.4.1/README.md) and a [test guide](TESTING.md). JSON export works without Juliet. Synchronization requires a signed-in, RSI-verified Juliet session with catalog access, own-hangar read/write permissions and enabled modules; public users receive an explicit access refusal. See the [error codes (French)](docs/ERRORS.md), [privacy policy](PRIVACY.md) and [publication dossier (French)](docs/publication/README.md).
 
-Export RSI hangar vehicles as JSON, compare them with your Juliet hangar and add missing instances after review. No runtime dependencies. Targets Firefox 142+ and Chrome 121+; other desktop Chromium browsers remain compatibility targets. [Browser evidence](docs/BROWSERS.md).
+Export RSI hangar vehicles as JSON, compare them with your Juliet hangar and add missing instances after review. Firefox uses its native safe HTML parser; Chrome bundles a local sanitizer fallback. Targets Firefox 148+ and Chrome 121+; other desktop Chromium browsers remain compatibility targets. [Browser evidence](docs/BROWSERS.md).
+
+[Firefox 0.4.1 submission guide (French)](docs/publication/FIREFOX.md): Mozilla parser warning corrected; Firefox 148 minimum.
 
 **Juliet synchronization:** click **Synchroniser avec Juliet** in RSI, or open the extension to select an existing format-2 file. Grant optional site access to discover your connected Juliet tab. Compare quantities, unknown models, name differences and Juliet-only possessions. Automatic mode opens a comparison after each export; additions still require explicit review. [Usage guide (French)](docs/SYNCHRONISATION.md).
 
@@ -48,7 +50,7 @@ Opera uses the shared Chromium manifest and code. Actual Opera loading has not y
 3. Choose `manifest.json` in the extracted folder.
 4. Open or reload [My Hangar](https://robertsspaceindustries.com/account/pledges). If Firefox requests site access, grant it for this site only.
 
-**This installation is temporary and ends when Firefox restarts.** Persistent installation in standard Firefox requires a Mozilla-signed extension, either listed on AMO or signed for self-distribution. No signed XPI or store listing is supplied. Local 0.3.0 declares Firefox 142+ for its optional transmission consent; the earlier user-confirmed export concerned 0.2.x.
+**This installation is temporary and ends when Firefox restarts.** Persistent installation in standard Firefox requires a Mozilla-signed extension, either listed on AMO or signed for self-distribution. No signed XPI or store listing is supplied. Local 0.3.0 declares Firefox 148+ for its optional transmission consent; the earlier user-confirmed export concerned 0.2.x.
 
 ### Edge, Brave and Vivaldi
 
@@ -80,7 +82,7 @@ Each instance identifies `source: "pledge"` or `source: "included"`. Included in
 
 The [native format-2 Juliet contract](docs/JULIET_CONTRACT.md) and [synthetic fixture](contracts/juliet-v2.synthetic.json) remain available. The local Juliet checkout inspected for 0.3.0 now includes a native importer; synchronization targets its existing session, catalogue and own-hangar APIs. This does not establish which version is deployed. Collection diagnostics remain visible and require acknowledgment before additions.
 
-Requires Node.js 22+ for tests only; the installed extension has no dependencies. Playwright is a development-only dependency for actual browser checks.
+Requires Node.js 22+ for tests only; no npm installation is required to use the extension. See THIRD_PARTY_NOTICES.md for the bundled Chrome sanitizer. Playwright is a development-only dependency for actual browser checks.
 
 ```sh
 npm test

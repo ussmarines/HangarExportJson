@@ -1,6 +1,6 @@
 {
   "name": "hangarexportjson",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "RSI fleet JSON export and reviewed Juliet hangar synchronization",
   "scripts": {
@@ -10,6 +10,7 @@
     "test:sync-native": "python tests/native_sync.py"
   },
   "devDependencies": {
+    "dompurify": "3.5.1",
     "playwright": "^1.64.1"
   },
   "license": "MIT"

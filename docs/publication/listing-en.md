@@ -1,4 +1,4 @@
-# English listing — 0.4.0
+# English listing — 0.4.1
 
 ## Name
 
@@ -24,12 +24,12 @@ Juliet access is optional and limited to juliet.sibylla.fr. After approval, only
 
 No advertising, telemetry or remote code. The latest report remains in session storage; only the automatic-comparison preference persists across sessions. This optional mode opens a comparison after an export and never applies additions automatically.
 
-Free and open source under the MIT License, created by ussmarines. Independent community project, not affiliated with Cloud Imperium Games. Store screenshots contain fictitious demonstration data. Desktop Firefox 142+ and Chrome 121+ are declared targets; every intermediate browser version is not individually qualified.
+Free and open source under the MIT License, created by ussmarines. Independent community project, not affiliated with Cloud Imperium Games. Store screenshots contain fictitious demonstration data. Desktop Firefox 148+ and Chrome 121+ are declared targets; every intermediate browser version is not individually qualified.
 
 ## Links
 
 - Homepage and source: https://github.com/ussmarines/HangarExportJson
 - Support: https://github.com/ussmarines/HangarExportJson/issues
-- Privacy policy, to make public before submission: https://github.com/ussmarines/HangarExportJson/blob/main/PRIVACY.md
+- Privacy policy: https://github.com/ussmarines/HangarExportJson/blob/main/PRIVACY.md
 - License: MIT
 - Price: free; no purchase or donation required.

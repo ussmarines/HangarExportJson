@@ -3,6 +3,7 @@ output/
 .playwright-cli/
 *.zip
 !deliverables/0.4.0/*.zip
+!deliverables/0.4.1/*.zip
 *.xpi
 __pycache__/
 *.pyc

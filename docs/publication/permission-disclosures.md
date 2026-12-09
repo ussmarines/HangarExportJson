@@ -1,4 +1,4 @@
-# Déclarations des boutiques — 0.4.0
+# Déclarations des boutiques — 0.4.1
 
 Ces réponses décrivent le code livré. Elles sont à reporter dans les formulaires du compte éditeur ; aucun formulaire n’a encore été soumis.
 

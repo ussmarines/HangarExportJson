@@ -1,0 +1,25 @@
+{
+  "count": 0,
+  "summary": {
+    "errors": 0,
+    "notices": 0,
+    "warnings": 0
+  },
+  "metadata": {
+    "id": "hangarexportjson@ussmarines",
+    "manifestVersion": 3,
+    "name": "HangarExportJson",
+    "type": 1,
+    "version": "0.4.1",
+    "firefoxMinVersion": "148.0",
+    "firefoxStrictMinVersion": 148,
+    "experimentApiPaths": {},
+    "totalScannedFileSize": 59576,
+    "emptyFiles": [],
+    "jsLibs": {},
+    "unknownMinifiedFiles": []
+  },
+  "errors": [],
+  "notices": [],
+  "warnings": []
+}

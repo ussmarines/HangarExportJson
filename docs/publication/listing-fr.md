@@ -1,4 +1,4 @@
-# Fiche française — 0.4.0
+# Fiche française — 0.4.1
 
 ## Nom
 
@@ -24,12 +24,12 @@ Les permissions Juliet sont facultatives et limitées à juliet.sibylla.fr. Apr�
 
 Pas de publicité, de télémétrie ou de code distant. Le dernier export reste dans le stockage de session ; seule la préférence de comparaison automatique est conservée entre sessions. Cette option ouvre la comparaison après un export, sans effectuer d’ajout à votre place.
 
-Extension gratuite et open source sous licence MIT, créée par ussmarines. Projet communautaire indépendant, sans affiliation avec Cloud Imperium Games. Les données de démonstration des captures sont fictives. Firefox 142+ et Chrome 121+ sur ordinateur ; les versions minimales sont déclarées, sans qualification individuelle de chaque version intermédiaire.
+Extension gratuite et open source sous licence MIT, créée par ussmarines. Projet communautaire indépendant, sans affiliation avec Cloud Imperium Games. Les données de démonstration des captures sont fictives. Firefox 148+ et Chrome 121+ sur ordinateur ; les versions minimales sont déclarées, sans qualification individuelle de chaque version intermédiaire.
 
 ## Liens
 
 - Site et sources : https://github.com/ussmarines/HangarExportJson
 - Assistance : https://github.com/ussmarines/HangarExportJson/issues
-- Confidentialité à rendre publique avant soumission : https://github.com/ussmarines/HangarExportJson/blob/main/PRIVACY.md
+- Confidentialité : https://github.com/ussmarines/HangarExportJson/blob/main/PRIVACY.md
 - Licence : MIT
 - Prix : gratuit ; aucun achat ni don requis.

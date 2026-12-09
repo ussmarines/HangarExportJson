@@ -27,7 +27,7 @@ def write_zip(target, entries):
 
 # Only repository files, including intended new files; never output or profiles.
 names = subprocess.check_output(['git', 'ls-files', '-c', '-o', '--exclude-standard', '-z'], cwd=ROOT).decode().split('\0')
-root_files = {'README.md', 'README.fr.md', 'LICENSE', 'CHANGELOG.md', 'PRIVACY.md', 'TESTING.md', 'package.json', 'package-lock.json'}
+root_files = {'README.md', 'README.fr.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', 'PRIVACY.md', 'TESTING.md', 'package.json', 'package-lock.json'}
 source_roots = {'extension', 'scripts', 'tests', 'contracts', 'docs', 'assets', 'deliverables'}
 suffixes = {'.md', '.js', '.cjs', '.mjs', '.py', '.ps1', '.json', '.svg', '.png', '.txt'}
 sources = {}
@@ -81,7 +81,7 @@ for name, data in files.items():
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(data)
 
-checks = ROOT / 'docs/evidence/publication-0.4.0.json'
+checks = ROOT / f'docs/evidence/publication-{VERSION}.json'
 validation = json.loads(checks.read_text('utf-8')) if checks.exists() else {'status': 'NOT_RECORDED'}
 dirty = bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT))
 receipt = {

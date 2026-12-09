@@ -4,22 +4,27 @@ $manifestPath = Join-Path $projectRoot 'extension/manifest.json'
 $sourceManifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
 $releaseRoot = Join-Path $projectRoot 'output/installable'
 # Explicit allowlist: never ship profiles, exports, dependencies or old build files.
-$extensionFiles = @('errors.js', 'core.js', 'content.js', 'sync-core.js', 'juliet-client.js', 'background.js', 'sync.html', 'sync.css', 'sync.js')
+$commonFiles = @('errors.js', 'core.js', 'rsi-html.js', 'content.js', 'sync-core.js', 'juliet-client.js', 'background.js', 'sync.html', 'sync.css', 'sync.js')
 $iconFiles = @('16', '32', '48', '64', '96', '128') | ForEach-Object { "icons/icon-$_.png" }
 foreach ($browserTarget in @('chrome', 'firefox')) {
+    $extensionFiles = $commonFiles
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
     if ($browserTarget -eq 'chrome') {
         $manifest.PSObject.Properties.Remove('browser_specific_settings')
         $manifest.background.PSObject.Properties.Remove('scripts')
+        $extensionFiles += @('vendor/purify.js', 'vendor/DOMPurify-LICENSE.txt')
     } else {
         $manifest.PSObject.Properties.Remove('minimum_chrome_version')
         $manifest.background.PSObject.Properties.Remove('service_worker')
+        $manifest.content_scripts[0].js = @($manifest.content_scripts[0].js | Where-Object { $_ -ne 'vendor/purify.js' })
     }
     $packageRoot = Join-Path $releaseRoot "HangarExportJson-$($sourceManifest.version)-$browserTarget"
     New-Item -ItemType Directory -Force -Path $packageRoot | Out-Null
     $manifest | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath (Join-Path $packageRoot 'manifest.json') -Encoding utf8
     foreach ($name in $extensionFiles) {
-        Copy-Item -LiteralPath (Join-Path $projectRoot "extension/$name") -Destination $packageRoot
+        $destination = Join-Path $packageRoot $name
+        New-Item -ItemType Directory -Force -Path (Split-Path $destination -Parent) | Out-Null
+        Copy-Item -LiteralPath (Join-Path $projectRoot "extension/$name") -Destination $destination
     }
     New-Item -ItemType Directory -Force -Path (Join-Path $packageRoot 'icons') | Out-Null
     foreach ($name in $iconFiles) {

@@ -100,10 +100,8 @@
             } finally {
               await reader.cancel().catch(() => {});
             }
-            // Template contents stay inert: no scripts, image loads or fetched nodes attached to the page.
-            const template = document.createElement('template');
-            template.innerHTML = html;
-            return api.parse(template.content, page);
+            // Read only sanitized, detached nodes. Never attach fetched markup to the page.
+            return api.parse(HangarRsiHtml.parse(html), page);
           } catch (error) {
             if (request.signal.aborted && !signal.aborted) throw new Error('REQUEST_TIMEOUT');
             throw error;

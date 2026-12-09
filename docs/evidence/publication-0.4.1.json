@@ -1,0 +1,133 @@
+{
+  "version": "0.4.1",
+  "status": "PREPARED_UNSIGNED_PENDING_OWNER_ACCEPTANCE_AND_PRIVATE_REVIEWER_ACCESS",
+  "published": false,
+  "artifacts": {
+    "chrome": {
+      "file": "deliverables/0.4.1/HangarExportJson-0.4.1-chrome.zip",
+      "sha256": "493abb8e12c8cc159237bc75dd89c1954a0166c404d1535ab6bafd32a9d5339b",
+      "bytes": 63170
+    },
+    "firefox": {
+      "file": "deliverables/0.4.1/HangarExportJson-0.4.1-firefox.zip",
+      "sha256": "4ddd259e8570df2974c2a118b035575cac531fcfea0bd54b5f01f580a84538fc",
+      "bytes": 35428
+    }
+  },
+  "unit": {
+    "status": "PASS",
+    "checks": 35
+  },
+  "chromiumExport": {
+    "status": "PASS",
+    "version": "156.0.8078.4",
+    "checks": 27,
+    "packageSha256": "493abb8e12c8cc159237bc75dd89c1954a0166c404d1535ab6bafd32a9d5339b",
+    "synthetic": true,
+    "includes": [
+      "native sanitizer",
+      "DOMPurify fallback equivalence",
+      "resource and attribute removal",
+      "fail closed without sanitizer"
+    ]
+  },
+  "chromiumSynchronization": {
+    "status": "PASS",
+    "synthetic": true,
+    "testOnlyJulietHostPregrant": true,
+    "runtimeUnmodified": true
+  },
+  "firefoxNative": {
+    "status": "ASSERTIONS_PASS_TEARDOWN_WARNING",
+    "exitCode": 0,
+    "packageSha256": "4ddd259e8570df2974c2a118b035575cac531fcfea0bd54b5f01f580a84538fc",
+    "result": {
+      "browser": "firefox",
+      "version": "161.0.1",
+      "checks": [
+        "unmodified dedicated package loaded in fresh profile",
+        "native permission prompt displayed",
+        "denied optional host causes no write",
+        "native permission prompt displayed",
+        "authenticated catalogue and hangar pagination",
+        "no mutation before explicit acknowledgment",
+        "native permission prompt displayed",
+        "denied Firefox data consent causes no write",
+        "native permission prompt displayed",
+        "stale approved snapshot rejected",
+        "four missing instances saved and verified",
+        "null callsigns, cookies, CSRF and idempotency preserved",
+        "API cross-origin Origin and host-only session verified",
+        "repeat synchronization disabled",
+        "game purchases and Juliet-only entries retained",
+        "changed account rejected before write",
+        "read-only account cannot synchronize",
+        "partial server failure stops after first saved addition",
+        "fresh comparison resumes without duplicate",
+        "problem+json CSRF diagnostic preserved",
+        "malformed success response never counted or retried",
+        "incomplete pagination blocks plan",
+        "invalid replacement clears prior consent",
+        "concurrent extension tab cannot write",
+        "RSI collector, background transfer and existing comparison tab",
+        "identical fresh export resets consent without automatic writes",
+        "new export stops subsequent writes during synchronization",
+        "uncertain timed-out write stops without retry",
+        "timeout recovery compares saved state before resuming",
+        "only expected own-hangar mutations occurred"
+      ],
+      "synthetic": true,
+      "scenario": "full",
+      "unmodifiedPackage": true,
+      "nativePermissionPrompts": true,
+      "productionRequests": false,
+      "preflightsObserved": 0
+    },
+    "warning": "After the 30 passed assertions and result write, Selenium BiDi network callback raced WebDriver shutdown: AttributeError NoneType has no attribute send. Original harness was not edited; this cleanup warning is not an extension or AMO validator warning.",
+    "receipt": "output/native-sync/firefox-nzhvl6d3/result.json"
+  },
+  "mozillaLint": {
+    "status": "PASS",
+    "tool": "web-ext",
+    "version": "10.9.0",
+    "errors": 0,
+    "warnings": 0,
+    "notices": 0,
+    "packageSha256": "4ddd259e8570df2974c2a118b035575cac531fcfea0bd54b5f01f580a84538fc",
+    "receipt": "docs/evidence/web-ext-0.4.1.json",
+    "exclusions": [],
+    "disabledRules": []
+  },
+  "reproducibleArchives": {
+    "status": "PASS",
+    "twoBuildsSameSha256": true,
+    "fixedZipMetadata": true
+  },
+  "sanitizer": {
+    "firefox": "Native Document.parseHTML, minimum 148, no third-party runtime files",
+    "chromeFallback": {
+      "name": "DOMPurify",
+      "version": "3.5.1",
+      "npmIntegrity": "sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==",
+      "unmodifiedDist": true,
+      "sha256": "2d08d79823d4ec3e388f56f29a8e4b4c8e2ac40bc2a752295a98fc45c9fda39b",
+      "license": "Apache-2.0"
+    }
+  },
+  "historicalEvidence": {
+    "scope": "0.4.0 native PHP/MySQL flow evidence remains bound to the exact historical archive hashes; no backend rerun or attribution to 0.4.1 bytes",
+    "reference": "docs/evidence/publication-0.4.0.json"
+  },
+  "notExecuted": [
+    "Live RSI real-account acceptance",
+    "Authorized Juliet required session-contract delivery and production-account acceptance",
+    "AMO upload, remote validation, signing and store-installed acceptance",
+    "Chrome Web Store upload"
+  ],
+  "ownerTasks": [
+    "Manual package acceptance",
+    "Provision dedicated private reviewer access for all restricted RSI and Juliet workflows",
+    "Deliver and verify required Juliet session contract before claiming full live synchronization",
+    "Provide publisher support email if requested in the submission form"
+  ]
+}

@@ -1,18 +1,13 @@
-# HangarExportJson 0.4.0
+# HangarExportJson 0.4.1
 
-Exportez votre hangar RSI en JSON local et, si votre compte y est autorisé, synchronisez les véhicules manquants dans votre hangar Juliet après comparaison et validation.
+Correction de l’avertissement Mozilla « Unsafe assignment to innerHTML » : les pages RSI passent désormais par le parseur HTML sécurisé natif de Firefox, avec suppression des scripts, styles, médias, cadres et attributs inutiles. Le contenu reçu n’est jamais inséré dans la page affichée.
 
-- L’export JSON reste utilisable sans Juliet.
-- La synchronisation exige une session Juliet connectée, les accès au catalogue et au hangar personnel, ainsi que les modules activés. Les accès publics ou insuffisants sont refusés explicitement.
-- Les droits sont contrôlés après la lecture et avant chaque ajout. Une erreur invalide le bilan ; aucune mutation incertaine n’est rejouée automatiquement.
-- Les erreurs sont regroupées par famille avec un code stable et une consigne en français. Les codes historiques du JSON sont conservés.
-- Les archives Firefox et Chrome comprennent les icônes de l’extension. Une politique de confidentialité et un guide de dépannage accompagnent cette version.
-- Le client utilise l’API dédiée de Juliet avec sa session normale, au lieu des anciennes routes retirées du site web. La synchronisation exige le nouveau contrat de connexion Juliet avec vérification RSI ; les anciennes instances ne sont pas déclarées compatibles.
+Cette version exige **Firefox 148 ou supérieur**. Le minimum Chrome reste 121 grâce à un nettoyage local embarqué dans son archive dédiée. Si aucun parseur sécurisé n’est disponible, la collecte s’arrête avec le code `SANITIZER_UNAVAILABLE`.
 
-Les exports restent au format 2 avec `complete: false`. Les diagnostics et les modèles ambigus doivent être examinés. L’extension ne supprime et ne renomme aucun véhicule Juliet ; elle n’ajoute pas automatiquement les loaners temporaires.
+Le format JSON 2, les quantités, variantes, noms personnalisés et contrôles de pagination sont conservés. Les tests couvrent les chargements de ressources indésirables, les deux modes de nettoyage et le refus lorsque le nettoyage est indisponible.
 
-Les preuves locales, la recette du serveur et les limites sont consignées dans `docs/VALIDATION.md`. Les captures de présentation utilisent des données fictives. Les signatures, identifiants de boutique et liens de téléchargement publics ne sont ajoutés qu’après les résultats réels des fournisseurs.
+Depuis la 0.4.0 : export JSON autonome, comparaison facultative et ajout des exemplaires manquants dans le hangar personnel Juliet après validation ; accès refusé aux visiteurs publics et comptes sans droits ou sans vérification RSI ; familles d’erreurs et codes explicites. Le compte et les accès sont revérifiés avant chaque ajout. Aucune suppression ni modification automatique des noms.
 
-Archives candidates : `HangarExportJson-0.4.0-chrome.zip` et `HangarExportJson-0.4.0-firefox.zip`, accompagnées de leurs empreintes SHA-256. Firefox 142+ et Chrome 121+ sur ordinateur sont les cibles déclarées.
+La synchronisation nécessite une version de Juliet exposant le nouveau contrat de session avec `rsiVerified` booléen. La livraison de ce contrat et sa recette sur le site déployé restent à effectuer par son propriétaire. L’export JSON fonctionne sans Juliet. Les exports portent toujours `complete: false` et les diagnostics doivent être examinés.
 
-Projet gratuit et open source, sous licence MIT, créé par ussmarines. Sans affiliation avec Cloud Imperium Games. Aucun achat ni don requis.
+Projet gratuit et open source sous licence MIT, créé par ussmarines, sans affiliation avec Cloud Imperium Games. Les données des captures sont fictives. Les archives de préparation sont non signées ; leur validation locale ne constitue pas une acceptation AMO.

@@ -1,6 +1,10 @@
-# Browser compatibility — 0.4.0 candidate
+# Browser compatibility — 0.4.1 candidate
 
-Current corrected 0.4.0 packages pass native Windows full-flow tests in Firefox 161.0.1 (**30 checks**) and Chrome 158.0.8127.108 (**27 checks**), plus inconsistent-readback scenarios. Both use a strict Juliet web tab and the separate API origin with the browser-managed host-only HttpOnly session. Native optional permissions are approved/refused in fresh profiles. These runs use synthetic intercepted responses; PHP/MySQL integration and public read-only results are recorded separately in [validation](VALIDATION.md). They do not prove OAuth or live-account writes. Declared minima remain Firefox 142 and Chrome 121; no claim is made for every intermediate version or untested branded browser.
+Firefox 0.4.1 now requires **148+**, using the native safe HTML Sanitizer API. Its archive omits DOMPurify entirely. Chrome keeps its **121+** minimum through an unmodified local DOMPurify 3.5.1 fallback. Feature detection selects native parsing where available; no unsafe parsing fallback is used. Current-package tests: Chromium 156 export suite 27 checks, synchronization mock suite, and native Firefox 161.0.1 full flow 30 checks. The native run passed its assertions and exited 0; a Selenium BiDi callback exception during teardown is retained in the validation receipt and is not an extension or AMO validator warning. Every intermediate browser version is not individually qualified.
+
+## Historical 0.4.0 evidence
+
+Historical corrected 0.4.0 packages pass native Windows full-flow tests in Firefox 161.0.1 (**30 checks**) and Chrome 158.0.8127.108 (**27 checks**), plus inconsistent-readback scenarios. Both use a strict Juliet web tab and the separate API origin with the browser-managed host-only HttpOnly session. Native optional permissions are approved/refused in fresh profiles. These runs use synthetic intercepted responses; PHP/MySQL integration and public read-only results are recorded separately in [validation](VALIDATION.md). They do not prove OAuth or live-account writes. Declared minima remain Firefox 142 and Chrome 121; no claim is made for every intermediate version or untested branded browser.
 
 ## Historical 0.3.0 evidence
 

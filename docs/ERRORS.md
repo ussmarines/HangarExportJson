@@ -64,6 +64,7 @@ Ces codes préexistants restent inchangés dans errors[].code, avec errors[].pag
 
 | Code | Famille | Message et action |
 | --- | --- | --- |
+| SANITIZER_UNAVAILABLE | RSI_COLLECTION | Le nettoyage sécurisé des pages RSI est indisponible. Rechargez l’extension puis refaites un export. |
 | RATE_LIMITED | RSI_NETWORK | RSI limite les requêtes. Patientez avant de refaire un export. |
 | HTTP_ERROR | RSI_NETWORK | RSI a refusé la lecture d’une page. Vérifiez votre connexion à RSI puis refaites un export. |
 | REQUEST_TIMEOUT | RSI_NETWORK | Une page RSI ne répond pas. Refaites un export lorsque RSI est disponible. |

@@ -74,7 +74,9 @@ const api = require('../extension/core.js');
         ),
       ],
       2,
-      '<img src="https://example.invalid/must-not-load.png"><script src="https://example.invalid/must-not-run.js"></script>',
+      '<img src="https://example.invalid/must-not-load.png"><script src="https://example.invalid/must-not-run.js"></script>' +
+      '<iframe src="https://example.invalid/frame"></iframe><style>@import "https://example.invalid/style";</style>' +
+      '<link rel="stylesheet" href="https://example.invalid/sheet"><object data="https://example.invalid/object"></object>',
     ),
   };
   const inclusionPages = {
@@ -255,6 +257,44 @@ const api = require('../extension/core.js');
     assert.equal(oversized.errors[0].code, 'RESPONSE_LIMIT');
     // Exercise the production parser with synthetic DOM. No real RSI HTML is saved.
     await tab.addScriptTag({ path: path.join(extension, 'core.js') });
+    await tab.addScriptTag({ path: path.join(extension, 'vendor/purify.js') });
+    await tab.addScriptTag({ path: path.join(extension, 'rsi-html.js') });
+    const sanitizerChecks = await tab.evaluate((html) => {
+      const nativeParser = Document.parseHTML;
+      const sanitizer = globalThis.DOMPurify;
+      const check = () => {
+        const clean = HangarRsiHtml.parse(html);
+        return {
+          parsed: HangarExportJson.parse(clean, 1),
+          activeNodes: clean.querySelectorAll('script,style,iframe,img,object,embed,svg,math,base,link,meta,template').length,
+          unexpectedAttributes: [...clean.querySelectorAll('*')].flatMap((node) =>
+            [...node.attributes].filter((attr) => !['class', 'href'].includes(attr.name))).length,
+        };
+      };
+      try {
+        const native = check();
+        Document.parseHTML = undefined;
+        const fallback = check();
+        globalThis.DOMPurify = undefined;
+        let unavailable;
+        try { HangarRsiHtml.parse(html); } catch (error) { unavailable = error.message; }
+        return { native, fallback, unavailable };
+      } finally {
+        Document.parseHTML = nativeParser;
+        globalThis.DOMPurify = sanitizer;
+      }
+    }, '<section onclick="bad()" data-private="discard"><main>' + fixtures[1] +
+       '</main><script>bad()</script><img src="https://example.invalid/sanitizer-image">' +
+       '<iframe src="https://example.invalid/sanitizer-frame"></iframe>' +
+       '<style>@import "https://example.invalid/sanitizer-style";</style></section>');
+    for (const branch of ['native', 'fallback']) {
+      assert.equal(sanitizerChecks[branch].activeNodes, 0, branch);
+      assert.equal(sanitizerChecks[branch].unexpectedAttributes, 0, branch);
+      assert.equal(sanitizerChecks[branch].parsed.nextPage, 2, branch);
+      assert.equal(sanitizerChecks[branch].parsed.entries.length, 1, branch);
+    }
+    assert.deepEqual(sanitizerChecks.native.parsed, sanitizerChecks.fallback.parsed);
+    assert.equal(sanitizerChecks.unavailable, 'SANITIZER_UNAVAILABLE');
     const parsed = await tab.evaluate(
       ({ html }) => {
         const template = document.createElement('template');
@@ -356,6 +396,9 @@ const api = require('../extension/core.js');
             'stream byte limit',
             'next versus last pagination',
             'untrusted labels',
+            'native sanitized parser preserves fleet and pagination without resource requests',
+            'Chromium fallback removes active nodes and attributes with identical fleet output',
+            'missing sanitizer fails closed',
           ],
           screenshots: [
             path.join(output, 'synthetic-export.png'),

@@ -1,15 +1,15 @@
-# Recette manuelle — HangarExportJson 0.4.0
+# Recette manuelle — HangarExportJson 0.4.1
 
-Cette livraison sert à tes tests avant une éventuelle release officielle. Les [ZIP Firefox et Chrome](deliverables/0.4.0/README.md) sont distincts, avec leurs empreintes SHA-256. Aucun XPI signé, référencement en boutique, tag ou release officielle 0.4.0 n’est créé.
+Cette livraison sert à tes tests avant une éventuelle release officielle. Les [ZIP Firefox et Chrome](deliverables/0.4.1/README.md) sont distincts, avec leurs empreintes SHA-256. Aucun XPI signé, référencement en boutique, tag ou release officielle 0.4.1 n’est créé.
 
 ## Installation
 
 Décompresse le ZIP de ton navigateur dans un dossier stable. Le dossier à sélectionner doit contenir directement `manifest.json`.
 
-- **Firefox 142+** : ouvre `about:debugging#/runtime/this-firefox`, puis **Charger un module complémentaire temporaire…** et sélectionne `manifest.json`. Ce chargement disparaît au redémarrage de Firefox.
+- **Firefox 148+** : ouvre `about:debugging#/runtime/this-firefox`, puis **Charger un module complémentaire temporaire…** et sélectionne `manifest.json`. Ce chargement disparaît au redémarrage de Firefox.
 - **Chrome 121+** : ouvre `chrome://extensions`, active le **Mode développeur**, puis **Charger l’extension non empaquetée** et sélectionne le dossier extrait.
 
-Recharge ensuite ton onglet du hangar RSI. Le numéro affiché dans le gestionnaire d’extensions doit être **0.4.0**. Évite de laisser une autre version de HangarExportJson active en parallèle.
+Recharge ensuite ton onglet du hangar RSI. Le numéro affiché dans le gestionnaire d’extensions doit être **0.4.1**. Évite de laisser une autre version de HangarExportJson active en parallèle.
 
 ## Export JSON autonome
 
@@ -44,10 +44,10 @@ Après une interruption, compare de nouveau avant de reprendre : une requête pe
 
 ## Retour de test
 
-Note le navigateur et sa version, le numéro 0.4.0, l’action, le résultat attendu/obtenu et les codes d’erreur. Utilise des exemples fictifs pour un retour public. N’ajoute pas de cookie, jeton ou export personnel dans une issue. La [référence des erreurs](docs/ERRORS.md) indique les familles et les consignes.
+Note le navigateur et sa version, le numéro 0.4.1, l’action, le résultat attendu/obtenu et les codes d’erreur. Utilise des exemples fictifs pour un retour public. N’ajoute pas de cookie, jeton ou export personnel dans une issue. La [référence des erreurs](docs/ERRORS.md) indique les familles et les consignes.
 
 ## English
 
-This is an unsigned manual test build, not an official release. Extract the browser-specific ZIP. Firefox: temporarily load `manifest.json` through `about:debugging`; Chrome: load the extracted directory through `chrome://extensions` in Developer mode. Reload RSI and verify version 0.4.0.
+This is an unsigned manual test build, not an official release. Extract the browser-specific ZIP. Firefox: temporarily load `manifest.json` through `about:debugging`; Chrome: load the extracted directory through `chrome://extensions` in Developer mode. Reload RSI and verify version 0.4.1.
 
 Test local JSON download independently of Juliet. For synchronization, first verify explicit refusals for anonymous/unauthorized accounts. Authorized additions require Juliet’s new RSI-verification session contract, enabled modules and personal-hangar permissions. Review the displayed account and proposed additions before approving. Refresh Juliet and compare again to check that no duplicate addition is proposed. An older deployed Juliet version without the mandatory boolean can return `HEJ_AUTH_SESSION_INVALID`; JSON export remains usable.

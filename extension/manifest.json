@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HangarExportJson",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Export RSI vehicles as JSON, compare with Juliet and synchronize missing hangar entries after review.",
   "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "64": "icons/icon-64.png", "96": "icons/icon-96.png", "128": "icons/icon-128.png" },
   "permissions": ["storage", "scripting"],
@@ -22,7 +22,9 @@
       ],
       "js": [
         "errors.js",
+        "vendor/purify.js",
         "core.js",
+        "rsi-html.js",
         "content.js"
       ],
       "run_at": "document_idle"
@@ -31,7 +33,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "hangarexportjson@ussmarines",
-      "strict_min_version": "142.0",
+      "strict_min_version": "148.0",
       "data_collection_permissions": {
         "required": [
           "none"

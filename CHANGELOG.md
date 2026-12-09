@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 — Submission candidate
+
+- Remove the dynamic innerHTML assignment reported by Mozilla. Parse RSI responses with the native safe Document.parseHTML API, strip resource/active elements and retain only class/href attributes. Never attach fetched nodes to the live page.
+- Require Firefox 148+ for the native sanitizer; keep Chrome 121+ using an unmodified, pinned DOMPurify 3.5.1 fallback in the Chrome package only, with its Apache-2.0 license. Do not suppress linter rules or modify third-party code.
+- Fail closed with the documented SANITIZER_UNAVAILABLE collection diagnostic if no safe parser is available. Preserve JSON format 2, quantities, names and pagination.
+- Add browser regression coverage for native/fallback equivalence, resource traps, removed attributes and missing sanitizer support. Prepare detailed Firefox version/reviewer notes, listing fields, source archive, icon, screenshots and submission guide. Credentials must be supplied privately by the publisher; Juliet's required session contract still needs authorized server delivery.
+- Preserve the 0.4.0 deliverables and their historical evidence. This new candidate remains unsigned; no store publication or official release is performed.
+
 ## 0.4.0 — Unreleased
 
 - Keep public JSON export independent of Juliet. Refuse synchronization before reading inventory unless the connected session has catalog/hangar access, own-hangar write permission and both modules enabled.

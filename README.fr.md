@@ -1,10 +1,12 @@
 # HangarExportJson
 
-**[Version de test 0.4.0 : ZIP Firefox et Chrome](deliverables/0.4.0/README.md) · [Dernière release officielle : 0.3.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) · [English](README.md)**
+**[Version de test 0.4.1 : ZIP Firefox et Chrome](deliverables/0.4.1/README.md) · [Dernière release officielle : 0.3.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) · [English](README.md)**
 
-La **0.4.0 est livrée pour tes tests**, sans release officielle ni signature boutique. Les [ZIP dédiés](deliverables/0.4.0/README.md) et le [guide de recette](TESTING.md) sont disponibles dans le dépôt. L’export JSON fonctionne sans Juliet. La synchronisation exige une session Juliet connectée et vérifiée RSI, les accès au catalogue et au hangar personnel, ainsi que les modules activés. Un utilisateur public reçoit un refus explicite. Voir les [codes d’erreur](docs/ERRORS.md), la [confidentialité](PRIVACY.md) et le [dossier de publication](docs/publication/README.md).
+La **0.4.1 est livrée pour tes tests**, sans release officielle ni signature boutique. Les [ZIP dédiés](deliverables/0.4.1/README.md) et le [guide de recette](TESTING.md) sont disponibles dans le dépôt. L’export JSON fonctionne sans Juliet. La synchronisation exige une session Juliet connectée et vérifiée RSI, les accès au catalogue et au hangar personnel, ainsi que les modules activés. Un utilisateur public reçoit un refus explicite. Voir les [codes d’erreur](docs/ERRORS.md), la [confidentialité](PRIVACY.md) et le [dossier de publication](docs/publication/README.md).
 
-Extension de bureau pour exporter les véhicules du hangar RSI en JSON, les comparer à votre hangar Juliet et ajouter les exemplaires manquants après validation. Sans dépendance à l’exécution. Firefox 142+ et Chrome 121+ ; les autres navigateurs Chromium restent des cibles compatibles. [Compatibilité et preuves](docs/BROWSERS.md).
+Extension de bureau pour exporter les véhicules du hangar RSI en JSON, les comparer à votre hangar Juliet et ajouter les exemplaires manquants après validation. Firefox utilise son parseur HTML sécurisé natif ; Chrome embarque un nettoyage de secours local. Firefox 148+ et Chrome 121+ ; les autres navigateurs Chromium restent des cibles compatibles. [Compatibilité et preuves](docs/BROWSERS.md).
+
+[Préparer la soumission Firefox 0.4.1](docs/publication/FIREFOX.md) : correction du parseur signalé par Mozilla, Firefox 148 minimum.
 
 **Synchronisation Juliet :** cliquez sur **Synchroniser avec Juliet** dans RSI, ou ouvrez l’extension pour choisir un JSON existant. Votre onglet Juliet connecté est détecté après accord d’accès au site. La comparaison conserve les quantités et signale les modèles inconnus, les noms différents et les véhicules présents uniquement dans Juliet. L’option automatique ouvre la comparaison après chaque export ; les ajouts exigent la validation du bilan. [Guide d’utilisation](docs/SYNCHRONISATION.md).
 
@@ -48,7 +50,7 @@ Opera partage le code Chromium. Son chargement réel n’a pas encore été test
 3. Sélectionnez `manifest.json` dans le dossier extrait.
 4. Ouvrez ou rechargez [Mon hangar RSI](https://robertsspaceindustries.com/account/pledges). Si nécessaire, accordez l’accès à ce site uniquement.
 
-**Le module disparaît au redémarrage de Firefox.** Une installation persistante sur Firefox standard exige une signature Mozilla, avec publication AMO ou distribution signée privée. Aucun XPI signé n’est fourni actuellement. Ne désactivez pas les protections du navigateur. La version locale 0.3.0 déclare Firefox 142 minimum pour son consentement aux transmissions ; le retour utilisateur précédent concernait l’export 0.2.x.
+**Le module disparaît au redémarrage de Firefox.** Une installation persistante sur Firefox standard exige une signature Mozilla, avec publication AMO ou distribution signée privée. Aucun XPI signé n’est fourni actuellement. Ne désactivez pas les protections du navigateur. La version locale 0.3.0 déclare Firefox 148 minimum pour son consentement aux transmissions ; le retour utilisateur précédent concernait l’export 0.2.x.
 
 ### Edge, Brave et Vivaldi
 
