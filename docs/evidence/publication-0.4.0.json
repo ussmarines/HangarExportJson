@@ -85,6 +85,8 @@
     "archives": {
       "chrome": "b0926a143d9b41d93b419e2179223c7e2270f567ccd8514d36d9d2cc12323062",
       "firefox": "d0284e414d72087d77e07add4deea0689a9d08e4ca3778bbeeeb6573aa26751e"
-    }
+    },
+    "canonicalComparisonReceipt": "docs/evidence/delivery-canonical-comparison-0.4.0.json",
+    "nativeQualification": "PASS_REUSED_BY_SCOPE; original executed hashes retained separately; no direct native attribution to delivered container hashes"
   }
 }

@@ -1,0 +1,359 @@
+{
+  "status": "PASS_CANONICAL_RUNTIME_EQUIVALENCE_WITH_RETAINED_REFERENCE",
+  "version": "0.4.0",
+  "sourceCommitAtComparison": "782c0c37f93d1c3bfdb179bdff5aaf90f748754a",
+  "reference": "docs/evidence/publication-0.4.0.json delivery.runtimeCanonicalSha256; captured before LF normalization and asserted equal immediately after",
+  "nativeOriginalZipCopiesRetained": false,
+  "archives": [
+    {
+      "browser": "chrome",
+      "nativeExecutedArchiveSha256": "2e5f65e5c6b22f6909ed00d227b8adb03af2d5e6f0e08edabcb449cc42300f14",
+      "deliveredArchiveSha256": "b0926a143d9b41d93b419e2179223c7e2270f567ccd8514d36d9d2cc12323062",
+      "containersAreDifferent": true,
+      "deliveredZipTimestamp": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "members": [
+        {
+          "path": "LICENSE",
+          "deliveredRawSha256": "5a2970161aa85d15f7de776a97c6516d4d1994be6a15b7ab7ba6a96b754b9b88",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "background.js",
+          "deliveredRawSha256": "26261c09e9fbb7ab159e6612142c98532ad4f278b1806f0db329f3f0c84ef717",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "26261c09e9fbb7ab159e6612142c98532ad4f278b1806f0db329f3f0c84ef717",
+          "deliveredCanonicalSha256": "26261c09e9fbb7ab159e6612142c98532ad4f278b1806f0db329f3f0c84ef717"
+        },
+        {
+          "path": "content.js",
+          "deliveredRawSha256": "fe5a5217896189ba7b50a8a0f978b5b3fdef70a0e33c49df65179c7de23080b3",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "fe5a5217896189ba7b50a8a0f978b5b3fdef70a0e33c49df65179c7de23080b3",
+          "deliveredCanonicalSha256": "fe5a5217896189ba7b50a8a0f978b5b3fdef70a0e33c49df65179c7de23080b3"
+        },
+        {
+          "path": "core.js",
+          "deliveredRawSha256": "e1428ec74bc79024954b3a17a76fced186ada41b8413dfdb1c4d6a9e994b5a95",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "e1428ec74bc79024954b3a17a76fced186ada41b8413dfdb1c4d6a9e994b5a95",
+          "deliveredCanonicalSha256": "e1428ec74bc79024954b3a17a76fced186ada41b8413dfdb1c4d6a9e994b5a95"
+        },
+        {
+          "path": "errors.js",
+          "deliveredRawSha256": "bfefa8931e2f318c681fc4ba9f388ee3fd32042416bd04741d57f4b099752c33",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "bfefa8931e2f318c681fc4ba9f388ee3fd32042416bd04741d57f4b099752c33",
+          "deliveredCanonicalSha256": "bfefa8931e2f318c681fc4ba9f388ee3fd32042416bd04741d57f4b099752c33"
+        },
+        {
+          "path": "icons/icon-128.png",
+          "deliveredRawSha256": "980c67d168d0b4bd1f018586add19f36b8a72a336d3ac6b00ddd85ba4a00ad06",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "icons/icon-16.png",
+          "deliveredRawSha256": "802ba5bde21eaa47942df921db9767cfca0405e43b990004915cc21f504f2ee4",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "icons/icon-32.png",
+          "deliveredRawSha256": "00b710da51a98b5c64f04b5c64d19190364077a034f1790df0e29832c5f9b55a",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "icons/icon-48.png",
+          "deliveredRawSha256": "2d562dc33b58da22dd9041a4422c847fd815db0b517c2b853373dcf6b8b2bc48",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "icons/icon-64.png",
+          "deliveredRawSha256": "94ee0badf2dd61307120b620498edca3bab595755a84ff6b97df68ceea6b43b2",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "icons/icon-96.png",
+          "deliveredRawSha256": "a456b9d5ae066612f5183c404841a78a94d202ec0c626118f65705d5d2ffb3e1",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "juliet-client.js",
+          "deliveredRawSha256": "4a7084efb8f27afdc5d407a91c5717e312f7ac02954735dfc22846437035872d",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "4a7084efb8f27afdc5d407a91c5717e312f7ac02954735dfc22846437035872d",
+          "deliveredCanonicalSha256": "4a7084efb8f27afdc5d407a91c5717e312f7ac02954735dfc22846437035872d"
+        },
+        {
+          "path": "manifest.json",
+          "deliveredRawSha256": "7049ac20e1bdf083884d767090e682948333807b5d5316394e175fc97be45c12",
+          "nativeRawSha256": null,
+          "comparison": "DERIVED_MANIFEST_MATCHES_UNCHANGED_CANONICAL_SOURCE",
+          "sourceCanonicalSha256BeforeLF": "4d11d6f0b3ae45e9174e68c85101959073bdadcbd6cc2ed941b79c4608403bac",
+          "currentSourceCanonicalSha256": "4d11d6f0b3ae45e9174e68c85101959073bdadcbd6cc2ed941b79c4608403bac",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "sync-core.js",
+          "deliveredRawSha256": "2d22a615c49c196719554a8461c7e3a460467dfb7a9a73ba68edaa478a7884b6",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "2d22a615c49c196719554a8461c7e3a460467dfb7a9a73ba68edaa478a7884b6",
+          "deliveredCanonicalSha256": "2d22a615c49c196719554a8461c7e3a460467dfb7a9a73ba68edaa478a7884b6"
+        },
+        {
+          "path": "sync.css",
+          "deliveredRawSha256": "be6cd595d14a43cac6273c952cc4f791ad5e9a5744c6935799510fd9cea44305",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "be6cd595d14a43cac6273c952cc4f791ad5e9a5744c6935799510fd9cea44305",
+          "deliveredCanonicalSha256": "be6cd595d14a43cac6273c952cc4f791ad5e9a5744c6935799510fd9cea44305"
+        },
+        {
+          "path": "sync.html",
+          "deliveredRawSha256": "73db19a2460f361db5206ba4b37e543dd06254c2d3b5e99e62bfb2ad6617794c",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "73db19a2460f361db5206ba4b37e543dd06254c2d3b5e99e62bfb2ad6617794c",
+          "deliveredCanonicalSha256": "73db19a2460f361db5206ba4b37e543dd06254c2d3b5e99e62bfb2ad6617794c"
+        },
+        {
+          "path": "sync.js",
+          "deliveredRawSha256": "719214e6b38410e27e6b12c3990c67fa1e8240603732e5cf514f894d244a049f",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "719214e6b38410e27e6b12c3990c67fa1e8240603732e5cf514f894d244a049f",
+          "deliveredCanonicalSha256": "719214e6b38410e27e6b12c3990c67fa1e8240603732e5cf514f894d244a049f"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "nativeExecutedArchiveSha256": "1a1269220e196b957acb1a75bb7e33c55fcdbd3c4f279079ba2c456837233826",
+      "deliveredArchiveSha256": "d0284e414d72087d77e07add4deea0689a9d08e4ca3778bbeeeb6573aa26751e",
+      "containersAreDifferent": true,
+      "deliveredZipTimestamp": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "members": [
+        {
+          "path": "LICENSE",
+          "deliveredRawSha256": "5a2970161aa85d15f7de776a97c6516d4d1994be6a15b7ab7ba6a96b754b9b88",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "background.js",
+          "deliveredRawSha256": "26261c09e9fbb7ab159e6612142c98532ad4f278b1806f0db329f3f0c84ef717",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "26261c09e9fbb7ab159e6612142c98532ad4f278b1806f0db329f3f0c84ef717",
+          "deliveredCanonicalSha256": "26261c09e9fbb7ab159e6612142c98532ad4f278b1806f0db329f3f0c84ef717"
+        },
+        {
+          "path": "content.js",
+          "deliveredRawSha256": "fe5a5217896189ba7b50a8a0f978b5b3fdef70a0e33c49df65179c7de23080b3",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "fe5a5217896189ba7b50a8a0f978b5b3fdef70a0e33c49df65179c7de23080b3",
+          "deliveredCanonicalSha256": "fe5a5217896189ba7b50a8a0f978b5b3fdef70a0e33c49df65179c7de23080b3"
+        },
+        {
+          "path": "core.js",
+          "deliveredRawSha256": "e1428ec74bc79024954b3a17a76fced186ada41b8413dfdb1c4d6a9e994b5a95",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "e1428ec74bc79024954b3a17a76fced186ada41b8413dfdb1c4d6a9e994b5a95",
+          "deliveredCanonicalSha256": "e1428ec74bc79024954b3a17a76fced186ada41b8413dfdb1c4d6a9e994b5a95"
+        },
+        {
+          "path": "errors.js",
+          "deliveredRawSha256": "bfefa8931e2f318c681fc4ba9f388ee3fd32042416bd04741d57f4b099752c33",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "bfefa8931e2f318c681fc4ba9f388ee3fd32042416bd04741d57f4b099752c33",
+          "deliveredCanonicalSha256": "bfefa8931e2f318c681fc4ba9f388ee3fd32042416bd04741d57f4b099752c33"
+        },
+        {
+          "path": "icons/icon-128.png",
+          "deliveredRawSha256": "980c67d168d0b4bd1f018586add19f36b8a72a336d3ac6b00ddd85ba4a00ad06",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "icons/icon-16.png",
+          "deliveredRawSha256": "802ba5bde21eaa47942df921db9767cfca0405e43b990004915cc21f504f2ee4",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "icons/icon-32.png",
+          "deliveredRawSha256": "00b710da51a98b5c64f04b5c64d19190364077a034f1790df0e29832c5f9b55a",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "icons/icon-48.png",
+          "deliveredRawSha256": "2d562dc33b58da22dd9041a4422c847fd815db0b517c2b853373dcf6b8b2bc48",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "icons/icon-64.png",
+          "deliveredRawSha256": "94ee0badf2dd61307120b620498edca3bab595755a84ff6b97df68ceea6b43b2",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "icons/icon-96.png",
+          "deliveredRawSha256": "a456b9d5ae066612f5183c404841a78a94d202ec0c626118f65705d5d2ffb3e1",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "CURRENT_COMMITTED_SOURCE_BYTES_VERIFIED",
+          "changeRecord": "Binary icon and license payloads were not modified by the LF normalization workflow",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "juliet-client.js",
+          "deliveredRawSha256": "4a7084efb8f27afdc5d407a91c5717e312f7ac02954735dfc22846437035872d",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "4a7084efb8f27afdc5d407a91c5717e312f7ac02954735dfc22846437035872d",
+          "deliveredCanonicalSha256": "4a7084efb8f27afdc5d407a91c5717e312f7ac02954735dfc22846437035872d"
+        },
+        {
+          "path": "manifest.json",
+          "deliveredRawSha256": "ddf28f06d01683b1ef693a899ad2d7de9cf4215be1e2bfe849099bdc94838080",
+          "nativeRawSha256": null,
+          "comparison": "DERIVED_MANIFEST_MATCHES_UNCHANGED_CANONICAL_SOURCE",
+          "sourceCanonicalSha256BeforeLF": "4d11d6f0b3ae45e9174e68c85101959073bdadcbd6cc2ed941b79c4608403bac",
+          "currentSourceCanonicalSha256": "4d11d6f0b3ae45e9174e68c85101959073bdadcbd6cc2ed941b79c4608403bac",
+          "nativeRawMemberComparison": "UNAVAILABLE_ORIGINAL_ZIP_NOT_RETAINED"
+        },
+        {
+          "path": "sync-core.js",
+          "deliveredRawSha256": "2d22a615c49c196719554a8461c7e3a460467dfb7a9a73ba68edaa478a7884b6",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "2d22a615c49c196719554a8461c7e3a460467dfb7a9a73ba68edaa478a7884b6",
+          "deliveredCanonicalSha256": "2d22a615c49c196719554a8461c7e3a460467dfb7a9a73ba68edaa478a7884b6"
+        },
+        {
+          "path": "sync.css",
+          "deliveredRawSha256": "be6cd595d14a43cac6273c952cc4f791ad5e9a5744c6935799510fd9cea44305",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "be6cd595d14a43cac6273c952cc4f791ad5e9a5744c6935799510fd9cea44305",
+          "deliveredCanonicalSha256": "be6cd595d14a43cac6273c952cc4f791ad5e9a5744c6935799510fd9cea44305"
+        },
+        {
+          "path": "sync.html",
+          "deliveredRawSha256": "73db19a2460f361db5206ba4b37e543dd06254c2d3b5e99e62bfb2ad6617794c",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "73db19a2460f361db5206ba4b37e543dd06254c2d3b5e99e62bfb2ad6617794c",
+          "deliveredCanonicalSha256": "73db19a2460f361db5206ba4b37e543dd06254c2d3b5e99e62bfb2ad6617794c"
+        },
+        {
+          "path": "sync.js",
+          "deliveredRawSha256": "719214e6b38410e27e6b12c3990c67fa1e8240603732e5cf514f894d244a049f",
+          "nativeRawSha256": null,
+          "deliveredBytesMatchCommittedSource": true,
+          "comparison": "PASS_RETAINED_CANONICAL_BEFORE_LF_EQUALS_DELIVERED",
+          "beforeLFCanonicalSha256": "719214e6b38410e27e6b12c3990c67fa1e8240603732e5cf514f894d244a049f",
+          "deliveredCanonicalSha256": "719214e6b38410e27e6b12c3990c67fa1e8240603732e5cf514f894d244a049f"
+        }
+      ]
+    }
+  ],
+  "qualification": {
+    "directCurrent": "35 unit tests; 24 Chromium export scenarios; cross-origin Chromium synchronization; package/member/hash validation; committed Git bytes; identical two-build ZIP hashes",
+    "nativeReuse": "PASS_REUSED_BY_SCOPE for unchanged runtime behavior only; native tests remain bound to their executed archive SHA-256, not the delivered containers",
+    "newNativeRunPerformed": false,
+    "newMysqlRunPerformed": false
+  },
+  "limits": [
+    "This is a retained canonical-fingerprint comparison, not a fresh raw old-ZIP/new-ZIP member comparison. Original native ZIP copies are unavailable on both sides.",
+    "No invented original archive or old raw member digest was reconstructed.",
+    "Manifest source equivalence and deterministic browser derivation are verified; binary/license non-modification is a workflow record, not an independent old-ZIP raw comparison.",
+    "ZIP container metadata also changed to deterministic timestamps; only canonical runtime payload equivalence is asserted."
+  ]
+}
