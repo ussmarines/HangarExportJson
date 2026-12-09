@@ -1,6 +1,16 @@
 # Downloading and updating releases
 
-## Local 0.4.0 public candidate
+## 0.4.1 — owner-reported store submissions
+
+On 9 December 2026 the owner supplied the [Firefox listing](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) and reported Chrome submitted for Google review. See the [dated status and evidence limits](publication/STATUS.md). The Firefox page could not be retrieved by the public browsing tool; no store-distributed version or signature is asserted. Chrome approval and its public listing remain pending.
+
+Current manual-install [Firefox and Chrome ZIPs](../deliverables/0.4.1/README.md) remain exactly as submitted, with their SHA-256 files. Firefox 0.4.1 requires 148+ for its native safe parser; Chrome requires 121+. No GitHub 0.4.1 tag/release or new store submission is created by the documentation update. The older 0.3.0 GitHub release is a separate historical distribution.
+
+The [Firefox guide](publication/FIREFOX.md), [Chrome guide](publication/CHROME.md) and [French reviewer notes](publication/reviewer-notes-fr.md) retain the owner-selected text. No Juliet demonstration account or test environment is offered. Required server-contract delivery, production account acceptance and store-installed testing are not inferred from local results.
+
+Package verification: `python scripts/verify-package.py --git-ref HEAD`. The current ZIPs are in `output/installable/HangarExportJson-0.4.1-{chrome,firefox}.zip` after packaging; generating documentation/source dossiers does not replace the submitted ZIPs. Historical validation receipts retain the exact hashes and scope of their original runs.
+
+## Historical local 0.4.0 candidate
 
 The owner-selected delivery is now an unsigned manual test build. [Firefox/Chrome ZIPs in the repository](../deliverables/0.4.0/README.md) and the [test guide](../TESTING.md) are available before any official 0.4.0 release. Signing, store submission and official release remain deferred until the owner's test acceptance.
 
@@ -12,7 +22,7 @@ The [publication dossier](publication/README.md) contains original icons, synthe
 
 ## 0.3.0
 
-Download the dedicated [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.3.0/HangarExportJson-0.3.0-chrome.zip) or [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.3.0/HangarExportJson-0.3.0-firefox.zip), then extract and load its root directory. Firefox requires 142+, Chrome 121+. The [GitHub prerelease](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) includes SHA-256 files. Signing and browser-store publication are separate and have not been performed.
+Download the dedicated [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.3.0/HangarExportJson-0.3.0-chrome.zip) or [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.3.0/HangarExportJson-0.3.0-firefox.zip), then extract and load its root directory. Firefox requires 142+, Chrome 121+. The [GitHub release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) includes SHA-256 files. Signing and browser-store publication are separate and have not been performed.
 
 Run `powershell -NoProfile -File scripts/package.ps1` to reproduce both archives under `output/installable/`, then `python scripts/verify-package.py` to verify their allowlist, current source bytes, browser manifests and checksums.
 

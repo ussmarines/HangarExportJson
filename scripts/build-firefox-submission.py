@@ -40,17 +40,9 @@ for locale, headings in [('fr', ['Résumé court', 'Description']), ('en', ['Sho
 add('textes/notes-version-fr.txt', ROOT / 'docs/publication/release-notes.md')
 add('textes/reviewer-notes-en.txt', ROOT / 'docs/publication/reviewer-notes.md')
 add('textes/permissions-et-donnees.md', ROOT / 'docs/publication/permission-disclosures.md')
-files['textes/acces-evaluateur-a-completer.txt'] = (
-    'À renseigner directement dans les notes PRIVÉES Mozilla avant de finaliser.\n'
-    'Aucun identifiant réel ne doit être ajouté au dépôt ou à cette archive.\n\n'
-    'RSI : URL du hangar de test, identifiant, mot de passe, procédure MFA/login, contenu attendu.\n'
-    'Juliet : URL, identifiant, mot de passe, procédure MFA/login.\n'
-    'Vérifier : contrat session rsiVerified booléen livré, compte vérifié RSI, catalogue actif, '
-    'module hangar actif, droits lecture catalogue et lecture/écriture du hangar personnel.\n'
-    'Préciser : inventaire initial de test, modèles disponibles, ajouts autorisés, résultat attendu, '
-    'comment restaurer les données de test et qui contacter en cas de problème.\n'
-    'La recette locale synthétique ne constitue pas un accès de test au site déployé.\n'
-).encode('utf-8')
+reviewer_notes = ROOT / 'docs/publication/reviewer-notes-fr.md'
+assert len(reviewer_notes.read_text('utf-8')) <= 3000, 'French reviewer notes exceed the AMO field limit'
+add('textes/reviewer-notes-fr.txt', reviewer_notes)
 add('images/icon-128.png', ROOT / 'extension/icons/icon-128.png')
 for name in ['export-1280x800.png', 'comparison-1280x800.png', 'access-denied-1280x800.png']:
     add('images/' + name, ROOT / 'assets/store' / name)

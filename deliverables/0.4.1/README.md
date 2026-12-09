@@ -7,7 +7,7 @@ Le ZIP Firefox corrige l’avertissement d’affectation dynamique à innerHTML.
 
 Pour Mozilla, envoyer uniquement le ZIP Firefox dans le champ module. Les textes, captures, notes détaillées et consignes d’accès privé sont expliqués dans le [guide Firefox](../../docs/publication/FIREFOX.md). Le dossier complet est généré par `python scripts/build-publication.py` puis `python scripts/build-firefox-submission.py` dans `output/firefox-submission/`.
 
-Les paquets restent non signés. Aucune soumission, signature, release officielle ou livraison serveur n’a été effectuée. La synchronisation exige le nouveau contrat de session Juliet livré et un compte autorisé, vérifié RSI. L’export JSON fonctionne indépendamment. Avant de finaliser la revue Mozilla, le propriétaire doit fournir les accès de test privés nécessaires aux fonctions restreintes.
+Les ZIP conservés ici restent non signés et leurs octets sont inchangés après soumission. Le propriétaire a communiqué la fiche Firefox et confirmé l’envoi de Chrome pour revue ; voir le [statut daté](../../docs/publication/STATUS.md). Aucune release GitHub 0.4.1 ni livraison serveur n’est effectuée ici. La synchronisation exige un contrat de session Juliet compatible et un compte autorisé, vérifié RSI. L’export JSON fonctionne indépendamment. Aucun compte de démonstration ni environnement d’essai Juliet n’est fourni.
 
 [Guide de test manuel](../../TESTING.md) · [Validation et limites](../../docs/VALIDATION.md) · [Notes de version](../../docs/publication/release-notes.md)
 

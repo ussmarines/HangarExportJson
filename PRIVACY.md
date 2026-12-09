@@ -1,6 +1,6 @@
 # Confidentialité / Privacy — HangarExportJson
 
-Version concernée : 0.4.0. Mise à jour : 9 décembre 2026. Mainteneur : ussmarines.
+Versions concernées : 0.4.0 et 0.4.1 (traitements inchangés). Mise à jour : 9 décembre 2026. Mainteneur : ussmarines.
 
 ## Français
 

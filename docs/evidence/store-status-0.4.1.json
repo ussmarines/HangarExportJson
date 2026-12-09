@@ -1,0 +1,39 @@
+{
+  "version": "0.4.1",
+  "updatedOn": "2026-12-09",
+  "evidenceSource": "Owner statements in this chat; no publisher dashboard accessed",
+  "firefox": {
+    "status": "OWNER_REPORTED_SUBMISSION_WITH_LISTING_URL",
+    "listingUrl": "https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/",
+    "publicPageVerification": "NOT_RETRIEVABLE_BY_PUBLIC_WEB_TOOL",
+    "storeVersionVerified": false,
+    "signatureVerified": false
+  },
+  "chrome": {
+    "status": "IN_REVIEW_REPORTED_BY_OWNER",
+    "listingUrl": null,
+    "approvalVerified": false
+  },
+  "juliet": {
+    "demoAccountProvided": false,
+    "testEnvironmentProvided": false,
+    "productionAcceptanceVerified": false,
+    "requiredServerContractDeliveryVerified": false
+  },
+  "github": {
+    "newTagCreated": false,
+    "newReleaseCreated": false
+  },
+  "submittedArchives": {
+    "chrome": {
+      "path": "deliverables/0.4.1/HangarExportJson-0.4.1-chrome.zip",
+      "sha256": "493abb8e12c8cc159237bc75dd89c1954a0166c404d1535ab6bafd32a9d5339b",
+      "unchangedFromValidatedCandidate": true
+    },
+    "firefox": {
+      "path": "deliverables/0.4.1/HangarExportJson-0.4.1-firefox.zip",
+      "sha256": "4ddd259e8570df2974c2a118b035575cac531fcfea0bd54b5f01f580a84538fc",
+      "unchangedFromValidatedCandidate": true
+    }
+  }
+}

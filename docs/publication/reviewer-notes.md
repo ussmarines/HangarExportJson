@@ -20,13 +20,11 @@ The source bundle contains build/test instructions, synthetic contracts and evid
 
 Privacy policy: `PRIVACY.md`. No telemetry or automatic reports. Downloads and user-confirmed Juliet additions remain under user control.
 
-## Testing account restrictions
+## Restricted Juliet access
 
-Public JSON export requires a normally authenticated RSI hangar. The publisher must arrange dedicated evaluation access; reviewers should not have to supply their personal RSI account or inventory. The public Juliet feature is expected to refuse anonymous, unverified or unauthorized accounts. This refusal is intentional; local export remains available.
+JSON export uses a normally authenticated RSI hangar and works independently of Juliet. The publisher provides no Juliet demonstration account or test environment for this submission. No credentials or Juliet test procedure are included in these notes. Public, unverified or unauthorized Juliet accounts must receive an explicit refusal; this refusal does not establish successful authorized synchronization.
 
-Authorized synchronization requires Juliet’s newly qualified session contract, including mandatory boolean `rsiVerified`. Missing/nonboolean values are rejected as invalid sessions; false requires verification. An older deployment without this field is not asserted compatible. Its authorized production delivery and authenticated acceptance are release prerequisites, distinct from the local synthetic PHP/MySQL recipe.
-
-Before final submission, the publisher must provision dedicated evaluation access for every account-restricted workflow, including a testable RSI hangar for collection and an authorized, RSI-verified Juliet account for synchronization. Supply the test URL, username, password and any MFA/login instructions only in the store’s private Notes to Reviewer. A reviewer’s personal RSI account must not be a prerequisite. Authorized Juliet access must be provisioned by its owner. No such credentials are included here: this part must be completed privately by the publisher before submission. Never place credentials in this document, the source ZIP, GitHub issues or store screenshots. A public account is not a substitute for authorized synchronization acceptance. The repository provides synthetic browser tests and the local PHP/MySQL integration protocol documented in validation, so the flows can be checked without modifying production hangars.
+Synchronization requires Juliet’s compatible session contract, including mandatory boolean rsiVerified. Missing/nonboolean values are rejected as invalid sessions; false requires verification. The local synthetic PHP/MySQL recipe does not attest delivery or authenticated acceptance on the deployed site. See [store status](STATUS.md) for owner-reported submissions and evidence limits.
 
 ## HTML parsing correction in 0.4.1
 

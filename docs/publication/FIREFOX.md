@@ -1,5 +1,7 @@
 # Soumission Firefox — 0.4.1
 
+Statut : le propriétaire a communiqué la [fiche Mozilla](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/). Voir le [registre des boutiques](STATUS.md) pour la portée de cette information.
+
 ## Fichiers à utiliser
 
 Le dossier est généré dans `output/firefox-submission/0.4.1/` et regroupé dans `output/firefox-submission/HangarExportJson-0.4.1-firefox-submission.zip`.
@@ -21,7 +23,7 @@ Depuis [le centre des développeurs Mozilla](https://addons.mozilla.org/develope
 | Résumé | `textes/resume-fr.txt` |
 | Description | `textes/description-fr.txt` |
 | Notes de version détaillées | `textes/notes-version-fr.txt` |
-| Notes privées aux évaluateurs | `textes/reviewer-notes-en.txt`, à compléter avec les accès de test privés |
+| Notes privées aux évaluateurs | `textes/reviewer-notes-fr.txt`, sans identifiants ni procédure d’essai Juliet |
 | Icône | `images/icon-128.png` |
 | Captures | Les trois PNG 1280×800 dans `images/` ; données fictives |
 | Site | https://github.com/ussmarines/HangarExportJson |
@@ -35,11 +37,11 @@ Choisir dans les catégories réellement proposées celle correspondant aux jeux
 
 Le JavaScript du paquet Firefox est lisible, sans minification, compilation ni bibliothèque générée. Le ZIP sources contient les scripts de reproduction, tests et preuves. Il couvre également Chrome : sa dépendance DOMPurify locale n’est pas incluse dans l’archive Firefox.
 
-## Accès de test : à compléter dans les notes privées
+## Accès Juliet réservé
 
-Mozilla exige de pouvoir tester les fonctions nécessitant un compte. **Avant de finaliser, fournir un accès d’évaluation pour RSI et un compte Juliet autorisé**, avec URL, identifiant, mot de passe et instructions de connexion/MFA éventuelles. Utiliser des comptes dédiés et des données de test ; faire provisionner Juliet par son propriétaire. Ne pas imposer aux évaluateurs de posséder leur propre compte ou inventaire personnel.
+Le propriétaire ne fournit aucun compte de démonstration ni environnement d’essai Juliet pour cette soumission. Les [notes françaises](reviewer-notes-fr.md) décrivent cette restriction sans identifiants ni procédure d’essai Juliet. L’export JSON s’utilise avec une session RSI habituelle et reste indépendant de Juliet.
 
-Ne pas enregistrer les identifiants dans le dépôt, les ZIP, les captures ou une issue. Le fichier `textes/acces-evaluateur-a-completer.txt` contient uniquement la liste des renseignements à reporter directement dans le formulaire privé Mozilla. Les tests synthétiques joints complètent cet accès ; ils ne le remplacent pas pour une revue du parcours réel.
+Les tests synthétiques du dépôt restent des preuves locales et ne constituent pas une recette du parcours autorisé sur le site déployé. Ne jamais présenter la synchronisation comme publique ou une validation de boutique comme une preuve de compatibilité du serveur.
 
 **Prérequis Juliet encore ouvert :** le nouveau contrat de session avec `rsiVerified` booléen obligatoire est qualifié localement, mais sa livraison sur le site n’est pas attestée. Un ancien serveur sans ce champ sera refusé avec `HEJ_AUTH_SESSION_INVALID`. Il faut livrer ce contrat et vérifier le compte d’évaluation avant de présenter la synchronisation comme entièrement testable sur le site public. L’export JSON reste indépendant de Juliet.
 
@@ -47,7 +49,7 @@ Ne pas enregistrer les identifiants dans le dépôt, les ZIP, les captures ou un
 
 1. Vérifier le ZIP 0.4.1 et son SHA-256, puis refaire ton test d’export dans Firefox. Le validateur local doit afficher zéro erreur et zéro avertissement ; une validation AMO après téléversement reste distincte.
 2. Coller les textes préparés et joindre les images souhaitées. Contrôler que les URL publiques s’ouvrent sans authentification.
-3. Renseigner les accès de test uniquement dans les notes privées, avec la procédure export, comparaison, validation et relecture. Le compte public doit recevoir un refus explicite ; aucun ajout ne doit partir avant validation.
+3. Utiliser les notes retenues, qui précisent l’absence de compte de démonstration et d’environnement d’essai Juliet. Aucun identifiant ne doit être ajouté au dossier. Le compte public doit recevoir un refus explicite ; aucun ajout ne doit partir avant validation.
 4. Finaliser toi-même la soumission. Après validation/signature Mozilla, installer la version distribuée par la boutique et vérifier version, export, refus public et synchronisation autorisée. Conserver les preuves séparément des résultats locaux.
 
 ## Reproduction du dossier

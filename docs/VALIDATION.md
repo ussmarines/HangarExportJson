@@ -1,12 +1,16 @@
 # Validation and remaining work
 
+## Store submissions reported by the owner — 2026-12-09
+
+The owner supplied the Firefox AMO listing and reported Chrome 0.4.1 submitted for Google review. See [store status](publication/STATUS.md) and its [structured record](evidence/store-status-0.4.1.json). The Firefox page could not be independently retrieved by the public browsing tool; no installed store version or signature is asserted. Chrome approval and its listing URL remain unknown. No production Juliet acceptance, runtime change or replacement of submitted ZIPs is inferred. Historical local receipts retain their original scope and status.
+
 ## Firefox submission correction 0.4.1
 
 The direct dynamic innerHTML assignment is removed. Firefox's safe Document.parseHTML() performs sanitization with only class/href attributes retained and active/resource elements removed. Fetched nodes are never attached. Firefox now requires 148+, and its archive contains no third-party library. Chrome retains 121+ using an unmodified DOMPurify 3.5.1 fallback, separately licensed and pinned.
 
 Current exact package checks: 35 unit tests; Chromium 156 export suite 27 checks (including native/fallback equivalence, resource traps and unavailable sanitizer); mocked synchronization suite; native Firefox 161.0.1 full-flow 30 assertions, including collector/background transfer and native host/data permission approval/refusal. The native run exited 0 and wrote its result before a Selenium BiDi callback exception during teardown; this harness cleanup warning is retained separately in the receipt. No new PHP/MySQL or production recipe was performed or inferred from historical 0.4.0 results.
 
-Mozilla web-ext 10.9.0 validates the actual Firefox ZIP with **0 errors, 0 warnings, 0 notices**, without file exclusions or disabled rules. Exact artifact hashes and limits are in [the 0.4.1 receipt](evidence/publication-0.4.1.json), with the [validator JSON](evidence/web-ext-0.4.1.json). The [Firefox submission guide](publication/FIREFOX.md) covers version notes and private reviewer test access. Owner account acceptance, required Juliet server-contract delivery, store submission/signing and store-installed testing remain external steps.
+Mozilla web-ext 10.9.0 validates the actual Firefox ZIP with **0 errors, 0 warnings, 0 notices**, without file exclusions or disabled rules. Exact artifact hashes and limits are in [the 0.4.1 receipt](evidence/publication-0.4.1.json), with the [validator JSON](evidence/web-ext-0.4.1.json). The [Firefox submission guide](publication/FIREFOX.md) covers version notes and the owner’s decision to provide no Juliet demo account or test environment. Store submissions are now owner-reported as documented above; provider decisions/signatures, required Juliet server-contract delivery and store-installed acceptance remain separate evidence.
 
 ## Manual test delivery 0.4.0 — 2026-12-09
 

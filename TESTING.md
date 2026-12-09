@@ -1,6 +1,6 @@
 # Recette manuelle — HangarExportJson 0.4.1
 
-Cette livraison sert à tes tests avant une éventuelle release officielle. Les [ZIP Firefox et Chrome](deliverables/0.4.1/README.md) sont distincts, avec leurs empreintes SHA-256. Aucun XPI signé, référencement en boutique, tag ou release officielle 0.4.1 n’est créé.
+Ce guide décrit le chargement manuel des [ZIP Firefox et Chrome 0.4.1](deliverables/0.4.1/README.md), avec leurs empreintes SHA-256. Le propriétaire a communiqué la fiche Firefox et confirmé la soumission Chrome pour revue ; voir le [statut des boutiques](docs/publication/STATUS.md). Ces ZIP restent non signés. Aucun tag ou release GitHub 0.4.1 n’a été créé.
 
 ## Installation
 

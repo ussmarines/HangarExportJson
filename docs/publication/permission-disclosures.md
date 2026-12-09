@@ -1,6 +1,6 @@
 # Déclarations des boutiques — 0.4.1
 
-Ces réponses décrivent le code livré. Elles sont à reporter dans les formulaires du compte éditeur ; aucun formulaire n’a encore été soumis.
+Ces réponses décrivent le code 0.4.1 soumis par le propriétaire. Le lien Firefox a été communiqué et Chrome est annoncé en attente de revue ; voir [le statut des boutiques](STATUS.md).
 
 ## Fonction unique
 
@@ -28,10 +28,12 @@ Le traitement local est aussi un traitement de données selon la politique de la
 - **Contenu de site web** : véhicules, noms, diagnostics, catalogue et hangar Juliet ; traitement pour export/comparaison uniquement.
 - **Informations personnelles identifiables** : noms personnalisés et nom/identifiant du compte Juliet. Ils peuvent identifier un utilisateur.
 - **Informations d’authentification** : utilisation technique de la session existante et du jeton CSRF dans l’onglet isolé, sans mot de passe demandé, sans API de lecture de cookies et sans copie dans le stockage de l’extension. Décrire ce traitement dans la rubrique correspondante du formulaire.
-- **Navigation** : l’extension découvre seulement les onglets de l’origine Juliet autorisée et lit les pages de hangar RSI. Aucune collecte d’historique général ni suivi des sites visités. Si le formulaire actuel inclut ces URL dans une catégorie de navigation, déclarer strictement cette portée.
+- **Historique Web** : détection des onglets Juliet et lecture de leur titre, accès aux pages du hangar RSI. Déclarer cette portée limitée, sans suivi général de navigation.
 - Pas de données financières, de santé, de communications privées, de localisation volontaire ou d’interactions enregistrées à des fins d’analyse.
 
 Finalités : fonctionnement demandé par l’utilisateur, sans publicité, revente, profilage ou décision de crédit. Pas de code distant. Les données envoyées à Juliet restent soumises à l’autorisation serveur et à la gestion de l’instance ; l’absence de télémétrie de l’extension ne signifie pas l’absence de journaux du site destinataire.
+
+Pour le formulaire Chrome actuel : cocher informations personnelles identifiables, informations d’authentification, historique Web et contenu du site Web. Laisser décochés santé, finances/paiement, communications personnelles, localisation et activité de l’utilisateur. Le traitement local et les fonctions facultatives restent concernés.
 
 ## Firefox
 

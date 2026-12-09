@@ -1,12 +1,17 @@
 # Changelog
 
-## 0.4.1 — Submission candidate
+## 0.4.1 — Store submissions reported on 2026-12-09
+
+- Record the owner-supplied Firefox listing URL and Chrome submission pending Google review. Update French/English installation links to the current 0.4.1 ZIPs; retain provider approval, signature and deployed-Juliet acceptance as separate evidence.
+- Align publication text with the owner’s decision to provide no Juliet demo account or test environment. Preserve the exact submitted browser archives and historical validation receipts.
+
+### Prepared candidate changes
 
 - Remove the dynamic innerHTML assignment reported by Mozilla. Parse RSI responses with the native safe Document.parseHTML API, strip resource/active elements and retain only class/href attributes. Never attach fetched nodes to the live page.
 - Require Firefox 148+ for the native sanitizer; keep Chrome 121+ using an unmodified, pinned DOMPurify 3.5.1 fallback in the Chrome package only, with its Apache-2.0 license. Do not suppress linter rules or modify third-party code.
 - Fail closed with the documented SANITIZER_UNAVAILABLE collection diagnostic if no safe parser is available. Preserve JSON format 2, quantities, names and pagination.
-- Add browser regression coverage for native/fallback equivalence, resource traps, removed attributes and missing sanitizer support. Prepare detailed Firefox version/reviewer notes, listing fields, source archive, icon, screenshots and submission guide. Credentials must be supplied privately by the publisher; Juliet's required session contract still needs authorized server delivery.
-- Preserve the 0.4.0 deliverables and their historical evidence. This new candidate remains unsigned; no store publication or official release is performed.
+- Add browser regression coverage for native/fallback equivalence, resource traps, removed attributes and missing sanitizer support. Prepare detailed Firefox version/reviewer notes, listing fields, source archive, icon, screenshots and submission guide. The owner provides no Juliet demo account or test environment; Juliet's required session contract still needs authorized server delivery.
+- Preserve the 0.4.0 deliverables and their historical evidence. The repository ZIPs remain unsigned. Store submissions are reported above; no GitHub release or store approval is created by the preparation work.
 
 ## 0.4.0 — Unreleased
 
