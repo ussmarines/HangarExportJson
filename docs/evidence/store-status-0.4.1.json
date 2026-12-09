@@ -1,7 +1,7 @@
 {
   "version": "0.4.1",
-  "updatedOn": "2026-12-09",
-  "evidenceSource": "Owner statements in this chat; no publisher dashboard accessed",
+  "updatedOn": "2026-12-10",
+  "evidenceSource": "Owner statements for Firefox/Chrome/Juliet; direct GitHub release and asset verification for GitHub publication",
   "firefox": {
     "status": "OWNER_REPORTED_SUBMISSION_WITH_LISTING_URL",
     "listingUrl": "https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/",
@@ -21,8 +21,17 @@
     "requiredServerContractDeliveryVerified": false
   },
   "github": {
-    "newTagCreated": false,
-    "newReleaseCreated": false
+    "status": "PUBLISHED_STABLE_LATEST_VERIFIED",
+    "newTagCreated": true,
+    "newReleaseCreated": true,
+    "tag": "v0.4.1",
+    "url": "https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1",
+    "sourceCommit": "dcb594d30ea9131c97fa2179db743b7c704fa48c",
+    "publishedAtUtc": "2026-12-09T23:41:34Z",
+    "isDraft": false,
+    "isPrerelease": false,
+    "latestVerified": true,
+    "receipt": "docs/evidence/github-release-0.4.1.json"
   },
   "submittedArchives": {
     "chrome": {

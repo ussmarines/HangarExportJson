@@ -1,5 +1,9 @@
 # Validation and remaining work
 
+## Stable GitHub release 0.4.1 — 2026-12-10
+
+The [release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) is public, isDraft=false, isPrerelease=false and verified through releases/latest. Its exact remote tag commit, French body and four downloaded assets are recorded in [the release receipt](evidence/github-release-0.4.1.json). The Firefox/Chrome ZIPs remain identical to the validated and submitted archives. No runtime change or new browser/store/production test is inferred from this publication.
+
 ## Store submissions reported by the owner — 2026-12-09
 
 The owner supplied the Firefox AMO listing and reported Chrome 0.4.1 submitted for Google review. See [store status](publication/STATUS.md) and its [structured record](evidence/store-status-0.4.1.json). The Firefox page could not be independently retrieved by the public browsing tool; no installed store version or signature is asserted. Chrome approval and its listing URL remain unknown. No production Juliet acceptance, runtime change or replacement of submitted ZIPs is inferred. Historical local receipts retain their original scope and status.

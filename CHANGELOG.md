@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.4.1 — Store submissions reported on 2026-12-09
+## 0.4.1 — 2026-12-10
+
+- Publish the stable [GitHub release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) as Latest, with French release notes, the unchanged Firefox/Chrome ZIPs and their checksums. Verify the remote tag commit, both public release endpoints and all four downloaded asset files; retain the [release receipt](docs/evidence/github-release-0.4.1.json).
+- [Notes de version françaises](docs/releases/0.4.1.fr.md).
+
+### Store submissions reported on 2026-12-09
 
 - Record the owner-supplied Firefox listing URL and Chrome submission pending Google review. Update French/English installation links to the current 0.4.1 ZIPs; retain provider approval, signature and deployed-Juliet acceptance as separate evidence.
 - Align publication text with the owner’s decision to provide no Juliet demo account or test environment. Preserve the exact submitted browser archives and historical validation receipts.
@@ -11,7 +16,7 @@
 - Require Firefox 148+ for the native sanitizer; keep Chrome 121+ using an unmodified, pinned DOMPurify 3.5.1 fallback in the Chrome package only, with its Apache-2.0 license. Do not suppress linter rules or modify third-party code.
 - Fail closed with the documented SANITIZER_UNAVAILABLE collection diagnostic if no safe parser is available. Preserve JSON format 2, quantities, names and pagination.
 - Add browser regression coverage for native/fallback equivalence, resource traps, removed attributes and missing sanitizer support. Prepare detailed Firefox version/reviewer notes, listing fields, source archive, icon, screenshots and submission guide. The owner provides no Juliet demo account or test environment; Juliet's required session contract still needs authorized server delivery.
-- Preserve the 0.4.0 deliverables and their historical evidence. The repository ZIPs remain unsigned. Store submissions are reported above; no GitHub release or store approval is created by the preparation work.
+- Preserve the 0.4.0 deliverables and their historical evidence. The repository ZIPs remain unsigned. The stable GitHub publication is recorded above; browser-store acceptance/signatures remain separate.
 
 ## 0.4.0 — Unreleased
 

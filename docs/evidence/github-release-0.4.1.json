@@ -1,0 +1,68 @@
+{
+  "version": "0.4.1",
+  "status": "PUBLISHED_STABLE_LATEST_VERIFIED",
+  "releaseId": 475969251,
+  "url": "https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1",
+  "tag": "v0.4.1",
+  "sourceCommit": "dcb594d30ea9131c97fa2179db743b7c704fa48c",
+  "publishedAtUtc": "2026-12-09T23:41:34Z",
+  "publishedDateEuropeParis": "2026-12-10",
+  "isDraft": false,
+  "isPrerelease": false,
+  "latestEndpointVerified": true,
+  "tagCommitVerifiedAgainstRemote": true,
+  "notes": {
+    "path": "docs/releases/0.4.1.fr.md",
+    "language": "fr",
+    "publishedBodyMatchesFile": true,
+    "canonicalSha256": "83837e2a2c28ddb108527161eb4a885b2efe91b5208c55bcf49abf1a9b23af34"
+  },
+  "assets": [
+    {
+      "id": 857780667,
+      "name": "HangarExportJson-0.4.1-chrome.zip",
+      "bytes": 63170,
+      "state": "uploaded",
+      "digest": "sha256:493abb8e12c8cc159237bc75dd89c1954a0166c404d1535ab6bafd32a9d5339b",
+      "url": "https://github.com/ussmarines/HangarExportJson/releases/download/v0.4.1/HangarExportJson-0.4.1-chrome.zip",
+      "sha256": "493abb8e12c8cc159237bc75dd89c1954a0166c404d1535ab6bafd32a9d5339b",
+      "downloadedBytesMatchTag": true
+    },
+    {
+      "id": 857780663,
+      "name": "HangarExportJson-0.4.1-chrome.zip.sha256",
+      "bytes": 100,
+      "state": "uploaded",
+      "digest": "sha256:f5f48a9e0d4618baddece44dc2b6a03134287ec6e8977233acac7d573ed55499",
+      "url": "https://github.com/ussmarines/HangarExportJson/releases/download/v0.4.1/HangarExportJson-0.4.1-chrome.zip.sha256",
+      "sha256": "f5f48a9e0d4618baddece44dc2b6a03134287ec6e8977233acac7d573ed55499",
+      "downloadedBytesMatchTag": true
+    },
+    {
+      "id": 857780664,
+      "name": "HangarExportJson-0.4.1-firefox.zip",
+      "bytes": 35428,
+      "state": "uploaded",
+      "digest": "sha256:4ddd259e8570df2974c2a118b035575cac531fcfea0bd54b5f01f580a84538fc",
+      "url": "https://github.com/ussmarines/HangarExportJson/releases/download/v0.4.1/HangarExportJson-0.4.1-firefox.zip",
+      "sha256": "4ddd259e8570df2974c2a118b035575cac531fcfea0bd54b5f01f580a84538fc",
+      "downloadedBytesMatchTag": true
+    },
+    {
+      "id": 857780666,
+      "name": "HangarExportJson-0.4.1-firefox.zip.sha256",
+      "bytes": 101,
+      "state": "uploaded",
+      "digest": "sha256:1f096eddf5f50b616362db07f4c52b0959b0105ba2085a914cc645ab75c671a3",
+      "url": "https://github.com/ussmarines/HangarExportJson/releases/download/v0.4.1/HangarExportJson-0.4.1-firefox.zip.sha256",
+      "sha256": "1f096eddf5f50b616362db07f4c52b0959b0105ba2085a914cc645ab75c671a3",
+      "downloadedBytesMatchTag": true
+    }
+  ],
+  "verification": {
+    "metadata": "GitHub connector GET release by tag and GET releases/latest",
+    "assetReadback": "gh release download of all four published assets; exact comparison with local files and tagged Git blobs",
+    "localDownloadDirectory": "output/releases/v0.4.1-public-qskwckoy"
+  },
+  "scope": "GitHub release publication only. Browser-store acceptance/signatures and deployed Juliet production acceptance remain separate; submitted ZIP bytes unchanged."
+}

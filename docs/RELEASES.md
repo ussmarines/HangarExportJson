@@ -1,10 +1,14 @@
 # Downloading and updating releases
 
-## 0.4.1 — owner-reported store submissions
+## 0.4.1 — stable GitHub release, 2026-12-10
+
+The [GitHub release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) is public, stable and verified as Latest. It targets the existing annotated tag v0.4.1 at the exact commit recorded in the [publication receipt](evidence/github-release-0.4.1.json). Both browser ZIPs and their SHA-256 files were downloaded after publication and compared byte for byte with the tagged Git files. The [French release notes](releases/0.4.1.fr.md) match the published body.
+
+### Owner-reported store submissions
 
 On 9 December 2026 the owner supplied the [Firefox listing](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) and reported Chrome submitted for Google review. See the [dated status and evidence limits](publication/STATUS.md). The Firefox page could not be retrieved by the public browsing tool; no store-distributed version or signature is asserted. Chrome approval and its public listing remain pending.
 
-Current manual-install [Firefox and Chrome ZIPs](../deliverables/0.4.1/README.md) remain exactly as submitted, with their SHA-256 files. Firefox 0.4.1 requires 148+ for its native safe parser; Chrome requires 121+. No GitHub 0.4.1 tag/release or new store submission is created by the documentation update. The older 0.3.0 GitHub release is a separate historical distribution.
+Current manual-install [Firefox and Chrome ZIPs](../deliverables/0.4.1/README.md) remain exactly as submitted, with their SHA-256 files. Firefox 0.4.1 requires 148+ for its native safe parser; Chrome requires 121+. The stable GitHub 0.4.1 release uses these unchanged archives; it does not create another store submission. The older 0.3.0 GitHub release is retained as a separate historical distribution.
 
 The [Firefox guide](publication/FIREFOX.md), [Chrome guide](publication/CHROME.md) and [French reviewer notes](publication/reviewer-notes-fr.md) retain the owner-selected text. No Juliet demonstration account or test environment is offered. Required server-contract delivery, production account acceptance and store-installed testing are not inferred from local results.
 

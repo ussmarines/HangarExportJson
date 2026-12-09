@@ -1,8 +1,8 @@
 # Dossier de sortie publique — 0.4.1
 
-## Statut au 9 décembre 2026
+## Statut au 10 décembre 2026
 
-Le propriétaire a communiqué la [fiche Firefox](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) et confirmé l’envoi de Chrome pour revue Google. Le [statut daté](STATUS.md) distingue ces déclarations des validations, signatures et installations effectivement vérifiées. Les ZIP 0.4.1 soumis restent inchangés dans [`deliverables/0.4.1/`](../../deliverables/0.4.1/README.md).
+Le propriétaire a communiqué la [fiche Firefox](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) et confirmé l’envoi de Chrome pour revue Google. Le [statut daté](STATUS.md) distingue ces déclarations des validations, signatures et installations effectivement vérifiées. Les ZIP 0.4.1 soumis restent inchangés dans [`deliverables/0.4.1/`](../../deliverables/0.4.1/README.md). La [release GitHub 0.4.1 stable](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) est publiée avec les notes françaises, les deux ZIP et leurs empreintes ; le [reçu](../evidence/github-release-0.4.1.json) atteste le tag, le statut Latest et les fichiers retéléchargés.
 
 Le [guide Firefox](FIREFOX.md), le [guide Chrome Web Store](CHROME.md) et les [notes françaises aux évaluateurs](reviewer-notes-fr.md) conservent les textes préparés. Le propriétaire ne fournit aucun compte de démonstration ni environnement d’essai Juliet. Les modèles demandant des identifiants sont retirés des nouveaux dossiers générés.
 
@@ -44,9 +44,9 @@ La synchronisation nécessite d’abord la livraison autorisée du contrat Julie
 4. Depuis le compte éditeur Chrome Web Store, choisir l’élément existant s’il existe, ou créer la première fiche. Envoyer le ZIP Chrome, les textes, l’icône 128, les captures et les déclarations de données. Le compte/identité éditeur et les éventuels frais sont gérés par le propriétaire.
 5. Les notes retenues indiquent qu’aucun compte de démonstration ni environnement d’essai Juliet n’est fourni. Ne pas inventer d’identifiants ni présenter le refus d’accès public comme une recette complète du parcours autorisé. Les décisions de revue des boutiques restent externes.
 6. Après acceptation, relever les URL/identifiants publics, installer depuis chaque boutique et vérifier version, export, refus public puis synchronisation avec un compte d’évaluation autorisé. Conserver les preuves séparément de la recette locale.
-7. Créer la release publique du commit retenu avec les archives/empreintes et les notes préparées, puis remplacer les anciens liens 0.3.0 par les URL réellement disponibles. Ne pas remplacer un ancien tag ou ses archives silencieusement.
+7. La release GitHub 0.4.1 est publiée avec ses notes françaises et les archives/empreintes inchangées. Les liens courants pointent vers cette version. Ne pas déplacer le tag publié ni remplacer ses fichiers silencieusement.
 
-Les soumissions ont été réalisées par le propriétaire, d’après ses déclarations. Cette mise à jour du dépôt n’effectue aucune nouvelle soumission, livraison Juliet, création de release ou écriture de compte. Les décisions des boutiques et leur recette restent distinctes des preuves locales.
+Les soumissions ont été réalisées par le propriétaire, d’après ses déclarations. La publication GitHub 0.4.1 est vérifiée séparément ; les scripts de constitution des dossiers n’effectuent aucune soumission, livraison Juliet ou écriture de compte. Les décisions des boutiques et leur recette restent distinctes des preuves locales.
 
 ## Revue Mozilla
 

@@ -1,8 +1,8 @@
 # HangarExportJson
 
-**[Firefox — Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) · [0.4.1 browser ZIPs](deliverables/0.4.1/README.md) · [GitHub release 0.3.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.3.0) · [Français](README.fr.md)**
+**[Firefox — Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) · [0.4.1 browser ZIPs](deliverables/0.4.1/README.md) · [Latest GitHub release: 0.4.1](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) · [Français](README.fr.md)**
 
-**0.4.1 store submissions:** the owner supplied the Firefox listing above and reported submitting Chrome to Google for review. Chrome approval and its public listing are pending. See the [dated store status and evidence limits](docs/publication/STATUS.md). The repository keeps the exact unsigned submission ZIPs; no GitHub 0.4.1 release has been created. The repository includes [browser-specific ZIPs](deliverables/0.4.1/README.md) and a [test guide](TESTING.md). JSON export works without Juliet. Synchronization requires a signed-in, RSI-verified Juliet session with catalog access, own-hangar read/write permissions and enabled modules; public users receive an explicit access refusal. See the [error codes (French)](docs/ERRORS.md), [privacy policy](PRIVACY.md) and [publication dossier (French)](docs/publication/README.md).
+**0.4.1 store submissions:** the owner supplied the Firefox listing above and reported submitting Chrome to Google for review. Chrome approval and its public listing are pending. See the [dated store status and evidence limits](docs/publication/STATUS.md). The [stable GitHub 0.4.1 release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) is published with the exact unsigned ZIPs and French release notes. The [release receipt](docs/evidence/github-release-0.4.1.json) records the verified tag, Latest status and downloaded asset hashes. The repository includes [browser-specific ZIPs](deliverables/0.4.1/README.md) and a [test guide](TESTING.md). JSON export works without Juliet. Synchronization requires a signed-in, RSI-verified Juliet session with catalog access, own-hangar read/write permissions and enabled modules; public users receive an explicit access refusal. See the [error codes (French)](docs/ERRORS.md), [privacy policy](PRIVACY.md) and [publication dossier (French)](docs/publication/README.md).
 
 Export RSI hangar vehicles as JSON, compare them with your Juliet hangar and add missing instances after review. Firefox uses its native safe HTML parser; Chrome bundles a local sanitizer fallback. Targets Firefox 148+ and Chrome 121+; other desktop Chromium browsers remain compatibility targets. [Browser evidence](docs/BROWSERS.md).
 
@@ -18,8 +18,8 @@ Firefox listing: [HangarExportJson on Mozilla Add-ons](https://addons.mozilla.or
 
 For manual installation, download and extract the current browser-specific archive:
 
-- [Chrome and Chromium browsers — 0.4.1 ZIP](deliverables/0.4.1/HangarExportJson-0.4.1-chrome.zip)
-- [Firefox — 0.4.1 ZIP](deliverables/0.4.1/HangarExportJson-0.4.1-firefox.zip)
+- [Chrome and Chromium browsers — 0.4.1 ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.4.1/HangarExportJson-0.4.1-chrome.zip)
+- [Firefox — 0.4.1 ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.4.1/HangarExportJson-0.4.1-firefox.zip)
 
 Load the extracted directory containing `manifest.json` directly, then reload RSI. No build or npm installation is needed. The [0.4.1 delivery directory](deliverables/0.4.1/README.md) includes SHA-256 files. The repository ZIPs are unsigned manual-install packages; provider-distributed store packages and their signatures are separate artifacts.
 
