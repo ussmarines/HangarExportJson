@@ -1,8 +1,8 @@
 # HangarExportJson
 
-**[Firefox — Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) · [ZIP Firefox et Chrome 0.4.1](deliverables/0.4.1/README.md) · [Dernière release GitHub : 0.4.1](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) · [English](README.md)**
+**[Chrome — Chrome Web Store](https://chromewebstore.google.com/detail/lhlcgigdcclpkgpkgalhocnkhgciggpi?utm_source=item-share-cb) · [Firefox — Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) · [ZIP Firefox et Chrome 0.4.1](deliverables/0.4.1/README.md) · [Dernière release GitHub : 0.4.1](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) · [English](README.md)**
 
-**Soumissions 0.4.1 :** le propriétaire a communiqué le lien Firefox ci-dessus et confirmé l’envoi de Chrome pour revue Google. L’acceptation Chrome et son lien public restent en attente. Voir le [statut daté et ses limites de vérification](docs/publication/STATUS.md). La [release GitHub 0.4.1 stable](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) est publiée avec les mêmes ZIP non signés et les notes de version françaises. Le [reçu de publication](docs/evidence/github-release-0.4.1.json) conserve le tag, le statut Latest et les empreintes des fichiers retéléchargés. Les [ZIP dédiés](deliverables/0.4.1/README.md) et le [guide de recette](TESTING.md) sont disponibles dans le dépôt. L’export JSON fonctionne sans Juliet. La synchronisation exige une session Juliet connectée et vérifiée RSI, les accès au catalogue et au hangar personnel, ainsi que les modules activés. Un utilisateur public reçoit un refus explicite. Voir les [codes d’erreur](docs/ERRORS.md), la [confidentialité](PRIVACY.md) et le [dossier de publication](docs/publication/README.md).
+**Disponible en boutique :** installez HangarExportJson depuis le Chrome Web Store ou Mozilla Add-ons avec les liens ci-dessus. Le [statut daté et ses limites de vérification](docs/publication/STATUS.md) conserve les détails des soumissions précédentes. La [release GitHub 0.4.1 stable](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) est publiée avec les mêmes ZIP non signés et les notes de version françaises. Le [reçu de publication](docs/evidence/github-release-0.4.1.json) conserve le tag, le statut Latest et les empreintes des fichiers retéléchargés. Les [ZIP dédiés](deliverables/0.4.1/README.md) et le [guide de recette](TESTING.md) sont disponibles dans le dépôt. L’export JSON fonctionne sans Juliet. La synchronisation exige une session Juliet connectée et vérifiée RSI, les accès au catalogue et au hangar personnel, ainsi que les modules activés. Un utilisateur public reçoit un refus explicite. Voir les [codes d’erreur](docs/ERRORS.md), la [confidentialité](PRIVACY.md) et le [dossier de publication](docs/publication/README.md).
 
 Extension de bureau pour exporter les véhicules du hangar RSI en JSON, les comparer à votre hangar Juliet et ajouter les exemplaires manquants après validation. Firefox utilise son parseur HTML sécurisé natif ; Chrome embarque un nettoyage de secours local. Firefox 148+ et Chrome 121+ ; les autres navigateurs Chromium restent des cibles compatibles. [Compatibilité et preuves](docs/BROWSERS.md).
 
@@ -14,7 +14,7 @@ Extension de bureau pour exporter les véhicules du hangar RSI en JSON, les comp
 
 ## Installation
 
-Fiche Firefox : [HangarExportJson sur Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/). Chrome est en attente de revue ; aucun lien Chrome Web Store public n’est encore enregistré.
+Installez l’extension depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/lhlcgigdcclpkgpkgalhocnkhgciggpi?utm_source=item-share-cb) ou [Mozilla Add-ons pour Firefox](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/).
 
 Pour une installation manuelle, téléchargez puis décompressez l’archive actuelle de votre navigateur :
 
@@ -28,6 +28,10 @@ Pour construire les mêmes archives depuis les sources : `powershell -NoProfile 
 **Erreur « Manifest file is missing or unreadable » :** sélectionnez le dossier extrait contenant directement `manifest.json`, pas le dépôt ou un dossier parent. Le [guide des releases](docs/RELEASES.md) détaille les mises à jour.
 
 ### Chrome
+
+Installez [HangarExportJson depuis le Chrome Web Store](https://chromewebstore.google.com/detail/lhlcgigdcclpkgpkgalhocnkhgciggpi?utm_source=item-share-cb), puis ouvrez ou rechargez [Mon hangar RSI](https://robertsspaceindustries.com/account/pledges).
+
+Pour une installation manuelle depuis le ZIP :
 
 1. Ouvrez `chrome://extensions`.
 2. Activez le **Mode développeur**.

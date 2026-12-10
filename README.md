@@ -1,8 +1,8 @@
 # HangarExportJson
 
-**[Firefox — Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) · [0.4.1 browser ZIPs](deliverables/0.4.1/README.md) · [Latest GitHub release: 0.4.1](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) · [Français](README.fr.md)**
+**[Chrome — Chrome Web Store](https://chromewebstore.google.com/detail/lhlcgigdcclpkgpkgalhocnkhgciggpi?utm_source=item-share-cb) · [Firefox — Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) · [0.4.1 browser ZIPs](deliverables/0.4.1/README.md) · [Latest GitHub release: 0.4.1](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) · [Français](README.fr.md)**
 
-**0.4.1 store submissions:** the owner supplied the Firefox listing above and reported submitting Chrome to Google for review. Chrome approval and its public listing are pending. See the [dated store status and evidence limits](docs/publication/STATUS.md). The [stable GitHub 0.4.1 release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) is published with the exact unsigned ZIPs and French release notes. The [release receipt](docs/evidence/github-release-0.4.1.json) records the verified tag, Latest status and downloaded asset hashes. The repository includes [browser-specific ZIPs](deliverables/0.4.1/README.md) and a [test guide](TESTING.md). JSON export works without Juliet. Synchronization requires a signed-in, RSI-verified Juliet session with catalog access, own-hangar read/write permissions and enabled modules; public users receive an explicit access refusal. See the [error codes (French)](docs/ERRORS.md), [privacy policy](PRIVACY.md) and [publication dossier (French)](docs/publication/README.md).
+**Available in stores:** install HangarExportJson from the Chrome Web Store or Mozilla Add-ons using the links above. The [dated store status and evidence limits](docs/publication/STATUS.md) record earlier submission details. The [stable GitHub 0.4.1 release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) is published with the exact unsigned ZIPs and French release notes. The [release receipt](docs/evidence/github-release-0.4.1.json) records the verified tag, Latest status and downloaded asset hashes. The repository includes [browser-specific ZIPs](deliverables/0.4.1/README.md) and a [test guide](TESTING.md). JSON export works without Juliet. Synchronization requires a signed-in, RSI-verified Juliet session with catalog access, own-hangar read/write permissions and enabled modules; public users receive an explicit access refusal. See the [error codes (French)](docs/ERRORS.md), [privacy policy](PRIVACY.md) and [publication dossier (French)](docs/publication/README.md).
 
 Export RSI hangar vehicles as JSON, compare them with your Juliet hangar and add missing instances after review. Firefox uses its native safe HTML parser; Chrome bundles a local sanitizer fallback. Targets Firefox 148+ and Chrome 121+; other desktop Chromium browsers remain compatibility targets. [Browser evidence](docs/BROWSERS.md).
 
@@ -14,7 +14,7 @@ Export RSI hangar vehicles as JSON, compare them with your Juliet hangar and add
 
 ## Installation
 
-Firefox listing: [HangarExportJson on Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/). Chrome is awaiting review; no Chrome Web Store listing URL is recorded yet.
+Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/lhlcgigdcclpkgpkgalhocnkhgciggpi?utm_source=item-share-cb) or [Mozilla Add-ons for Firefox](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/).
 
 For manual installation, download and extract the current browser-specific archive:
 
@@ -28,6 +28,10 @@ Build from source with `powershell -NoProfile -File scripts/package.ps1`. Both a
 **“Manifest file is missing or unreadable”:** select the extracted directory containing `manifest.json`, not a parent directory or repository root. See the [release guide](docs/RELEASES.md) for updates.
 
 ### Chrome
+
+Install [HangarExportJson from the Chrome Web Store](https://chromewebstore.google.com/detail/lhlcgigdcclpkgpkgalhocnkhgciggpi?utm_source=item-share-cb), then open or reload [My Hangar](https://robertsspaceindustries.com/account/pledges).
+
+For manual installation from the ZIP:
 
 1. Open `chrome://extensions`.
 2. Enable **Developer mode**.
