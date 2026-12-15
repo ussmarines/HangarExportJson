@@ -13,6 +13,12 @@ All runs exited successfully. The Firefox logs showed no BiDi callback exception
 
 The tests used fresh profiles and synthetic loopback responses. This evidence covers local native browser testing. Store-installed builds and production Juliet are outside its scope.
 
+### BiDi teardown failure detection — commit `dca9386`
+
+- **Firefox 162.0, injected teardown failure.** The four `readback` checks passed. A local probe then injected an `AttributeError` in a simulated Selenium BiDi callback during teardown. The native test reported `Firefox BiDi background exception`, exited with code 1 and did not write a success `result.json`.
+- **Firefox 162.0, normal full run.** All 30 checks passed, and the runner reported success after teardown.
+- **Chrome 158.0.8127.108, full run.** All 27 checks passed against the verified 0.4.1 ZIP. The runner exited with code 0 without a teardown exception.
+
 ## Stable GitHub release 0.4.1 — 2026-12-10
 
 The [release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) is public, isDraft=false, isPrerelease=false and verified through releases/latest. Its exact remote tag commit, French body and four downloaded assets are recorded in [the release receipt](evidence/github-release-0.4.1.json). The Firefox/Chrome ZIPs remain identical to the validated and submitted archives. No runtime change or new browser/store/production test is inferred from this publication.
