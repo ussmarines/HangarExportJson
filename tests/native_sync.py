@@ -13,9 +13,12 @@ import pathlib
 import sys
 import subprocess
 import tempfile
+import threading
 import time
+import traceback
 import urllib.request
 import urllib.error
+from contextlib import contextmanager, nullcontext
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -31,6 +34,27 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.firefox.service import Service as FirefoxService
 from native_fixture import Fixture, JULIET, API, RSI, identifier
 
+@contextmanager
+def fail_on_bidi_thread_errors():
+    errors = []
+    previous_hook = threading.excepthook
+
+    def report_thread_error(args):
+        for frame, _ in traceback.walk_tb(args.exc_traceback):
+            module = frame.f_globals.get('__name__', '')
+            if module == 'selenium.webdriver.remote.websocket_connection' or module.startswith('selenium.webdriver.common.bidi.'):
+                errors.append(f'{args.exc_type.__name__}: {args.exc_value}')
+                break
+        previous_hook(args)
+
+    threading.excepthook = report_thread_error
+    try:
+        yield
+    finally:
+        threading.excepthook = previous_hook
+    if errors:
+        raise RuntimeError(f'Firefox BiDi background exception: {errors[0]}')
+
 class NativeRun:
     def __init__(self,browser,fixture=None):
         self.browser=browser
@@ -41,6 +65,8 @@ class NativeRun:
         self.driver=None
         self.bridge=None
         self.request_handler=None
+        self.bidi_callbacks = set()
+        self.bidi_callbacks_lock = threading.Lock()
 
     def check(self,label,condition=True):
         assert condition,label
@@ -91,6 +117,8 @@ class NativeRun:
         network.add_data_collector(data_types=['request'],max_encoded_data_size=2*1024*1024)
         opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
         def intercept(request):
+            with self.bidi_callbacks_lock:
+                self.bidi_callbacks.add(threading.current_thread())
             parsed=urlparse(request.url)
             if parsed.scheme not in ('http','https'):return
             if parsed.hostname not in (JULIET,API,RSI):request.fail();return
@@ -182,7 +210,7 @@ class NativeRun:
             s.mode='changed-readback';self.apply(data_prompt=True if self.browser=='firefox' else None)
             self.wait_text('Les ajouts ne sont pas tous retrouvés')
             self.check('changed final readback rejects success and clears consent',len(s.posts)==4 and len(s.receipts)==4 and not self.element('apply').is_enabled())
-            self.finish(scenario);return
+            return
         self.element('connect').click();self.prompt(False);self.idle()
         self.wait_text('refusé');self.check('denied optional host causes no write',not s.posts)
         self.element('connect').click();self.prompt(True);self.idle();self.load()
@@ -263,8 +291,6 @@ class NativeRun:
         s.mode='normal';self.load();self.wait_text('3 à ajouter','summary');self.apply();self.wait_text('après vérification')
         self.check('timeout recovery compares saved state before resuming',len(s.receipts)==4 and len(s.posts)==4)
         self.check('only expected own-hangar mutations occurred',not s.errors)
-        self.finish(scenario)
-
     def finish(self,scenario):
         result=dict(browser=self.browser,version=self.version,checks=self.checks,synthetic=True,
                     scenario=scenario,unmodifiedPackage=True,nativePermissionPrompts=True,productionRequests=False,
@@ -280,14 +306,26 @@ class NativeRun:
                 self.request_handler=None
         finally:
             self.fixture.state.release.set()
-            if self.driver:
-                try:self.driver.quit()
-                except Exception:pass
-            if self.bridge:
-                try:
-                    self.bridge.stdin.write('close\n');self.bridge.stdin.flush();self.bridge.wait(timeout=15)
-                except Exception:self.bridge.kill()
-            self.fixture.close()
+            try:
+                if self.driver:
+                    try:self.driver.quit()
+                    except Exception:
+                        if self.browser == 'firefox':
+                            raise
+                if self.bridge:
+                    try:
+                        self.bridge.stdin.write('close\n');self.bridge.stdin.flush();self.bridge.wait(timeout=15)
+                    except Exception:self.bridge.kill()
+            finally:
+                self.fixture.close()
+        # Selenium stops its socket reader on quit, but its request threads can still be active.
+        with self.bidi_callbacks_lock:
+            callbacks = tuple(self.bidi_callbacks)
+        deadline = time.monotonic() + 35
+        for callback in callbacks:
+            callback.join(timeout=max(0, deadline - time.monotonic()))
+            if callback.is_alive():
+                raise RuntimeError('Firefox BiDi request callback did not finish during teardown')
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--browser',choices=('firefox','chrome','all'),default='all')
@@ -295,17 +333,19 @@ def main():
     args=parser.parse_args();(ROOT/'output/native-sync').mkdir(parents=True,exist_ok=True)
     for browser in (('firefox','chrome') if args.browser=='all' else (args.browser,)):
         run=NativeRun(browser)
-        try:run.run(args.scenario)
-        except Exception:
-            if run.driver:
-                try:
-                    run.driver.set_context('content') if browser=='firefox' else None
-                    run.driver.save_screenshot(str(run.output/'failure.png'))
-                    print('FAILURE STATUS:',run.driver.find_element(By.ID,'status').text,flush=True)
-                    print('FIXTURE READS:',run.state.reads[-8:],flush=True)
-                    print('FIXTURE ERRORS:',run.state.errors[-5:],flush=True)
-                except Exception:pass
-            raise
-        finally:run.close()
+        with fail_on_bidi_thread_errors() if browser == 'firefox' else nullcontext():
+            try:run.run(args.scenario)
+            except Exception:
+                if run.driver:
+                    try:
+                        run.driver.set_context('content') if browser=='firefox' else None
+                        run.driver.save_screenshot(str(run.output/'failure.png'))
+                        print('FAILURE STATUS:',run.driver.find_element(By.ID,'status').text,flush=True)
+                        print('FIXTURE READS:',run.state.reads[-8:],flush=True)
+                        print('FIXTURE ERRORS:',run.state.errors[-5:],flush=True)
+                    except Exception:pass
+                raise
+            finally:run.close()
+        run.finish(args.scenario)
 
 if __name__=='__main__':main()
