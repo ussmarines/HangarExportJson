@@ -1,5 +1,9 @@
 # Statut des boutiques — 0.4.1
 
+Le **15 décembre 2026**, la fiche Chrome et l’API publique de Mozilla Add-ons indiquent toutes deux la version **0.4.1**. Le contrôle porte sur les métadonnées publiques des boutiques. L’installation depuis les boutiques et la signature des paquets restent à vérifier. [Chrome Web Store](https://chromewebstore.google.com/detail/lhlcgigdcclpkgpkgalhocnkhgciggpi) · [API Mozilla Add-ons](https://addons.mozilla.org/api/v5/addons/addon/hangarexportjson/)
+
+## Historique au 10 décembre 2026
+
 Mise à jour : **10 décembre 2026**. Les informations Firefox/Chrome proviennent des déclarations du propriétaire du 9 décembre ; la publication GitHub ci-dessous a été vérifiée directement.
 
 | Canal | État enregistré | Preuve et portée |
