@@ -40,6 +40,7 @@ class NativeRun:
         self.checks=[]
         self.driver=None
         self.bridge=None
+        self.request_handler=None
 
     def check(self,label,condition=True):
         assert condition,label
@@ -114,7 +115,7 @@ class NativeRun:
                 if expected_timeout:return
                 self.state.errors.append('INTERCEPTION:'+str(error))
                 request.fail()
-        network.add_request_handler(intercept)
+        self.request_handler=network.add_request_handler(intercept)
 
     def switch(self,handle=None):
         self.driver.switch_to.window(handle or self.sync)
@@ -272,15 +273,21 @@ class NativeRun:
         print(json.dumps(dict(browser=self.browser,version=self.version,passed=len(self.checks),result=str(self.output/'result.json'))),flush=True)
 
     def close(self):
-        self.fixture.state.release.set()
-        if self.driver:
-            try:self.driver.quit()
-            except Exception:pass
-        if self.bridge:
-            try:
-                self.bridge.stdin.write('close\n');self.bridge.stdin.flush();self.bridge.wait(timeout=15)
-            except Exception:self.bridge.kill()
-        self.fixture.close()
+        try:
+            if self.request_handler is not None:
+                # Remove the intercept while the BiDi socket and loopback proxy are still open.
+                self.driver.network.remove_request_handler(self.request_handler)
+                self.request_handler=None
+        finally:
+            self.fixture.state.release.set()
+            if self.driver:
+                try:self.driver.quit()
+                except Exception:pass
+            if self.bridge:
+                try:
+                    self.bridge.stdin.write('close\n');self.bridge.stdin.flush();self.bridge.wait(timeout=15)
+                except Exception:self.bridge.kill()
+            self.fixture.close()
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--browser',choices=('firefox','chrome','all'),default='all')
