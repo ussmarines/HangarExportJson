@@ -1,8 +1,14 @@
 # Changelog
 
-## 0.5.0 — Unreleased
+## 0.5.0 — 2026-12-26
 
-Native toolbar popup, local JSON export independent of Juliet limits, indexed comparison, individually confirmed removals, recovery information and searchable local diagnostics. Removed the RSI overlay and file import.
+[GitHub release and French release notes](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.0) · [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-chrome.zip) · [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-firefox.zip)
+
+- Moved scanning, comparison and diagnostics into a wider toolbar popup. Removed the RSI page overlay and JSON file import.
+- Added individual selection of pledge removals after a fresh scan. No removal is preselected. In-game purchases are preserved.
+- Improved comparison speed for large fleets and added verification after synchronization.
+- Kept local JSON export available even when a fleet exceeds Juliet’s sync limits.
+- Added recovery of the last successful scan during the browser session and a searchable JSON log of the last 500 local events.
 
 ## 0.4.1 — 2026-12-10
 

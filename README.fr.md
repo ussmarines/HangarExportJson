@@ -1,18 +1,16 @@
 # HangarExportJson
 
-**[Chrome — Chrome Web Store](https://chromewebstore.google.com/detail/lhlcgigdcclpkgpkgalhocnkhgciggpi?utm_source=item-share-cb) · [Firefox — Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) · [ZIP Firefox et Chrome 0.4.1](deliverables/0.4.1/README.md) · [Dernière release GitHub : 0.4.1](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) · [English](README.md)**
+**[Version stable 0.5.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.0) · [ZIP Chrome](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-chrome.zip) · [ZIP Firefox](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-firefox.zip) · [English](README.md)**
 
-**Disponible en boutique :** installez HangarExportJson depuis le Chrome Web Store ou Mozilla Add-ons avec les liens ci-dessus. Le [statut daté et ses limites de vérification](docs/publication/STATUS.md) conserve les détails des soumissions précédentes. La [release GitHub 0.4.1 stable](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) est publiée avec les mêmes ZIP non signés et les notes de version françaises. Le [reçu de publication](docs/evidence/github-release-0.4.1.json) conserve le tag, le statut Latest et les empreintes des fichiers retéléchargés. Les [ZIP dédiés](deliverables/0.4.1/README.md) et le [guide de recette](TESTING.md) sont disponibles dans le dépôt. L’export JSON fonctionne sans Juliet. La synchronisation exige une session Juliet connectée et vérifiée RSI, les accès au catalogue et au hangar personnel, ainsi que les modules activés. Un utilisateur public reçoit un refus explicite. Voir les [codes d’erreur](docs/ERRORS.md), la [confidentialité](PRIVACY.md) et le [dossier de publication](docs/publication/README.md).
+Exportez les véhicules de votre hangar RSI en JSON depuis la fenêtre native de l’extension. La version 0.5.0 réunit l’analyse, le bilan et le journal dans une fenêtre élargie. Vous pouvez rechercher et exporter les 500 derniers événements locaux.
 
-**Version locale 0.5.0 en préparation.** Les liens de téléchargement ci-dessous restent ceux de la version publiée.
+L’export fonctionne sans Juliet. Pour synchroniser, connectez-vous à Juliet avec un compte vérifié auprès de RSI. Les modules concernés doivent être activés. Votre compte doit pouvoir consulter le catalogue, lire votre hangar personnel et le modifier.
 
-Extension de bureau pour exporter les véhicules du hangar RSI en JSON, les comparer à votre hangar Juliet et confirmer les ajouts et retraits. Firefox utilise son parseur HTML sécurisé natif ; Chrome embarque un nettoyage de secours local. Firefox 148+ et Chrome 121+ ; les autres navigateurs Chromium restent des cibles compatibles. [Compatibilité et preuves](docs/BROWSERS.md).
-
-[Préparer la soumission Firefox 0.5.0](docs/publication/FIREFOX.md) : correction du parseur signalé par Mozilla, Firefox 148 minimum.
+[Compatibilité](docs/BROWSERS.md) · [Codes d’erreur](docs/ERRORS.md) · [Confidentialité](PRIVACY.md) · [Tests](TESTING.md) · [Publication](docs/publication/README.md)
 
 Ouvrez l’extension depuis son icône. Gardez Juliet ouvert et connecté pour comparer. Après analyse directe, vérifiez les ajouts et cochez les retraits voulus avant validation. Le panneau permet d’exporter le hangar et le journal en JSON. [Guide](docs/SYNCHRONISATION.md).
 
-**Inventaire expérimental : tous les exports portent `complete: false`.** Aucun véhicule absent de l’export n’est supprimé automatiquement. La synchronisation a été testée dans Firefox 161 et Chrome 158 avec leurs vrais écrans de permissions, sur des inventaires entièrement synthétiques. La recette sur un compte réel reste distincte. [Audit et résultats](docs/AUDIT-2026-12-03.md).
+**Inventaire expérimental : tous les exports portent `complete: false`.** Aucun véhicule absent de l’export n’est supprimé automatiquement. La synchronisation a été testée dans Firefox 162 et Chrome 159 avec leurs vrais écrans de permissions, sur des inventaires entièrement synthétiques. La recette sur un compte réel reste distincte. [Résultats des tests 0.5.0](docs/evidence/publication-0.5.0.json).
 
 ## Installation
 
@@ -20,10 +18,10 @@ Installez l’extension depuis le [Chrome Web Store](https://chromewebstore.goog
 
 Pour une installation manuelle, téléchargez puis décompressez l’archive actuelle de votre navigateur :
 
-- [Chrome et navigateurs Chromium — ZIP 0.4.1](https://github.com/ussmarines/HangarExportJson/releases/download/v0.4.1/HangarExportJson-0.4.1-chrome.zip)
-- [Firefox — ZIP 0.4.1](https://github.com/ussmarines/HangarExportJson/releases/download/v0.4.1/HangarExportJson-0.4.1-firefox.zip)
+- [Chrome 121+ et navigateurs Chromium — ZIP 0.5.0](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-chrome.zip)
+- [Firefox — ZIP 0.5.0](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-firefox.zip)
 
-Chargez le dossier contenant directement `manifest.json`, puis rechargez votre onglet RSI. Aucun outil de compilation ni installation npm n’est nécessaire. Les empreintes SHA-256 sont jointes aux [livrables 0.4.1](deliverables/0.4.1/README.md). Les ZIP du dépôt servent au chargement manuel et ne sont pas signés ; les paquets distribués par les boutiques et leurs signatures sont des artefacts distincts.
+Chargez le dossier contenant directement `manifest.json`, puis rechargez votre onglet RSI. Aucun outil de compilation ni installation npm n’est nécessaire. Les ZIP GitHub sont destinés à l’installation manuelle et ne sont pas signés. Consultez les [empreintes SHA-256](docs/evidence/publication-0.5.0.json) pour vérifier votre téléchargement.
 
 Pour construire les mêmes archives depuis les sources : `powershell -NoProfile -File scripts/package.ps1`. Elles sont générées dans `output/installable/`. `python scripts/verify-package.py` vérifie leur contenu et leur empreinte. Avec **Code → Download ZIP**, le dossier de développement à charger est `extension` ; les archives dédiées restent préférables.
 
@@ -58,7 +56,7 @@ Opera partage le code Chromium. Son chargement réel n’a pas encore été test
 3. Sélectionnez `manifest.json` dans le dossier extrait.
 4. Ouvrez ou rechargez [Mon hangar RSI](https://robertsspaceindustries.com/account/pledges). Si nécessaire, accordez l’accès à ce site uniquement.
 
-**Ce chargement du ZIP est temporaire et disparaît au redémarrage de Firefox.** La fiche Mozilla ci-dessus donne accès à la version distribuée par Mozilla ; aucun XPI signé n’est versionné dans ce dépôt. La 0.4.1 exige Firefox 148 minimum pour son parseur HTML sécurisé natif. La recette de la version installée depuis la boutique reste distincte des tests synthétiques locaux.
+**Ce chargement du ZIP est temporaire et disparaît au redémarrage de Firefox.** La fiche Mozilla ci-dessus donne accès à la version distribuée par Mozilla ; aucun XPI signé n’est versionné dans ce dépôt. La 0.5.0 exige Firefox 148 minimum pour son parseur HTML sécurisé natif. La recette de la version installée depuis la boutique reste distincte des tests synthétiques locaux.
 
 ### Edge, Brave et Vivaldi
 

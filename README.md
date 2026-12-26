@@ -1,18 +1,16 @@
 # HangarExportJson
 
-**[Chrome — Chrome Web Store](https://chromewebstore.google.com/detail/lhlcgigdcclpkgpkgalhocnkhgciggpi?utm_source=item-share-cb) · [Firefox — Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/) · [0.4.1 browser ZIPs](deliverables/0.4.1/README.md) · [Latest GitHub release: 0.4.1](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) · [Français](README.fr.md)**
+**[Stable release 0.5.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.0) · [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-chrome.zip) · [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-firefox.zip) · [Français](README.fr.md)**
 
-**Available in stores:** install HangarExportJson from the Chrome Web Store or Mozilla Add-ons using the links above. The [dated store status and evidence limits](docs/publication/STATUS.md) record earlier submission details. The [stable GitHub 0.4.1 release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) is published with the exact unsigned ZIPs and French release notes. The [release receipt](docs/evidence/github-release-0.4.1.json) records the verified tag, Latest status and downloaded asset hashes. The repository includes [browser-specific ZIPs](deliverables/0.4.1/README.md) and a [test guide](TESTING.md). JSON export works without Juliet. Synchronization requires a signed-in, RSI-verified Juliet session with catalog access, own-hangar read/write permissions and enabled modules; public users receive an explicit access refusal. See the [error codes (French)](docs/ERRORS.md), [privacy policy](PRIVACY.md) and [publication dossier (French)](docs/publication/README.md).
+Export your RSI hangar vehicles as JSON from the toolbar popup. Version 0.5.0 brings scans, comparisons and the activity log together in a wider popup. You can search and export the last 500 local events.
 
-**Local development version 0.5.0.** Download links still refer to the published version.
+JSON export works without Juliet. To sync, sign in to Juliet with an RSI-verified account. Your account needs the relevant modules enabled, catalog access and permission to read and update your own hangar.
 
-Export RSI hangar vehicles as JSON, compare them with your Juliet hangar and review additions and removals. Firefox uses its native safe HTML parser; Chrome bundles a local sanitizer fallback. Targets Firefox 148+ and Chrome 121+; other desktop Chromium browsers remain compatibility targets. [Browser evidence](docs/BROWSERS.md).
-
-[Firefox 0.5.0 submission guide (French)](docs/publication/FIREFOX.md): Mozilla parser warning corrected; Firefox 148 minimum.
+[Browser support](docs/BROWSERS.md) · [Error codes (French)](docs/ERRORS.md) · [Privacy](PRIVACY.md) · [Testing](TESTING.md) · [Publication (French)](docs/publication/README.md)
 
 Open the native toolbar popup and keep Juliet signed in for comparison. Review additions and selected removals before applying. Only a fresh direct scan can enable removals. [Guide (French)](docs/SYNCHRONISATION.md).
 
-**Experimental inventory: all exports report `complete: false`.** Missing export rows never trigger automatic deletion. Native Firefox 161 and Chrome 158 synchronization tests use real permission prompts and entirely synthetic inventories. Live-account acceptance remains a separate step. [Audit and results (French)](docs/AUDIT-2026-12-03.md).
+**Experimental inventory: all exports report `complete: false`.** Missing export rows never trigger automatic deletion. Native Firefox 162 and Chrome 159 synchronization tests use real permission prompts and entirely synthetic inventories. Live-account acceptance remains a separate step. [0.5.0 test results](docs/evidence/publication-0.5.0.json).
 
 ## Installation
 
@@ -20,10 +18,10 @@ Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/lhl
 
 For manual installation, download and extract the current browser-specific archive:
 
-- [Chrome and Chromium browsers — 0.4.1 ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.4.1/HangarExportJson-0.4.1-chrome.zip)
-- [Firefox — 0.4.1 ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.4.1/HangarExportJson-0.4.1-firefox.zip)
+- [Chrome 121+ and Chromium browsers — 0.5.0 ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-chrome.zip)
+- [Firefox — 0.5.0 ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-firefox.zip)
 
-Load the extracted directory containing `manifest.json` directly, then reload RSI. No build or npm installation is needed. The [0.4.1 delivery directory](deliverables/0.4.1/README.md) includes SHA-256 files. The repository ZIPs are unsigned manual-install packages; provider-distributed store packages and their signatures are separate artifacts.
+Load the extracted directory containing `manifest.json` directly, then reload RSI. No build or npm installation is needed. The GitHub ZIPs are unsigned packages for manual installation. Use the [SHA-256 checksums](docs/evidence/publication-0.5.0.json) to verify your download.
 
 Build from source with `powershell -NoProfile -File scripts/package.ps1`. Both archives are written under `output/installable/`; verify them with `python scripts/verify-package.py`. With **Code → Download ZIP**, the development directory is `extension`; dedicated browser archives are recommended.
 
@@ -58,7 +56,7 @@ Opera uses the shared Chromium manifest and code. Actual Opera loading has not y
 3. Choose `manifest.json` in the extracted folder.
 4. Open or reload [My Hangar](https://robertsspaceindustries.com/account/pledges). If Firefox requests site access, grant it for this site only.
 
-**This ZIP installation is temporary and ends when Firefox restarts.** Use the Mozilla listing above for the version distributed by Mozilla; no signed XPI is committed in this repository. Version 0.4.1 requires Firefox 148+ for its native safe HTML parser. Store-installed acceptance is separate from the local synthetic tests.
+**This ZIP installation is temporary and ends when Firefox restarts.** Use the Mozilla listing above for the version distributed by Mozilla; no signed XPI is committed in this repository. Version 0.5.0 requires Firefox 148+ for its native safe HTML parser. Store-installed acceptance is separate from the local synthetic tests.
 
 ### Edge, Brave and Vivaldi
 
