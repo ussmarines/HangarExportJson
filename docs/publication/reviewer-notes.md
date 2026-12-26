@@ -1,8 +1,8 @@
-HangarExportJson 0.5.0 requires Firefox 148 or later. The interface is in French. All controls are in the toolbar popup.
+HangarExportJson 0.5.1 requires Firefox 148 or later. The interface is in French. All controls are in the toolbar popup.
 
 Local export
 1. Sign in to RSI and keep exactly one My Hangar tab open at https://robertsspaceindustries.com/account/pledges.
-2. Open the popup and click "Analyser le hangar". The add-on reads hangar pages on demand using the browser's existing session.
+2. Open the popup and click "Analyser le hangar". You can close the popup and track progress on the toolbar icon. Keep the RSI tab open. Reopen the popup to check progress or cancel. The add-on reads hangar pages on demand using the browser's existing session.
 3. Click "Exporter en JSON" to download the inventory. No Juliet account or optional permission is required. Under "Journal", the same button exports diagnostics instead.
 
 Optional Juliet integration

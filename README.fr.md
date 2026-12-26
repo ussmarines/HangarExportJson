@@ -1,8 +1,8 @@
 # HangarExportJson
 
-**[Version stable 0.5.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.0) · [ZIP Chrome](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-chrome.zip) · [ZIP Firefox](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-firefox.zip) · [English](README.md)**
+**[Version stable 0.5.1](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.1) · [ZIP Chrome](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-chrome.zip) · [ZIP Firefox](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-firefox.zip) · [English](README.md)**
 
-Exportez les véhicules de votre hangar RSI en JSON depuis la fenêtre native de l’extension. La version 0.5.0 réunit l’analyse, le bilan et le journal dans une fenêtre élargie. Vous pouvez rechercher et exporter les 500 derniers événements locaux.
+Exportez les véhicules de votre hangar RSI en JSON, comparez votre flotte avec Juliet et consultez les 500 derniers événements depuis la fenêtre de l’extension.
 
 L’export fonctionne sans Juliet. Pour synchroniser, connectez-vous à Juliet avec un compte vérifié auprès de RSI. Les modules concernés doivent être activés. Votre compte doit pouvoir consulter le catalogue, lire votre hangar personnel et le modifier.
 
@@ -10,7 +10,17 @@ L’export fonctionne sans Juliet. Pour synchroniser, connectez-vous à Juliet a
 
 Ouvrez l’extension depuis son icône. Gardez Juliet ouvert et connecté pour comparer. Après analyse directe, vérifiez les ajouts et cochez les retraits voulus avant validation. Le panneau permet d’exporter le hangar et le journal en JSON. [Guide](docs/SYNCHRONISATION.md).
 
-**Inventaire expérimental : tous les exports portent `complete: false`.** Aucun véhicule absent de l’export n’est supprimé automatiquement. La synchronisation a été testée dans Firefox 162 et Chrome 159 avec leurs vrais écrans de permissions, sur des inventaires entièrement synthétiques. La recette sur un compte réel reste distincte. [Résultats des tests 0.5.0](docs/evidence/publication-0.5.0.json).
+**Inventaire expérimental : tous les exports portent `complete: false`.** Aucun véhicule absent de l’export n’est supprimé automatiquement. La synchronisation a été testée dans Firefox 162 et Chrome 159 avec leurs vrais écrans de permissions, sur des inventaires entièrement synthétiques. La recette sur un compte réel reste distincte. [Résultats des tests 0.5.1](docs/evidence/publication-0.5.1.json).
+
+## Suivre une analyse en arrière-plan
+
+Vous pouvez désormais changer d’onglet ou fermer la fenêtre de l’extension pendant l’analyse. Gardez simplement l’onglet **My Hangar** ouvert et connecté à RSI.
+
+- L’icône affiche le pourcentage de pages lues quand RSI indique la dernière page. Sinon, elle affiche la page en cours, par exemple `P2`.
+- Rouvrez la fenêtre pour retrouver la barre de progression, le nombre d’entrées lues et le bouton **Annuler**, sans relancer l’analyse.
+- Si la fenêtre est fermée, le badge affiche `OK` à la fin de l’analyse ou `!` en cas d’interruption. Il disparaît à la réouverture.
+
+L’analyse seule ne modifie pas votre hangar Juliet. Les retraits restent désactivés pour les inventaires restaurés.
 
 ## Installation
 
@@ -18,10 +28,10 @@ Installez l’extension depuis le [Chrome Web Store](https://chromewebstore.goog
 
 Pour une installation manuelle, téléchargez puis décompressez l’archive actuelle de votre navigateur :
 
-- [Chrome 121+ et navigateurs Chromium — ZIP 0.5.0](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-chrome.zip)
-- [Firefox — ZIP 0.5.0](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-firefox.zip)
+- [Chrome 121+ et navigateurs Chromium — ZIP 0.5.1](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-chrome.zip)
+- [Firefox — ZIP 0.5.1](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-firefox.zip)
 
-Chargez le dossier contenant directement `manifest.json`, puis rechargez votre onglet RSI. Aucun outil de compilation ni installation npm n’est nécessaire. Les ZIP GitHub sont destinés à l’installation manuelle et ne sont pas signés. Consultez les [empreintes SHA-256](docs/evidence/publication-0.5.0.json) pour vérifier votre téléchargement.
+Chargez le dossier contenant directement `manifest.json`, puis rechargez votre onglet RSI. Aucun outil de compilation ni installation npm n’est nécessaire. Les ZIP GitHub sont destinés à l’installation manuelle et ne sont pas signés. Consultez les [empreintes SHA-256](docs/evidence/publication-0.5.1.json) pour vérifier votre téléchargement.
 
 Pour construire les mêmes archives depuis les sources : `powershell -NoProfile -File scripts/package.ps1`. Elles sont générées dans `output/installable/`. `python scripts/verify-package.py` vérifie leur contenu et leur empreinte. Avec **Code → Download ZIP**, le dossier de développement à charger est `extension` ; les archives dédiées restent préférables.
 
@@ -56,7 +66,7 @@ Opera partage le code Chromium. Son chargement réel n’a pas encore été test
 3. Sélectionnez `manifest.json` dans le dossier extrait.
 4. Ouvrez ou rechargez [Mon hangar RSI](https://robertsspaceindustries.com/account/pledges). Si nécessaire, accordez l’accès à ce site uniquement.
 
-**Ce chargement du ZIP est temporaire et disparaît au redémarrage de Firefox.** La fiche Mozilla ci-dessus donne accès à la version distribuée par Mozilla ; aucun XPI signé n’est versionné dans ce dépôt. La 0.5.0 exige Firefox 148 minimum pour son parseur HTML sécurisé natif. La recette de la version installée depuis la boutique reste distincte des tests synthétiques locaux.
+**Ce chargement du ZIP est temporaire et disparaît au redémarrage de Firefox.** La fiche Mozilla ci-dessus donne accès à la version distribuée par Mozilla ; aucun XPI signé n’est versionné dans ce dépôt. La 0.5.1 exige Firefox 148 minimum pour son parseur HTML sécurisé natif. La recette de la version installée depuis la boutique reste distincte des tests synthétiques locaux.
 
 ### Edge, Brave et Vivaldi
 

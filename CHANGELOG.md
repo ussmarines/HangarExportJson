@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1 — 2026-12-26
+
+[GitHub release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.1) · [French release notes](docs/releases/0.5.1.fr.md) · [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-chrome.zip) · [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-firefox.zip)
+
+- Keep RSI scans running when the popup closes or the user switches tabs.
+- Show the percentage of pages read on the toolbar icon when the total is known. Otherwise, show the current page.
+- Restore progress, entry count and cancellation controls when the popup reopens. Show `OK` or `!` on the icon for unattended results.
+
 ## 0.5.0 — 2026-12-26
 
 [GitHub release and French release notes](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.0) · [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-chrome.zip) · [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-firefox.zip)

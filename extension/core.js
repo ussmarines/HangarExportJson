@@ -137,7 +137,18 @@
       throw new Error('UNKNOWN_PAGINATION');
     // Zero rows is not enough evidence of a genuinely empty account.
     if (!rows.length) throw new Error('EMPTY_OR_UNRECOGNIZED_HANGAR');
-    return { entries, nextPage };
+    // The last-page link is a display hint only. Never follow it or use it to stop a scan.
+    const last = doc.querySelector('a.raquo')?.getAttribute('href');
+    let total;
+    if (last && nextPage) {
+      try {
+        const url = new URL(last, BASE);
+        const n = Number(url.searchParams.get('page'));
+        if (url.origin === new URL(BASE).origin && /^\/(en\/)?account\/pledges$/.test(url.pathname) &&
+            Number.isSafeInteger(n) && n >= nextPage) total = n;
+      } catch { /* Optional display hint. */ }
+    }
+    return { entries, nextPage, total };
   }
   function result(entries, errors) {
     const fleet = [],
@@ -269,14 +280,14 @@
       errors = [],
       fingerprints = new Set();
     const started = Date.now();
-    let page = 1,
+    let page = 1, total,
       itemCount = 0;
     try {
       for (let count = 0; ; count++) {
         signal.throwIfAborted();
         if (count >= limits.pages || Date.now() - started > limits.duration)
           throw new Error('COLLECTION_LIMIT');
-        progress(page);
+        progress(page, entries.length, total);
         const parsed = await load(page, signal);
         signal.throwIfAborted();
         const fingerprint = JSON.stringify(parsed.entries.map((e) => e.items));
@@ -289,6 +300,7 @@
         if (parsed.nextPage === null) break;
         if (parsed.nextPage !== page + 1) throw new Error('UNKNOWN_PAGINATION');
         page = parsed.nextPage;
+        total = parsed.total ?? (total >= page ? total : undefined);
       }
     } catch (error) {
       if (signal.aborted) throw error;

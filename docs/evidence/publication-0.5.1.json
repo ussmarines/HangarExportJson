@@ -1,0 +1,43 @@
+{
+  "version": "0.5.1",
+  "date": "2026-12-26",
+  "status": "LOCAL_SYNTHETIC_QUALIFIED",
+  "realAccounts": false,
+  "productionRequests": false,
+  "sha256": {
+    "HangarExportJson-0.5.1-chrome.zip": "26791bd19cd46697bf94d1275015ca706dc8661f176472fdb34164932d452e76",
+    "HangarExportJson-0.5.1-firefox.zip": "0ab843fbf3a3b3550592246ce7b0eceaa610294dd5640d48eaae52c901bc86f5"
+  },
+  "unitPassed": 37,
+  "collectorChromium": "160.0.8195.19",
+  "collectorChecks": 27,
+  "native": [
+    {
+      "browser": "firefox",
+      "version": "162.0.2",
+      "passed": 33,
+      "skipped": []
+    },
+    {
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "passed": 30,
+      "skipped": []
+    }
+  ],
+  "nativePopupChromium": [
+    "1920x1080",
+    "800x600",
+    "tab switch",
+    "progress after reopening",
+    "completion after closing",
+    "badge reset",
+    "cancellation after reopening",
+    "RSI tab closed"
+  ],
+  "firefoxLint": {
+    "errors": 0,
+    "notices": 0,
+    "warnings": 0
+  }
+}

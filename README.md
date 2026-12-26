@@ -1,8 +1,8 @@
 # HangarExportJson
 
-**[Stable release 0.5.0](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.0) · [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-chrome.zip) · [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-firefox.zip) · [Français](README.fr.md)**
+**[Stable release 0.5.1](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.1) · [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-chrome.zip) · [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-firefox.zip) · [Français](README.fr.md)**
 
-Export your RSI hangar vehicles as JSON from the toolbar popup. Version 0.5.0 brings scans, comparisons and the activity log together in a wider popup. You can search and export the last 500 local events.
+Export your RSI vehicles as JSON, compare your fleet with Juliet and search the last 500 log entries from the toolbar popup.
 
 JSON export works without Juliet. To sync, sign in to Juliet with an RSI-verified account. Your account needs the relevant modules enabled, catalog access and permission to read and update your own hangar.
 
@@ -10,7 +10,17 @@ JSON export works without Juliet. To sync, sign in to Juliet with an RSI-verifie
 
 Open the native toolbar popup and keep Juliet signed in for comparison. Review additions and selected removals before applying. Only a fresh direct scan can enable removals. [Guide (French)](docs/SYNCHRONISATION.md).
 
-**Experimental inventory: all exports report `complete: false`.** Missing export rows never trigger automatic deletion. Native Firefox 162 and Chrome 159 synchronization tests use real permission prompts and entirely synthetic inventories. Live-account acceptance remains a separate step. [0.5.0 test results](docs/evidence/publication-0.5.0.json).
+**Experimental inventory: all exports report `complete: false`.** Missing export rows never trigger automatic deletion. Native Firefox 162 and Chrome 159 synchronization tests use real permission prompts and entirely synthetic inventories. Live-account acceptance remains a separate step. [0.5.1 test results](docs/evidence/publication-0.5.1.json).
+
+## Track a scan in the background
+
+You can now switch tabs or close the toolbar popup while the scan runs. Keep one **My Hangar** tab open and signed in to RSI.
+
+- The toolbar badge shows the percentage of pages read when RSI provides the last page number. Otherwise it shows the current page, such as `P2`.
+- Reopen the popup to see the progress bar and entry count, or cancel the scan without starting over.
+- With the popup closed, the badge shows `OK` when the scan finishes or `!` if it is interrupted. Opening the popup clears the result badge.
+
+Scanning alone never changes your Juliet hangar. Restored reports cannot be used for removals.
 
 ## Installation
 
@@ -18,10 +28,10 @@ Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/lhl
 
 For manual installation, download and extract the current browser-specific archive:
 
-- [Chrome 121+ and Chromium browsers — 0.5.0 ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-chrome.zip)
-- [Firefox — 0.5.0 ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.0/HangarExportJson-0.5.0-firefox.zip)
+- [Chrome 121+ and Chromium browsers — 0.5.1 ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-chrome.zip)
+- [Firefox — 0.5.1 ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-firefox.zip)
 
-Load the extracted directory containing `manifest.json` directly, then reload RSI. No build or npm installation is needed. The GitHub ZIPs are unsigned packages for manual installation. Use the [SHA-256 checksums](docs/evidence/publication-0.5.0.json) to verify your download.
+Load the extracted directory containing `manifest.json` directly, then reload RSI. No build or npm installation is needed. The GitHub ZIPs are unsigned packages for manual installation. Use the [SHA-256 checksums](docs/evidence/publication-0.5.1.json) to verify your download.
 
 Build from source with `powershell -NoProfile -File scripts/package.ps1`. Both archives are written under `output/installable/`; verify them with `python scripts/verify-package.py`. With **Code → Download ZIP**, the development directory is `extension`; dedicated browser archives are recommended.
 
@@ -56,7 +66,7 @@ Opera uses the shared Chromium manifest and code. Actual Opera loading has not y
 3. Choose `manifest.json` in the extracted folder.
 4. Open or reload [My Hangar](https://robertsspaceindustries.com/account/pledges). If Firefox requests site access, grant it for this site only.
 
-**This ZIP installation is temporary and ends when Firefox restarts.** Use the Mozilla listing above for the version distributed by Mozilla; no signed XPI is committed in this repository. Version 0.5.0 requires Firefox 148+ for its native safe HTML parser. Store-installed acceptance is separate from the local synthetic tests.
+**This ZIP installation is temporary and ends when Firefox restarts.** Use the Mozilla listing above for the version distributed by Mozilla; no signed XPI is committed in this repository. Version 0.5.1 requires Firefox 148+ for its native safe HTML parser. Store-installed acceptance is separate from the local synthetic tests.
 
 ### Edge, Brave and Vivaldi
 

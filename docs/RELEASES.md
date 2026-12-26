@@ -1,14 +1,20 @@
 # Downloading and updating releases
 
-## 0.4.1 — stable GitHub release, 2026-12-10
+## 0.5.1 — 2026-12-26
 
-The [GitHub release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) is public, stable and verified as Latest. It targets the existing annotated tag v0.4.1 at the exact commit recorded in the [publication receipt](evidence/github-release-0.4.1.json). Both browser ZIPs and their SHA-256 files were downloaded after publication and compared byte for byte with the tagged Git files. The [French release notes](releases/0.4.1.fr.md) match the published body.
+[GitHub release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.1) · [Chrome ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-chrome.zip) · [Firefox ZIP](https://github.com/ussmarines/HangarExportJson/releases/download/v0.5.1/HangarExportJson-0.5.1-firefox.zip) · [SHA-256 checksums](evidence/publication-0.5.1.json)
+
+See the [French release notes](releases/0.5.1.fr.md) for background scan progress and the [installation guide](../README.md#installation) for manual loading. Store versions may differ.
+
+## 0.4.1 — historical GitHub release, 2026-12-10
+
+The [GitHub release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) was verified as Latest at publication. It targets the existing annotated tag v0.4.1 at the exact commit recorded in the [publication receipt](evidence/github-release-0.4.1.json). Both browser ZIPs and their SHA-256 files were downloaded after publication and compared byte for byte with the tagged Git files. The [French release notes](releases/0.4.1.fr.md) match the published body.
 
 ### Browser stores
 
 On 15 December 2026, Chrome Web Store and Mozilla Add-ons both reported version 0.4.1. See the [store verification and submission history](publication/STATUS.md).
 
-Current manual-install [Firefox and Chrome ZIPs](../deliverables/0.4.1/README.md) remain exactly as submitted, with their SHA-256 files. Firefox 0.4.1 requires 148+ for its native safe parser; Chrome requires 121+. The stable GitHub 0.4.1 release uses these unchanged archives; it does not create another store submission. The older 0.3.0 GitHub release is retained as a separate historical distribution.
+The 0.4.1 manual-install [Firefox and Chrome ZIPs](../deliverables/0.4.1/README.md) remain exactly as submitted, with their SHA-256 files. Firefox 0.4.1 requires 148+ for its native safe parser; Chrome requires 121+. The stable GitHub 0.4.1 release uses these unchanged archives; it does not create another store submission. The older 0.3.0 GitHub release is retained as a separate historical distribution.
 
 The [Firefox guide](publication/FIREFOX.md), [Chrome guide](publication/CHROME.md) and [French reviewer notes](publication/reviewer-notes-fr.md) retain the owner-selected text. No Juliet demonstration account or test environment is offered. Required server-contract delivery, production account acceptance and store-installed testing are not inferred from local results.
 

@@ -1,4 +1,4 @@
-# Recette locale de HangarExportJson 0.5.0
+# Recette locale de HangarExportJson 0.5.1
 
 Les versions publiées et leurs preuves restent dans deliverables et docs/evidence. Cette recette concerne les sources de travail et les archives locales non signées. Ne pas utiliser un compte réel pour les scénarios destructifs.
 
@@ -17,7 +17,13 @@ python tests/native_sync.py --browser all
 python tests/native_sync.py --browser all --scenario readback
 ```
 
-Le test du popup ouvre la véritable action Chromium et contrôle les dimensions et le nombre d’onglets. Les tests de parcours chargent le document du popup dans le profil éphémère pour piloter les scénarios de manière reproductible. Les API sont simulées. La recette PHP/MySQL de tests/native_backend.py demande un environnement Juliet dédié en état RUNNING et une autorisation du coordinateur. Ne pas la lancer sur une instance publique.
+Le test du popup ouvre la véritable action Chromium et contrôle les dimensions et le nombre d’onglets. Il simule aussi une collecte sur deux pages et vérifie la progression après fermeture, la reprise de l’affichage, l’annulation et la fermeture du hangar. Les tests de parcours chargent le document du popup dans le profil éphémère pour piloter les scénarios de manière reproductible. Les API sont simulées. La recette PHP/MySQL de tests/native_backend.py demande un environnement Juliet dédié en état RUNNING et une autorisation du coordinateur. Ne pas la lancer sur une instance publique.
+
+## Suivi de l’analyse en arrière-plan
+
+Épingler l’extension à la barre d’outils et lancer une analyse sur un hangar de plusieurs pages. Changer d’onglet sans fermer My Hangar. Tant que RSI ne fournit pas de dernière page fiable, le badge indique la page en cours, par exemple `P1`. Ensuite, le pourcentage correspond aux pages entièrement lues. Rouvrir la fenêtre et vérifier que le compteur d’entrées et la barre reprennent au même point, sans deuxième analyse. Le bouton Annuler reste disponible.
+
+Fermer la fenêtre et laisser l’analyse se terminer. Vérifier que le badge affiche `OK` en cas de succès ou `!` en cas d’interruption, puis disparaît à la réouverture. Une annulation volontaire efface le badge. Le rapport restauré conserve les restrictions sur les retraits.
 
 ## Contrôles fonctionnels
 

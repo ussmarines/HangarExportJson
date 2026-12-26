@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "browser": "160.0.8195.19",
   "synthetic": true,
   "source": "tests/sync-browser.cjs; runtime copied unchanged; optional mocked Juliet host pre-granted only in test copy",

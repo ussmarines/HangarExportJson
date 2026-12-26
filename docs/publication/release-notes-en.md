@@ -1,7 +1,9 @@
-HangarExportJson 0.5.0
+HangarExportJson 0.5.1
 
-- Scan your RSI hangar, review changes and check the activity log in a wider toolbar popup. The add-on no longer opens a separate page or adds a panel to My Hangar.
-- See which pledged vehicles are missing from Juliet and which are no longer in your RSI hangar. Select removals individually after a fresh scan, then confirm the changes. In-game purchases are left untouched.
-- Compare large fleets faster and see whether Juliet applied the changes after synchronization.
-- Export your fleet as JSON without connecting to Juliet, even if your fleet exceeds Juliet's sync limits. JSON file import has been removed.
-- Recover your last successful scan during the same browser session. Search the last 500 local log entries and export them as JSON.
+You can now switch tabs or close the toolbar popup while the scan runs. Keep one **My Hangar** tab open and signed in to RSI.
+
+- The toolbar badge shows the percentage of pages read when RSI provides the last page number. Otherwise it shows the current page, such as `P2`.
+- Reopen the popup to see the progress bar and entry count, or cancel the scan without starting over.
+- With the popup closed, the badge shows `OK` when the scan finishes or `!` if it is interrupted. Opening the popup clears the result badge.
+
+Scanning alone never changes your Juliet hangar. Restored reports cannot be used for removals.

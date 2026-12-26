@@ -1,6 +1,6 @@
-HangarExportJson 0.5.0
+HangarExportJson 0.5.1
 
-Ouvrez un seul onglet My Hangar connecté, puis cliquez sur l’icône de HangarExportJson. Analysez votre flotte et exportez les modèles, quantités et noms en JSON. L’export fonctionne sans Juliet. Les packs et véhicules inclus peuvent nécessiter une vérification.
+Ouvrez un seul onglet My Hangar connecté, puis cliquez sur l’icône de HangarExportJson. Analysez votre flotte et exportez les modèles, quantités et noms en JSON. L’analyse continue si vous fermez la fenêtre. Gardez My Hangar ouvert. Le badge indique la progression. Rouvrez la fenêtre pour annuler ou consulter le résultat. L’export fonctionne sans Juliet. Les packs et véhicules inclus peuvent nécessiter une vérification.
 
 Pour comparer, ouvrez Juliet dans le même navigateur avec un compte connecté, vérifié RSI et autorisé. Vérifiez manuellement que les comptes correspondent. Consultez le bilan, cochez les exemplaires à retirer et confirmez les ajouts et retraits. Aucun retrait n’est présélectionné. Les achats en jeu et les différences de nom restent inchangés. Gardez le panneau ouvert jusqu’à la fin.
 

@@ -1,6 +1,6 @@
-# Déclarations des boutiques — 0.5.0
+# Déclarations des boutiques — 0.5.1
 
-Ces réponses décrivent le code 0.5.0 en préparation locale. Le lien Firefox a été communiqué et Chrome est annoncé en attente de revue ; voir [le statut des boutiques](STATUS.md).
+Ces réponses décrivent le code 0.5.1. Voir [l’historique des boutiques](STATUS.md).
 
 ## Fonction unique
 

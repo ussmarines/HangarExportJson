@@ -1,6 +1,6 @@
 {
   "name": "hangarexportjson",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "RSI fleet JSON export and reviewed Juliet hangar synchronization",
   "scripts": {

@@ -1,12 +1,12 @@
-# Soumission Firefox — 0.5.0
+# Soumission Firefox — 0.5.1
 
 Statut : le propriétaire a communiqué la [fiche Mozilla](https://addons.mozilla.org/en-US/firefox/addon/hangarexportjson/). Voir le [registre des boutiques](STATUS.md) pour la portée de cette information.
 
 ## Fichiers à utiliser
 
-Le dossier est généré dans `output/firefox-submission/0.5.0/` et regroupé dans `output/firefox-submission/HangarExportJson-0.5.0-firefox-submission.zip`.
+Le dossier est généré dans `output/firefox-submission/0.5.1/` et regroupé dans `output/firefox-submission/HangarExportJson-0.5.1-firefox-submission.zip`.
 
-**Dans le champ de téléversement du module, envoyer uniquement `HangarExportJson-0.5.0-firefox.zip`.** Le ZIP `firefox-submission` est un dossier de préparation : ne pas le téléverser comme extension. Ne pas utiliser le ZIP Chrome ou le ZIP sources à cet emplacement.
+**Dans le champ de téléversement du module, envoyer uniquement `HangarExportJson-0.5.1-firefox.zip`.** Le ZIP `firefox-submission` est un dossier de préparation : ne pas le téléverser comme extension. Ne pas utiliser le ZIP Chrome ou le ZIP sources à cet emplacement.
 
 La 0.4.1 corrige l’affectation dynamique à `innerHTML` signalée sur la 0.4.0. Elle exige **Firefox 148 minimum** pour utiliser `Document.parseHTML()`, le parseur sécurisé natif. Le ZIP est non signé ; Mozilla assurera sa signature pendant sa procédure. Les anciennes archives 0.4.0 restent conservées séparément.
 
@@ -16,9 +16,9 @@ Depuis [le centre des développeurs Mozilla](https://addons.mozilla.org/develope
 
 | Champ | Valeur ou fichier du dossier |
 | --- | --- |
-| Module à téléverser | `HangarExportJson-0.5.0-firefox.zip` |
+| Module à téléverser | `HangarExportJson-0.5.1-firefox.zip` |
 | Nom | HangarExportJson |
-| Version / compatibilité | 0.5.0 / Firefox bureau 148+ ; ne pas déclarer Android testé |
+| Version / compatibilité | 0.5.1 / Firefox bureau 148+ ; ne pas déclarer Android testé |
 | Langue principale proposée | Français ; textes anglais fournis en complément |
 | Résumé | `textes/resume-fr.txt` |
 | Description | `textes/description-fr.txt` |
@@ -31,7 +31,7 @@ Depuis [le centre des développeurs Mozilla](https://addons.mozilla.org/develope
 | Confidentialité | https://github.com/ussmarines/HangarExportJson/blob/main/PRIVACY.md ; copie dans le dossier |
 | Licence | MIT ; le paquet Firefox ne contient pas la bibliothèque tierce du paquet Chrome |
 | Fonction payante | Non : gratuit, sans achat ni don requis |
-| Sources pour la revue | `HangarExportJson-0.5.0-source.zip`, dans le champ sources séparé si demandé |
+| Sources pour la revue | `HangarExportJson-0.5.1-source.zip`, dans le champ sources séparé si demandé |
 
 Choisir dans les catégories réellement proposées celle correspondant aux jeux/utilitaires. Aucun thème, aucun contenu réservé aux adultes. Le champ « expérimental » dépend de ton choix de publication ; `complete: false` décrit les limites de l’inventaire et n’oblige pas à lui seul à cocher ce champ. Si Mozilla demande un courriel d’assistance, renseigner celui du propriétaire : aucun courriel n’est inventé dans ce dossier.
 
@@ -47,7 +47,7 @@ Les tests synthétiques du dépôt restent des preuves locales et ne constituent
 
 ## Vérification avant envoi
 
-1. Vérifier le ZIP 0.5.0 et son SHA-256, puis refaire ton test d’export dans Firefox. Le validateur local doit afficher zéro erreur et zéro avertissement ; une validation AMO après téléversement reste distincte.
+1. Vérifier le ZIP 0.5.1 et son SHA-256, puis refaire ton test d’export dans Firefox. Le validateur local doit afficher zéro erreur et zéro avertissement ; une validation AMO après téléversement reste distincte.
 2. Coller les textes préparés et joindre les images souhaitées. Contrôler que les URL publiques s’ouvrent sans authentification.
 3. Utiliser les notes retenues, qui précisent l’absence de compte de démonstration et d’environnement d’essai Juliet. Aucun identifiant ne doit être ajouté au dossier. Le compte public doit recevoir un refus explicite ; aucune modification ne doit partir avant validation.
 4. Finaliser toi-même la soumission. Après validation/signature Mozilla, installer la version distribuée par la boutique et vérifier version, export, refus public et synchronisation autorisée. Conserver les preuves séparément des résultats locaux.
@@ -57,7 +57,7 @@ Les tests synthétiques du dépôt restent des preuves locales et ne constituent
 ```powershell
 powershell -NoProfile -File scripts/package.ps1
 python scripts/verify-package.py --git-ref HEAD
-npm exec --yes --package=web-ext@10.9.0 -- web-ext lint --source-dir output/installable/HangarExportJson-0.5.0-firefox.zip --output json
+npm exec --yes --package=web-ext@10.9.0 -- web-ext lint --source-dir output/installable/HangarExportJson-0.5.1-firefox.zip --output json
 python scripts/build-publication.py
 python scripts/build-firefox-submission.py
 ```

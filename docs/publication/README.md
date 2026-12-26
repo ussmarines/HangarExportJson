@@ -1,4 +1,4 @@
-# Dossier de sortie publique — 0.5.0
+# Dossier de sortie publique — 0.5.1
 
 ## Historique au 10 décembre 2026
 
@@ -28,12 +28,12 @@ python scripts/verify-package.py
 $env:HANGAR_STORE_ASSETS='1'
 npm run test:sync-browser
 Remove-Item Env:HANGAR_STORE_ASSETS
-npm exec --yes --package=web-ext@10.9.0 -- web-ext lint --source-dir output/installable/HangarExportJson-0.5.0-firefox --output json
+npm exec --yes --package=web-ext@10.9.0 -- web-ext lint --source-dir output/installable/HangarExportJson-0.5.1-firefox --output json
 python scripts/build-publication.py
 python scripts/build-firefox-submission.py
 ```
 
-Le script `build-publication.py` constitue `output/publication/0.5.0/`, sans profil navigateur, export personnel, environnement local ou identifiant. Le ZIP sources inclut le contenu du checkout candidat : son empreinte décrit les fichiers réels et ne prétend pas correspondre à un commit tant que les changements ne sont pas enregistrés. Les recettes PHP/MySQL sont documentées séparément dans le rapport de validation ; elles ne sont pas remplacées par une capture de boutique.
+Le script `build-publication.py` constitue `output/publication/0.5.1/`, sans profil navigateur, export personnel, environnement local ou identifiant. Le ZIP sources inclut le contenu du checkout candidat : son empreinte décrit les fichiers réels et ne prétend pas correspondre à un commit tant que les changements ne sont pas enregistrés. Les recettes PHP/MySQL sont documentées séparément dans le rapport de validation ; elles ne sont pas remplacées par une capture de boutique.
 
 ## Étapes finales côté éditeur
 
@@ -45,13 +45,13 @@ La synchronisation nécessite d’abord la livraison autorisée du contrat Julie
 4. Depuis le compte éditeur Chrome Web Store, choisir l’élément existant s’il existe, ou créer la première fiche. Envoyer le ZIP Chrome, les textes, l’icône 128, les captures et les déclarations de données. Le compte/identité éditeur et les éventuels frais sont gérés par le propriétaire.
 5. Les notes retenues indiquent qu’aucun compte de démonstration ni environnement d’essai Juliet n’est fourni. Ne pas inventer d’identifiants ni présenter le refus d’accès public comme une recette complète du parcours autorisé. Les décisions de revue des boutiques restent externes.
 6. Après acceptation, relever les URL/identifiants publics, installer depuis chaque boutique et vérifier version, export, refus public puis synchronisation avec un compte d’évaluation autorisé. Conserver les preuves séparément de la recette locale.
-7. La release GitHub 0.5.0 est publiée avec ses notes françaises et les archives/empreintes inchangées. Les liens courants pointent vers cette version. Ne pas déplacer le tag publié ni remplacer ses fichiers silencieusement.
+7. La [release GitHub 0.5.1](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.5.1) regroupe les deux ZIP et les [notes françaises](../releases/0.5.1.fr.md). Les [empreintes SHA-256](../evidence/publication-0.5.1.json) permettent de vérifier chaque archive.
 
-Les soumissions ont été réalisées par le propriétaire, d’après ses déclarations. La publication GitHub 0.5.0 est vérifiée séparément ; les scripts de constitution des dossiers n’effectuent aucune soumission, livraison Juliet ou écriture de compte. Les décisions des boutiques et leur recette restent distinctes des preuves locales.
+La publication GitHub est indépendante des soumissions aux boutiques. Les scripts de préparation ne publient aucun fichier et ne modifient aucun compte.
 
 ## Revue Mozilla
 
-`web-ext 10.9.0` sur le ZIP Firefox 0.5.0 : zéro erreur, zéro avertissement, sans exclusion de fichier ni désactivation de règle. Le parseur sécurisé natif impose Firefox 148 minimum. Le reçu versionné conserve les empreintes exactes ; la validation AMO après téléversement reste distincte.
+`web-ext 10.9.0` sur le ZIP Firefox 0.5.1 : zéro erreur, zéro avertissement, sans exclusion de fichier ni désactivation de règle. Le parseur sécurisé natif impose Firefox 148 minimum. Le reçu versionné conserve les empreintes exactes ; la validation AMO après téléversement reste distincte.
 
 ## Références officielles
 

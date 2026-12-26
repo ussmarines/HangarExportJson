@@ -1,12 +1,12 @@
-# Chrome Web Store — 0.5.0
+# Chrome Web Store — 0.5.1
 
 Candidat local non publié. [Historique des boutiques](STATUS.md).
 
 ## Paquet et fiche
 
-- Archive locale à vérifier dans `output/installable/HangarExportJson-0.5.0-chrome.zip`.
+- Archive locale à vérifier dans `output/installable/HangarExportJson-0.5.1-chrome.zip`.
 - Comparer le SHA-256 au fichier joint avant tout envoi.
-- Nom : HangarExportJson ; version : 0.5.0 ; Chrome minimum : 121 ; Manifest V3 avec service worker.
+- Nom : HangarExportJson ; version : 0.5.1 ; Chrome minimum : 121 ; Manifest V3 avec service worker.
 - Langue de fiche : français ; catégorie conseillée : Outils / Tools ; gratuit ; visibilité publique souhaitée ; sans contenu réservé aux adultes.
 - Le nom et le résumé court sont issus du manifeste du ZIP. Le résumé embarqué reste en anglais ; la description détaillée française est une donnée de fiche distincte. Ne pas modifier le paquet déjà soumis pour une simple mise à jour documentaire.
 

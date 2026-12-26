@@ -3,6 +3,7 @@ const ext = globalThis.browser || globalThis.chrome;
 const JULIET = 'https://juliet.sibylla.fr';
 const $ = (id) => document.getElementById(id);
 let report, plan, snapshot, target, busy = false, generation = 0;
+let following, initialized = false;
 let previous, compatible = false, live = false, revision, scanning, business = 'Ouverture';
 const selected = new Set();
 const states = { present: 'Déjà présent', missing: 'À ajouter', unresolved: 'Modèle inconnu ou ambigu', 'name-difference': 'Nom différent dans Juliet' };
@@ -115,7 +116,7 @@ function showAttempt(attempt) {
   $('recover').hidden = !failed || !previous?.latestReport;
   if (failed) {
     $('attempt').textContent = 'Analyse du ' + new Date(attempt.time).toLocaleString('fr') +
-      (attempt.status === 'failed' ? ' en échec.' : ' en cours ou interrompue.');
+      (attempt.code === 'HEJ_EXPORT_CANCELLED' ? ' annulée.' : ' interrompue.');
     if (previous?.latestTime) $('attempt').textContent += ' Dernier succès le ' + new Date(previous.latestTime).toLocaleString('fr') + '.';
   }
 }
@@ -123,7 +124,7 @@ $('recover').onclick = () => {
   $('recover').hidden = true;
   loadReport(previous.latestReport);
 };
-async function loadReport(value, direct = false) {
+async function loadReport(value, direct = false, autoOnly = direct) {
   invalidate(); report = undefined; compatible = false; live = direct;
   try {
     report = HangarSync.validate(value, true);
@@ -136,7 +137,7 @@ async function loadReport(value, direct = false) {
     status($('tab').value ? 'Inventaire chargé. Cliquez sur Comparer.' : 'Inventaire chargé. Détectez Juliet pour comparer.');
     if (report.errors.length) status('Analyse interrompue. Retraits bloqués. ' + HangarErrors.collection(report.errors[0].code).message, true);
     controls();
-    if ($('tab').value && (!direct || ($('automatic').checked && !report.errors.length))) await compare();
+    if ($('tab').value && (!autoOnly || ($('automatic').checked && !report.errors.length))) await compare();
   } catch (error) {
     if (!report) $('source').textContent = 'Aucun export valide chargé.';
     showError(error, 'HEJ_EXPORT_INVALID'); controls();
@@ -227,7 +228,63 @@ $('apply').onclick = async () => {
       (error.uncertain ? ' Une requête interrompue peut avoir été enregistrée : comparez à nouveau avant toute reprise.' : ''), true); }
   finally { busy = false; $('ack').checked = false; controls(); }
 };
+function showProgress(attempt) {
+  scanning = attempt.tabId;
+  const bar = $('progress');
+  bar.hidden = false;
+  if (attempt.total) {
+    bar.max = attempt.total;
+    bar.value = attempt.page - 1;
+  } else bar.removeAttribute('value');
+  const detail = attempt.total ? ' sur ' + attempt.total + ' · ' + Math.floor(100 * bar.value / bar.max) + ' %' : '';
+  $('cancel').hidden = !attempt.page;
+  $('source').textContent = attempt.page
+    ? 'Page RSI ' + attempt.page + detail + ' · ' + attempt.entries + (attempt.entries === 1 ? ' entrée lue' : ' entrées lues')
+    : 'Recherche du hangar RSI…';
+  status('Vous pouvez fermer cette fenêtre. Gardez l’onglet du hangar RSI ouvert.');
+}
+function endProgress() {
+  $('progress').hidden = $('cancel').hidden = true;
+  scanning = undefined;
+}
+function seen(attempt) {
+  if (attempt) ext.runtime.sendMessage({ type: 'RSI_SEEN', revision: attempt.revision }).catch(() => {});
+}
+async function follow(attempt) {
+  if (attempt.status === 'running') {
+    if (!following) {
+      following = attempt.revision;
+      busy = true; report = undefined; invalidate(); showAttempt(null);
+    }
+    showProgress(attempt);
+    return;
+  }
+  if (following !== attempt.revision) return;
+  following = undefined;
+  endProgress();
+  try {
+    previous = await ext.storage.session.get(['latestReport','latestTime','latestReportRevision']);
+    busy = false;
+    showAttempt(attempt);
+    if (attempt.status === 'ok' && previous.latestReportRevision === attempt.revision) {
+      await loadReport(previous.latestReport, false, true);
+    } else {
+      $('source').textContent = 'Aucun inventaire chargé.';
+      status(HangarErrors.format(HangarErrors.create(attempt.code || 'HEJ_EXPORT_FAILED')), true);
+    }
+    seen(attempt);
+  } finally { busy = false; controls(); }
+}
 ext.storage.onChanged.addListener((changes, area) => {
+  const attempt = changes.attempt?.newValue;
+  if (area === 'session' && attempt?.status === 'running' && attempt.revision === revision) {
+    showProgress(attempt); return;
+  }
+  if (initialized && area === 'session' && attempt && attempt.revision !== revision &&
+      (following || (!busy && attempt.status === 'running'))) {
+    follow(attempt).catch(error => showError(error, 'HEJ_STORAGE_UNAVAILABLE'));
+    return;
+  }
   if (changes.latestReportRevision?.newValue === revision) return;
   if (area !== 'session' || !changes.latestReportRevision) return;
   // An incoming export invalidates consent, including during an in-flight apply.
@@ -244,14 +301,16 @@ async function initialize() {
   try {
     const preferences = await ext.storage.local.get(['compareAfterExport','syncPending']);
     $('automatic').checked = preferences.compareAfterExport !== false;
-    previous = await ext.storage.session.get(['latestReport','latestTime','attempt']);
-    showAttempt(previous.attempt);
-    if (previous.latestReport && (!previous.attempt || previous.attempt.status === 'ok')) await loadReport(previous.latestReport);
     if (await ext.permissions.contains({ origins: [JULIET + '/*'] })) await detectTabs();
-    busy = false; controls();
-    if (report && compatible && $('tab').value && $('automatic').checked && !report.errors.length) {
-      await compare(); view('home');
-    }
+    previous = await ext.storage.session.get(['latestReport','latestTime','attempt']);
+    initialized = true;
+    if (previous.attempt?.status === 'running') return follow(previous.attempt);
+    seen(previous.attempt);
+    showAttempt(previous.attempt);
+    if (previous.attempt?.code) status(HangarErrors.format(HangarErrors.create(previous.attempt.code)), true);
+    busy = false;
+    if (previous.latestReport && (!previous.attempt || previous.attempt.status === 'ok')) await loadReport(previous.latestReport, false, true);
+    if (plan) view('home');
     const last = preferences.syncPending;
     if (last) {
       $('interrupted').hidden = false;
@@ -259,11 +318,10 @@ async function initialize() {
         ' · ' + last.added + ' ajout(s), ' + last.removed + ' retrait(s) confirmés. Relisez le hangar avant de reprendre.';
     }
   } catch (error) { showError(error, 'HEJ_STORAGE_UNAVAILABLE'); }
-  finally { busy = false; controls(); }
+  finally { initialized = true; busy = !!following; controls(); }
 }
-let pending = Promise.resolve(), batch = [], timer;
+let pending = Promise.resolve(), batch = [];
 function flush() {
-  clearTimeout(timer); timer = undefined;
   if (!batch.length) return pending;
   const events = batch; batch = [];
   pending = pending.then(() => HangarJournal.append(events)).catch(() => { $('storageError').hidden = false; });
@@ -271,8 +329,7 @@ function flush() {
 }
 function log(...args) {
   batch.push(HangarJournal.entry(business, ...args));
-  if (args[1] === 'PAGE') { if (!timer) timer = setTimeout(flush, 5000); }
-  else flush();
+  flush();
 }
 window.addEventListener('pagehide', flush);
 let logEntries = [];
@@ -318,45 +375,20 @@ $('download').onclick = () => {
   business = 'Export JSON';
   log('EXPORT', 'DOWNLOAD', 'Téléchargement demandé');
 };
-const send = (id, type) => ext.tabs.sendMessage(id, { type }, { frameId: 0 });
-ext.runtime.onMessage.addListener((message, sender) => {
-  if (scanning != null && sender.tab?.id === scanning && message.type === 'RSI_PROGRESS') {
-    status('Lecture de la page RSI ' + message.page + '…');
-    log('RSI_COLLECTION', 'PAGE', 'Lecture RSI', 'info', { page: message.page });
-  }
-});
-$('cancel').onclick = () => send(scanning, 'RSI_CANCEL').catch(() => showError(null, 'HEJ_RSI_TAB'));
-async function findHangars() {
-  // A new document can finish registration just after the popup opens.
-  for (const delay of [0, 150, 450, 800]) {
-    if (delay) await new Promise(resolve => setTimeout(resolve, delay));
-    const tabs = await ext.tabs.query({});
-    const keys = await ext.storage.session.get(tabs.map(tab => 'rsiTab' + tab.id));
-    const candidates = tabs.filter(tab => keys['rsiTab' + tab.id]);
-    const matches = await Promise.all(candidates.map(async tab =>
-      await send(tab.id, 'RSI_PING').catch(() => false) ? tab.id : null));
-    const ids = matches.filter(id => id !== null);
-    if (ids.length) return ids;
-  }
-  return [];
-}
+$('cancel').onclick = () => ext.tabs.sendMessage(scanning,
+  { type: 'RSI_CANCEL', revision: following || revision }, { frameId: 0 }).catch(() => showError(null, 'HEJ_RSI_TAB'));
 $('scan').onclick = async () => {
   if (busy) return;
   business = 'Analyse RSI';
   busy = true; report = undefined; invalidate();
   log('RSI_COLLECTION', 'SCAN_START', 'Recherche du hangar');
-  $('source').textContent = 'Analyse en cours…';
-  status('Recherche du hangar RSI…');
   try {
     revision = crypto.randomUUID();
-    const attempt = { revision, time: Date.now(), status: 'running' };
-    await navigator.locks.request('hej-scan', () => ext.storage.session.set({ attempt }));
     showAttempt(null);
-    const ids = await findHangars();
-    if (ids.length !== 1) throw HangarErrors.create('HEJ_RSI_TAB');
-    scanning = ids[0]; $('cancel').hidden = false;
-    const reply = await ext.tabs.sendMessage(scanning, { type: 'RSI_SCAN', revision }, { frameId: 0 });
-    $('cancel').hidden = true;
+    showProgress({});
+    const reply = await ext.runtime.sendMessage({ type: 'RSI_START', revision });
+    endProgress();
+    seen({ revision });
     if (reply?.code) throw Object.assign(HangarErrors.create(reply.code), { logged: reply.logged });
     if (reply?.failed) $('storageError').hidden = false;
     await flush();
@@ -370,13 +402,9 @@ $('scan').onclick = async () => {
   } catch (error) {
     $('source').textContent = 'Aucun inventaire chargé.';
     if (error.logged) status(HangarErrors.format(error), true); else showError(error, 'HEJ_RSI_TAB');
-    await navigator.locks.request('hej-scan', async () => {
-      const { attempt } = await ext.storage.session.get('attempt');
-      if (attempt?.revision !== revision) return;
-      attempt.status = 'failed'; showAttempt(attempt);
-      await ext.storage.session.set({ attempt });
-    }).catch(() => { $('storageError').hidden = false; });
-  } finally { scanning = undefined; $('cancel').hidden = true; busy = false; controls(); }
+    previous = await ext.storage.session.get(['latestReport','latestTime','attempt']);
+    showAttempt(previous.attempt);
+  } finally { endProgress(); busy = false; controls(); }
 };
 
 initialize();

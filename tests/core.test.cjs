@@ -162,3 +162,18 @@ test('recognizes explicit ancillary non-fleet types and narrow untyped non-fleet
   assert.equal(r.unresolved[1].reason, 'UNRECOGNIZED_ITEM');
   assert.equal(r.fleet.length, 1, 'an explicit vehicle type is not overridden by its title');
 });
+
+test('progress counts completed entries, discards stale totals and follows only nextPage', async () => {
+  const events = [];
+  const result = await api.collect({
+    signal: new AbortController().signal,
+    progress: (...args) => events.push(args),
+    load: async p => ({
+      entries: [entry([ship('Scout ' + p)], p)],
+      nextPage: p < 4 ? p + 1 : null,
+      total: p === 2 ? 3 : undefined,
+    }),
+  });
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(events, [[1, 0, undefined], [2, 1, undefined], [3, 2, 3], [4, 3, undefined]]);
+});

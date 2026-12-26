@@ -2,13 +2,15 @@
   'use strict';
   const api = globalThis.HangarExportJson;
   const ext = globalThis.browser || globalThis.chrome;
-  let controller;
+  let controller, activeRevision;
   ext.runtime.sendMessage({ type: 'RSI_REGISTER' }).catch(() => {});
   ext.runtime.onMessage.addListener((message, sender, respond) => {
-    if (sender.id !== ext.runtime.id || sender.url !== ext.runtime.getURL('sync.html') ||
+    if (sender.id !== ext.runtime.id || (sender.tab && sender.url !== ext.runtime.getURL('sync.html')) ||
         !/^\/(en\/)?account\/pledges$/.test(location.pathname)) return;
     if (message.type === 'RSI_PING') respond(true);
-    if (message.type === 'RSI_CANCEL') { controller?.abort(); respond(true); }
+    if (message.type === 'RSI_CANCEL' && activeRevision === message.revision) {
+      controller?.abort(); respond(true);
+    }
     if (message.type === 'RSI_SCAN') {
       if (controller) return respond({ code: 'HEJ_SYNC_BUSY' });
       run(message.revision).then(respond, () => respond({ code: 'HEJ_EXPORT_FAILED' }));
@@ -16,6 +18,7 @@
     }
   });
   async function run(revision) {
+    activeRevision = revision;
     controller = new AbortController();
     const { signal } = controller;
     let totalBytes = 0;
@@ -24,8 +27,8 @@
     try {
       const output = await api.collect({
         signal,
-        progress: (page) => {
-          ext.runtime.sendMessage({ type: 'RSI_PROGRESS', page }).catch(() => {});
+        progress: (page, entries, total) => {
+          ext.runtime.sendMessage({ type: 'RSI_PROGRESS', revision, page, entries, total }).catch(() => {});
         },
         load: async (page) => {
           if (page > 1)
@@ -103,6 +106,7 @@
     } finally {
       clearTimeout(overallTimer);
       controller = null;
+      activeRevision = undefined;
     }
   }
 })();

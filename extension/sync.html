@@ -13,6 +13,7 @@
 <p>Gardez un seul onglet My Hangar ouvert et connecté. Juliet est facultatif pour l’export.</p>
 <div class="actions"><button id="scan" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5 M4 12h16"/></svg>Analyser le hangar</button><button id="cancel" hidden>Annuler</button>
 <button id="download" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Exporter en JSON</button></div>
+<progress id="progress" hidden aria-label="Analyse du hangar RSI" aria-describedby="source"></progress>
 <p id="attempt" hidden></p><button id="recover" hidden>Reprendre le dernier inventaire réussi</button><p id="source">Aucun inventaire chargé.</p>
 <section><div class="line"><h2 ><span class="step">02</span>Synchronisation Juliet</h2><a href="https://juliet.sibylla.fr/" target="_blank" rel="noopener noreferrer">Ouvrir Juliet ↗</a></div>
 <p>Ouvrez Juliet et connectez-vous au compte à mettre à jour.</p>
