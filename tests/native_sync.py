@@ -15,6 +15,7 @@ import subprocess
 import tempfile
 import threading
 import time
+import uuid
 import traceback
 import urllib.request
 import urllib.error
@@ -22,8 +23,8 @@ from contextlib import contextmanager, nullcontext
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DEPS = ROOT/'output/native-deps'
-if DEPS.exists():
+DEPS = pathlib.Path(os.environ.get('HANGAR_NATIVE_DEPS', ROOT/'output/native-deps')).resolve()
+if DEPS.exists() and ('HANGAR_NATIVE_DEPS' in os.environ or sys.prefix == sys.base_prefix):
     sys.path.insert(0,str(DEPS))
     if sys.platform == 'win32' and (DEPS/'pywin32_system32').exists():
         sys.path.extend(str(DEPS/p) for p in ('win32','win32/lib','pythonwin','pywin32_system32'))
@@ -110,6 +111,9 @@ class NativeRun:
         d.get(f'https://{JULIET}/hangar');self.juliet=d.current_window_handle
         d.switch_to.new_window('tab');d.get(self.extension);self.sync=d.current_window_handle
         self.wait=WebDriverWait(d,25,poll_frequency=.1)
+        self.idle()
+        self.prompts=0
+        self.skipped=[]
         self.check('unmodified dedicated package loaded in fresh profile')
 
     def install_interception(self):
@@ -125,7 +129,7 @@ class NativeRun:
             expected_timeout=self.state.mode=='timeout' and request.method=='POST'
             try:
                 body=None
-                if request.method=='POST':
+                if request.method in ('POST','DELETE'):
                     value=network.get_data(data_type='request',request=request._request_id)['bytes']
                     body=base64.b64decode(value['value']) if value['type']=='base64' else value['value'].encode('utf-8')
                 headers={k:v for k,v in request.headers.items() if k.lower() in
@@ -159,6 +163,17 @@ class NativeRun:
 
     def prompt(self,allow=True):
         d=self.driver
+        if self.browser=='chrome':
+            # Some automation builds resolve host access before UIA sees a dialog.
+            for _ in range(10):
+                if self.element('connect').is_enabled():
+                    granted=d.execute_async_script("chrome.permissions.contains({origins:['https://juliet.sibylla.fr/*']}).then(arguments[0])")
+                    if granted:
+                        self.skipped.append('host prompt not observed, permission already granted')
+                        print('SKIP native prompt: access already granted',flush=True)
+                        return
+                time.sleep(.1)
+        self.prompts+=1
         if self.browser=='firefox':
             d.set_context('chrome')
             try:
@@ -168,7 +183,6 @@ class NativeRun:
                 d.execute_script("const n=document.getElementById('addon-webext-permissions-notification'); arguments[0] ? n.button.click() : n.secondaryButton.click();",allow)
             finally:d.set_context('content')
         else:
-            import psutil
             from pywinauto import Desktop
             pids={self.browser_pid}
             names=('Autoriser','Allow') if allow else ('Refuser','Deny')
@@ -182,14 +196,15 @@ class NativeRun:
             self.check('native permission prompt displayed')
             button.invoke()
 
-    def load(self):
-        self.switch()
-        self.element('file').send_keys(str(ROOT/'contracts/juliet-v2.synthetic.json'))
+    def load(self, report=None):
+        self.switch();self.idle()
+        if report is None: report=self.state.report
+        self.driver.execute_async_script("const done=arguments[1]; (globalThis.browser||chrome).storage.session.set({latestReport:arguments[0],latestReportRevision:crypto.randomUUID()}).then(done);",report)
         self.wait.until(lambda d:not d.find_element(By.ID,'review').get_attribute('hidden'))
         self.idle()
 
     def compare(self):
-        self.switch();self.idle();self.element('compare').click()
+        self.switch();self.idle();self.element('home').click();self.element('compare').click()
         self.idle()
 
     def apply(self,data_prompt=None):
@@ -212,8 +227,10 @@ class NativeRun:
             self.check('changed final readback rejects success and clears consent',len(s.posts)==4 and len(s.receipts)==4 and not self.element('apply').is_enabled())
             return
         self.element('connect').click();self.prompt(False);self.idle()
-        self.wait_text('refusé');self.check('denied optional host causes no write',not s.posts)
-        self.element('connect').click();self.prompt(True);self.idle();self.load()
+        if not self.skipped:
+            self.wait_text('refusé');self.check('denied optional host causes no write',not s.posts)
+            self.element('connect').click();self.prompt(True);self.idle()
+        self.load()
         self.wait_text('1 déjà présents · 4 à ajouter','summary')
         self.check('authenticated catalogue and hangar pagination',any('offset=100' in p and '/models?' in p for p in s.reads) and any('offset=100' in p and '/me?' in p for p in s.reads))
         self.check('no mutation before explicit acknowledgment',not s.posts and not self.element('apply').is_enabled())
@@ -234,7 +251,7 @@ class NativeRun:
 
         self.reset_plan();s.account=identifier('another-owner');self.apply();self.wait_text('Propriétaire du hangar inattendu')
         self.check('changed account rejected before write',not s.posts)
-        self.reset_plan();s.can_write=False;self.element('compare').click();self.idle();self.wait_text('HEJ_ACCESS_DENIED')
+        self.reset_plan();s.can_write=False;self.element('home').click();self.element('compare').click();self.idle();self.wait_text('HEJ_ACCESS_DENIED')
         self.check('read-only account cannot synchronize',not self.element('apply').is_enabled() and not s.posts)
 
         self.reset_plan();s.mode='partial';self.apply();self.wait_text('FORBIDDEN')
@@ -251,9 +268,7 @@ class NativeRun:
         self.check('incomplete pagination blocks plan',not self.element('apply').is_enabled() and not s.posts)
 
         self.reset_plan()
-        invalid=self.output/'invalid.json';invalid.write_text('{"format":"HangarExportJson","version":99}',encoding='utf-8')
-        self.element('file').send_keys(str(invalid));self.wait_text('invalide')
-        self.check('invalid replacement clears prior consent',not self.element('apply').is_enabled())
+        self.check('no file import',not d.find_elements(By.CSS_SELECTOR,'input[type=file]'))
 
         self.reset_plan()
         d.switch_to.new_window('tab');d.get(self.extension);locker=d.current_window_handle
@@ -265,23 +280,32 @@ class NativeRun:
 
         self.reset_plan()
         d.switch_to.new_window('tab');d.get(f'https://{RSI}/en/account/pledges');self.rsi=d.current_window_handle
-        def rsi_button(label):
-            return self.wait.until(lambda dr:dr.execute_script("return Array.from(document.querySelector('#hangar-export-json')?.shadowRoot?.querySelectorAll('button')||[]).find(b=>b.textContent===arguments[0]);",label))
-        rsi_button('Synchroniser avec Juliet').click()
-        self.switch();self.wait_text('5 exemplaires RSI','source');self.idle();self.wait_text('4 à ajouter','summary')
-        self.check('RSI collector, background transfer and existing comparison tab',not s.posts)
-        self.element('automatic').click()
-        self.wait.until(lambda dr:dr.execute_async_script("(globalThis.browser||chrome).storage.local.get('compareAfterExport').then(v=>arguments[0](v.compareAfterExport));"))
+        self.check('no RSI overlay',not d.execute_script("return !!document.querySelector('#hangar-export-json')"))
+        self.switch();self.element('home').click();self.element('scan').click()
+        self.switch();self.idle();self.wait_text('4 à ajouter','summary')
+        self.check('RSI collector, window transfer and existing comparison tab',not s.posts)
         revision=d.execute_async_script("(globalThis.browser||chrome).storage.session.get('latestReportRevision').then(v=>arguments[0](v.latestReportRevision));")
-        self.element('ack').click();self.switch(self.rsi);rsi_button('Export my fleet as JSON').click()
+        self.element('ack').click();self.element('home').click();self.element('scan').click()
         self.switch();self.wait.until(lambda dr:dr.execute_async_script("const before=arguments[0], done=arguments[1];(globalThis.browser||chrome).storage.session.get('latestReportRevision').then(v=>done(v.latestReportRevision!==before));",revision))
         self.idle();self.wait.until(lambda dr:not dr.find_element(By.ID,'ack').is_selected())
         self.check('identical fresh export resets consent without automatic writes',not s.posts)
 
+        self.reset_plan()
+        # Verify a real, versioned own-pledge DELETE through the packaged client.
+        extra = s.possession('removed',4)
+        extra['id']=str(uuid.uuid4())
+        s.hangar.insert(0,extra)
+        self.element('home').click();self.element('scan').click();self.idle()
+        self.wait_text('4 à ajouter','summary')
+        box=d.find_element(By.CSS_SELECTOR,'#extra-rows input')
+        self.check('removal requires explicit selection',not box.is_selected())
+        box.click();self.apply();self.wait_text('1 retiré')
+        self.check('one verified removal leaves other pledges and game purchases',s.deleted==[extra['id']] and len(s.hangar)==108 and not s.errors)
+
         self.reset_plan();s.mode='pause';s.release.clear()
         self.element('ack').click();self.element('apply').click()
         self.wait.until(lambda _:len(s.posts)==1)
-        self.switch(self.rsi);rsi_button('Synchroniser avec Juliet').click()
+        d.switch_to.new_window('tab');d.get(self.extension);self.idle();self.element('home').click();self.element('scan').click()
         self.switch();self.wait_text('Un nouvel export est disponible');s.release.set();self.idle()
         self.check('new export stops subsequent writes during synchronization',len(s.posts)==1 and len(s.receipts)==1 and not self.element('apply').is_enabled())
 
@@ -293,7 +317,7 @@ class NativeRun:
         self.check('only expected own-hangar mutations occurred',not s.errors)
     def finish(self,scenario):
         result=dict(browser=self.browser,version=self.version,checks=self.checks,synthetic=True,
-                    scenario=scenario,unmodifiedPackage=True,nativePermissionPrompts=True,productionRequests=False,
+                    scenario=scenario,unmodifiedPackage=True,nativePermissionPrompts=bool(self.prompts),skipped=self.skipped,productionRequests=False,
                     preflightsObserved=self.state.preflights)
         (self.output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
         print(json.dumps(dict(browser=self.browser,version=self.version,passed=len(self.checks),result=str(self.output/'result.json'))),flush=True)

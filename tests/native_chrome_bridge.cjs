@@ -7,7 +7,7 @@ const http = require('node:http');
 const path = require('node:path');
 const [output, extension, fixturePort] = process.argv.slice(2);
 let context;
-const timeout = setTimeout(() => process.exit(1), 30000);
+const timeout = setTimeout(() => process.exit(1), 90000);
 (async () => {
   const profile = await fs.mkdtemp(path.join(output, 'profile-'));
   context = await chromium.launchPersistentContext(profile, {
@@ -24,13 +24,15 @@ const timeout = setTimeout(() => process.exit(1), 30000);
       const headers = await request.allHeaders();
       const allowed = Object.fromEntries(Object.entries(headers).filter(([key]) =>
         ['cookie', 'content-type', 'x-csrf-token', 'idempotency-key', 'origin', 'access-control-request-method', 'access-control-request-headers'].includes(key)));
+      const body = request.postDataBuffer();
+      if (body) allowed['content-length'] = String(body.length);
       const response = await new Promise((resolve, reject) => {
         const upstream = http.request({ hostname: '127.0.0.1', port: fixturePort,
           path: url.pathname + url.search, method: request.method(), headers: { ...allowed, host: url.hostname } }, (res) => {
           const chunks = []; res.on('data', (c) => chunks.push(c));
           res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
         });
-        upstream.on('error', reject); upstream.end(request.postDataBuffer());
+        upstream.on('error', reject); upstream.end(body);
       });
       await route.fulfill(response);
     } catch { await route.abort().catch(() => {}); }

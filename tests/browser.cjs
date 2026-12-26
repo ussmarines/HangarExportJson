@@ -124,6 +124,7 @@ const api = require('../extension/core.js');
   await context.route('**/*', async (route) => {
     const request = route.request(),
       url = new URL(request.url());
+    if (url.protocol === 'chrome-extension:') return route.continue();
     if (
       url.origin !== 'https://robertsspaceindustries.com' ||
       !/^\/(en\/)?account\/pledges$/.test(url.pathname) ||
@@ -139,6 +140,8 @@ const api = require('../extension/core.js');
     if (!collection)
       return route.fulfill({ contentType: 'text/html', body: htmlPage(1, [row([item()])]) });
     if (scenario === 'cancel' || scenario === 'timeout') return; // pending until cancellation or the real request timeout
+    if (scenario === 'long-name')
+      return route.fulfill({ contentType: 'text/html', body: htmlPage(1, [row([item({ name: 'x'.repeat(101) })])]) });
     if (scenario === 'empty')
       return route.fulfill({ contentType: 'text/html', body: htmlPage(1, [row([item({ kind: 'Paint' })])]) });
     if (scenario === 'http')
@@ -157,8 +160,12 @@ const api = require('../extension/core.js');
   const tab = await context.newPage();
   tab.on('pageerror', (error) => browserErrors.push(error.message));
   const downloadOutput = async () => {
+
+    await tab.getByRole('button', { name: 'Analyser le hangar' }).click();
+    await tab.waitForFunction(() => !document.getElementById('scan').disabled);
+    assert.ok(await tab.locator('#download').isEnabled(), await tab.innerText('body'));
     const download = tab.waitForEvent('download');
-    await tab.getByRole('button', { name: 'Export my fleet as JSON' }).click();
+    await tab.locator('#download').click();
     const file = await download;
     assert.match(
       file.suggestedFilename(),
@@ -167,8 +174,13 @@ const api = require('../extension/core.js');
     return JSON.parse(await fs.readFile(await file.path(), 'utf8'));
   };
   try {
-    await tab.goto(api.BASE);
-    await tab.getByRole('button', { name: 'Export my fleet as JSON' }).waitFor();
+    const rsi = await context.newPage();
+    const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
+    await worker.evaluate(() => chrome.runtime.getManifest().version);
+    await rsi.goto(api.BASE);
+    await tab.bringToFront();
+    await tab.goto('chrome-extension://' + new URL(worker.url()).hostname + '/sync.html');
+    await tab.getByRole('button', { name: 'Analyser le hangar' }).waitFor();
     assert.equal(requests.length, 1, 'no collection before click');
     const first = await downloadOutput();
     assert.equal(first.fleet[0].quantity, 2);
@@ -176,9 +188,9 @@ const api = require('../extension/core.js');
     assert.equal(first.fleet.length, 4);
     assert.equal(first.unresolved.length, 1);
     assert.equal(first.complete, false);
-    await tab.getByRole('status').filter({ hasText: '5 vehicles exported to JSON. Download requested.' }).waitFor();
-    assert.equal(await tab.locator('#hangar-export-json pre').count(), 0);
-    assert.ok(!(await tab.locator('#hangar-export-json').innerText()).includes('ANCILLARY_CONTENT_UNVERIFIED'));
+    await tab.locator('#source').filter({ hasText: '5 exemplaires RSI' }).waitFor();
+    assert.equal(await rsi.locator('#hangar-export-json').count(), 0);
+    assert.ok(!(await tab.locator('main').innerText()).includes('ANCILLARY_CONTENT_UNVERIFIED'));
 
     assert.ok(first.fleet.some((v) => v.model === 'Final upgraded model'));
     assert.ok(!JSON.stringify(first).includes('Original base-model'));
@@ -226,29 +238,38 @@ const api = require('../extension/core.js');
     scenario = 'cancel';
     let downloads = 0;
     tab.on('download', () => downloads++);
-    await tab.getByRole('button', { name: 'Export my fleet as JSON' }).click();
+    await tab.getByRole('button', { name: 'Analyser le hangar' }).click();
     assert.equal(
-      await tab.getByRole('button', { name: 'Export my fleet as JSON' }).isEnabled(),
+      await tab.getByRole('button', { name: 'Analyser le hangar' }).isEnabled(),
       false,
     );
-    await tab.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await tab.getByRole('button', { name: 'Annuler', exact: true }).click();
     await tab.getByRole('status').filter({ hasText: 'HEJ_EXPORT_CANCELLED' }).waitFor();
     assert.equal(downloads, 0);
+    await tab.reload();
+    await tab.locator('#recover').waitFor();
+    assert.equal(await tab.locator('#download').isEnabled(), false);
+    await tab.locator('#recover').click();
+    assert.equal(await tab.locator('#download').isEnabled(), true);
+    scenario = 'long-name';
+    const longName = await downloadOutput();
+    assert.equal(longName.fleet[0].instances[0].customName.length, 101);
+    assert.match(await tab.innerText('#status'), /HEJ_LIMIT_NAME/);
     scenario = 'timeout';
     const timedOut = await downloadOutput();
     assert.equal(timedOut.errors[0].code, 'REQUEST_TIMEOUT');
     assert.equal(
-      await tab.getByRole('button', { name: 'Export my fleet as JSON' }).isEnabled(),
+      await tab.getByRole('button', { name: 'Analyser le hangar' }).isEnabled(),
       true,
     );
     scenario = 'http';
     const limited = await downloadOutput();
     assert.equal(limited.errors[0].code, 'RATE_LIMITED');
-    await tab.getByRole('status').filter({ hasText: '0 vehicles exported to JSON. Collection interrupted — partial export.' }).waitFor();
+    await tab.getByRole('status').filter({ hasText: 'Analyse interrompue' }).waitFor();
     scenario = 'empty';
     const emptyFleet = await downloadOutput();
     assert.equal(emptyFleet.fleet.length, 0);
-    await tab.getByRole('status').filter({ hasText: '0 vehicles exported to JSON. No vehicles could be confirmed.' }).waitFor();
+    await tab.locator('#source').filter({ hasText: '0 exemplaires RSI' }).waitFor();
     scenario = 'unknown';
     const unknown = await downloadOutput();
     assert.equal(unknown.errors[0].code, 'UNRECOGNIZED_PAGE');
@@ -256,10 +277,11 @@ const api = require('../extension/core.js');
     const oversized = await downloadOutput();
     assert.equal(oversized.errors[0].code, 'RESPONSE_LIMIT');
     // Exercise the production parser with synthetic DOM. No real RSI HTML is saved.
-    await tab.addScriptTag({ path: path.join(extension, 'core.js') });
-    await tab.addScriptTag({ path: path.join(extension, 'vendor/purify.js') });
-    await tab.addScriptTag({ path: path.join(extension, 'rsi-html.js') });
-    const sanitizerChecks = await tab.evaluate((html) => {
+    await rsi.bringToFront();
+    await rsi.addScriptTag({ path: path.join(extension, 'core.js') });
+    await rsi.addScriptTag({ path: path.join(extension, 'vendor/purify.js') });
+    await rsi.addScriptTag({ path: path.join(extension, 'rsi-html.js') });
+    const sanitizerChecks = await rsi.evaluate((html) => {
       const nativeParser = Document.parseHTML;
       const sanitizer = globalThis.DOMPurify;
       const check = () => {
@@ -295,7 +317,7 @@ const api = require('../extension/core.js');
     }
     assert.deepEqual(sanitizerChecks.native.parsed, sanitizerChecks.fallback.parsed);
     assert.equal(sanitizerChecks.unavailable, 'SANITIZER_UNAVAILABLE');
-    const parsed = await tab.evaluate(
+    const parsed = await rsi.evaluate(
       ({ html }) => {
         const template = document.createElement('template');
         template.innerHTML = html;
@@ -307,13 +329,13 @@ const api = require('../extension/core.js');
     const hostile = htmlPage(1, [
       row([item({ model: '<img src=x onerror=alert(1)>', name: '<script>bad</script>' })]),
     ]);
-    const hostileParsed = await tab.evaluate((html) => {
+    const hostileParsed = await rsi.evaluate((html) => {
       const template = document.createElement('template');
       template.innerHTML = html;
       return HangarExportJson.parse(template.content, 1);
     }, hostile);
     assert.equal(hostileParsed.entries[0].items[0].customName, '<script>bad</script>');
-    const parserChecks = await tab.evaluate(
+    const parserChecks = await rsi.evaluate(
       ({ badNext, missingNext, wrongPage, empty, ambiguousName }) => {
         const parse = (html) => {
           try {
@@ -360,7 +382,7 @@ const api = require('../extension/core.js');
     const ambiguous = api.result(parserChecks.ambiguousName.entries, []);
     assert.equal(ambiguous.fleet[0].instances[0].customName, null);
     assert.equal(ambiguous.unresolved[0].reason, 'AMBIGUOUS_CUSTOM_NAME');
-    assert.equal(await tab.locator('img[src="x"]').count(), 0);
+    assert.equal(await rsi.locator('img[src="x"]').count(), 0);
     assert.deepEqual(browserErrors, []);
     assert.deepEqual(unexpected, []);
     console.log(

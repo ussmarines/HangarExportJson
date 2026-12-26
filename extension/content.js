@@ -1,43 +1,23 @@
 (function () {
   'use strict';
-  if (
-    !/^\/(en\/)?account\/pledges$/.test(location.pathname) ||
-    document.getElementById('hangar-export-json')
-  )
-    return;
   const api = globalThis.HangarExportJson;
-  const host = document.createElement('section');
-  host.id = 'hangar-export-json';
-  const shadow = host.attachShadow({ mode: 'open' });
-  const style = document.createElement('style');
-  style.textContent =
-    ':host{display:block;position:fixed;bottom:16px;right:16px;z-index:2147483647;max-width:min(420px,95vw)}section{font:15px/1.5 system-ui;background:#102436;color:#fff;padding:16px;border:1px solid #9ab9d0;border-radius:8px;max-height:70vh;overflow:auto}button{font:inherit;min-height:44px;margin:4px;padding:8px;cursor:pointer}p{margin:8px 0}';
-  const panel = document.createElement('section');
-  panel.setAttribute('aria-label', 'HangarExportJson');
-  const button = document.createElement('button');
-  button.textContent = 'Export my fleet as JSON';
-  const sync = document.createElement('button');
-  sync.textContent = 'Synchroniser avec Juliet';
-  const cancel = document.createElement('button');
-  cancel.textContent = 'Cancel';
-  cancel.hidden = true;
-  const status = document.createElement('p');
-  status.setAttribute('role', 'status');
-  status.textContent = 'Ready to export your vehicles as JSON.';
-  panel.append(button, sync, cancel, status);
-  shadow.append(style, panel);
-  document.body.append(host);
+  const ext = globalThis.browser || globalThis.chrome;
   let controller;
-  cancel.onclick = () => controller?.abort();
-  button.onclick = () => run(false);
-  sync.onclick = () => run(true);
-  async function run(openSync) {
-    if (controller) return;
+  ext.runtime.sendMessage({ type: 'RSI_REGISTER' }).catch(() => {});
+  ext.runtime.onMessage.addListener((message, sender, respond) => {
+    if (sender.id !== ext.runtime.id || sender.url !== ext.runtime.getURL('sync.html') ||
+        !/^\/(en\/)?account\/pledges$/.test(location.pathname)) return;
+    if (message.type === 'RSI_PING') respond(true);
+    if (message.type === 'RSI_CANCEL') { controller?.abort(); respond(true); }
+    if (message.type === 'RSI_SCAN') {
+      if (controller) return respond({ code: 'HEJ_SYNC_BUSY' });
+      run(message.revision).then(respond, () => respond({ code: 'HEJ_EXPORT_FAILED' }));
+      return true;
+    }
+  });
+  async function run(revision) {
     controller = new AbortController();
     const { signal } = controller;
-    button.disabled = true;
-    sync.disabled = true;
-    cancel.hidden = false;
     let totalBytes = 0;
     const start = Date.now();
     const overallTimer = setTimeout(() => controller?.abort('TIME_LIMIT'), api.LIMITS.duration);
@@ -45,7 +25,7 @@
       const output = await api.collect({
         signal,
         progress: (page) => {
-          status.textContent = `Collecting page ${page}…`;
+          ext.runtime.sendMessage({ type: 'RSI_PROGRESS', page }).catch(() => {});
         },
         load: async (page) => {
           if (page > 1)
@@ -112,49 +92,17 @@
         },
       });
       signal.throwIfAborted();
-      if (openSync) {
-        const ext = globalThis.browser || globalThis.chrome;
-        const reply = await ext.runtime.sendMessage({ type: 'HANGAR_EXPORT_READY', report: output, open: true });
-        status.textContent = reply?.ok
-          ? 'Export prêt. Vérifiez la comparaison dans l’onglet de synchronisation Juliet.'
-          : HangarErrors.format(reply, 'HEJ_EXPORT_TRANSFER');
-        return;
-      }
-      const blob = new Blob([JSON.stringify(output, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      const stamp = new Date()
-        .toISOString()
-        .replace(/[:T]/g, '-')
-        .replace(/\.\d+Z$/, '');
-      link.href = url;
-      link.download = `hangar-export-${stamp}.json`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 30000);
-      const count = output.fleet.reduce((sum, group) => sum + group.quantity, 0);
-      const summary = `${count} vehicle${count === 1 ? '' : 's'} exported to JSON.`;
-      status.textContent = output.errors.length
-        ? `${summary} Collection interrupted — partial export. Download requested. ` +
-          output.errors.map((error) => `[${error.code}] ${HangarErrors.collection(error.code).message}`).join(' ')
-        : count === 0
-          ? '0 vehicles exported to JSON. No vehicles could be confirmed. Download requested.'
-          : `${summary} Download requested.`;
-      try {
-        const ext = globalThis.browser || globalThis.chrome;
-        await ext.runtime.sendMessage({ type: 'HANGAR_EXPORT_READY', report: output });
-      } catch { /* The local download remains usable if synchronization is unavailable. */ }
-    } catch (error) {
-      status.textContent = signal.aborted
-        ? signal.reason === 'TIME_LIMIT'
-          ? HangarErrors.format(null, 'HEJ_EXPORT_TIME_LIMIT')
-          : HangarErrors.format(null, 'HEJ_EXPORT_CANCELLED')
-        : HangarErrors.format(null, openSync ? 'HEJ_EXPORT_TRANSFER' : 'HEJ_EXPORT_FAILED');
+      const result = await ext.runtime.sendMessage({ type: 'RSI_RESULT', revision, report: output }).catch(() => null);
+      if (result?.obsolete) return { code: 'HEJ_EXPORT_REPLACED' };
+      return { stored: !!result?.stored, failed: !result?.logged, report: result?.stored ? undefined : output };
+    } catch {
+      const code = !signal.aborted ? 'HEJ_EXPORT_FAILED' :
+        signal.reason === 'TIME_LIMIT' ? 'HEJ_EXPORT_TIME_LIMIT' : 'HEJ_EXPORT_CANCELLED';
+      const result = await ext.runtime.sendMessage({ type: 'RSI_RESULT', revision, code }).catch(() => null);
+      return { code, logged: result?.logged };
     } finally {
       clearTimeout(overallTimer);
       controller = null;
-      button.disabled = false;
-      sync.disabled = false;
-      cancel.hidden = true;
     }
   }
 })();

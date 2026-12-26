@@ -1,6 +1,6 @@
 # Familles et codes d’erreur
 
-Référence du candidat local 0.4.0. Les codes sont stables et indépendants du texte traduit. Un refus de synchronisation ne bloque pas le téléchargement JSON.
+Référence du candidat local 0.5.0. Les codes sont stables et indépendants du texte traduit. Un refus de synchronisation ne bloque pas le téléchargement JSON.
 
 ## Familles métier
 
@@ -9,7 +9,7 @@ Référence du candidat local 0.4.0. Les codes sont stables et indépendants du 
 | AUTH | Connexion, identité, session et protection CSRF |
 | ACCESS | Autorisation Juliet, modules et vérification RSI |
 | PERMISSION | Consentement du navigateur pour le site ou les données |
-| CONNECTION | Onglet Juliet sélectionné |
+| CONNECTION | Onglets RSI et Juliet |
 | NETWORK | Disponibilité réseau et serveur, délai et limitation |
 | CONTRACT | Réponses API, pagination, propriétaire et reçu d’ajout |
 | EXPORT | Fichier JSON, collecte, transfert et remplacement du rapport |
@@ -44,11 +44,12 @@ Référence du candidat local 0.4.0. Les codes sont stables et indépendants du 
 | HEJ_CONTRACT_PAGINATION | CONTRACT | Pagination Juliet incomplète ou modifiée. Rechargez la comparaison. |
 | HEJ_CONTRACT_OWNER | CONTRACT | Propriétaire du hangar inattendu. Synchronisation bloquée ; reconnectez-vous à Juliet. |
 | HEJ_CONTRACT_RECEIPT | CONTRACT | Réponse d’ajout Juliet invalide. Vérifiez le hangar et rechargez la comparaison avant de reprendre. |
+| HEJ_LIMIT_BYTES | EXPORT | Rapport de plus de 2 Mio. |
+| HEJ_LIMIT_ROWS | EXPORT | Plus de 1 000 exemplaires. |
+| HEJ_LIMIT_MODEL | EXPORT | Modèle de plus de 160 caractères. |
+| HEJ_LIMIT_NAME | EXPORT | Nom personnalisé de plus de 100 caractères. |
 | HEJ_EXPORT_INVALID | EXPORT | Export HangarExportJson format 2 invalide ou trop volumineux. Exportez à nouveau votre hangar. |
-| HEJ_EXPORT_JSON | EXPORT | JSON illisible. Exportez à nouveau votre hangar. |
-| HEJ_EXPORT_SIZE | EXPORT | Le fichier dépasse la limite de 2 Mio. Utilisez l’importeur Juliet pour ce fichier. |
 | HEJ_EXPORT_REPLACED | EXPORT | Un nouvel export est disponible. Rechargez la page et validez la nouvelle comparaison. |
-| HEJ_EXPORT_TRANSFER | EXPORT | Export non transféré (limite : 1 000 exemplaires / 2 Mio). Utilisez l’export JSON et l’importeur Juliet. |
 | HEJ_EXPORT_CANCELLED | EXPORT | Collecte annulée. Aucun fichier téléchargé. |
 | HEJ_EXPORT_TIME_LIMIT | EXPORT | Durée maximale de collecte atteinte. Aucun fichier téléchargé. |
 | HEJ_EXPORT_FAILED | EXPORT | Échec de la collecte. Aucun fichier téléchargé. Réessayez depuis votre hangar RSI connecté. |
@@ -97,8 +98,18 @@ Le code HEJ reste celui de l’extension. Le code serveur est conservé séparé
 
 Une fermeture de module peut retourner FORBIDDEN côté serveur ; HEJ_ACCESS_MODULE_DISABLED est émis lorsque la session montre directement un module désactivé. Aucun code serveur MODULE_DISABLED n’est supposé.
 
+## Journal local
+
+Ouvrez **Journal** puis **Exporter en JSON**. Les 500 derniers événements incluent l’heure UTC, la version, le niveau, la famille, l’opération métier, le code et la raison. Selon le cas, ils précisent aussi la page RSI, les compteurs, le statut HTTP, le code Juliet et le caractère incertain d’une écriture.
+
+| Code | Que faire |
+| --- | --- |
+| HEJ_RSI_TAB | Gardez un seul onglet My Hangar connecté et actualisez-le. |
+| HEJ_DELETE_RECEIPT | Juliet n’a pas confirmé le bon retrait. Comparez avant toute reprise. |
+| HEJ_DELETE_READBACK | Un exemplaire retiré figure encore dans le hangar relu. Comparez de nouveau. |
+
 ## Dépannage et remontée
 
 Communiquez le code HEJ, le code Juliet affiché, la version de l’extension et du navigateur, l’action effectuée et une reproduction synthétique. Pour la collecte, ajoutez le code et le numéro de page. Ne transmettez ni export personnel, cookie, jeton, en-tête, capture privée ou HTML RSI.
 
-Après toute erreur de synchronisation, une nouvelle comparaison et une nouvelle confirmation sont nécessaires. Le compteur indique uniquement les reçus d’ajout validés. Si le message signale une requête interrompue, un ajout peut avoir été enregistré sans reçu : relisez le hangar avant de reprendre. L’extension ne rejoue jamais automatiquement cet ajout avec une nouvelle clé.
+Après toute erreur de synchronisation, une nouvelle comparaison et une nouvelle confirmation sont nécessaires. Le compteur indique uniquement les reçus d’ajout et de retrait validés. Si le message signale une requête interrompue, une modification peut avoir été enregistrée sans reçu : relisez le hangar avant de reprendre. L’extension ne rejoue jamais automatiquement cette opération avec une nouvelle clé.

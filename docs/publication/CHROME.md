@@ -1,12 +1,12 @@
-# Chrome Web Store — 0.4.1
+# Chrome Web Store — 0.5.0
 
-Le propriétaire a confirmé l’envoi de la version 0.4.1 pour revue Google le 9 décembre 2026. Aucune acceptation ni URL publique Chrome n’a été communiquée. Le [statut des boutiques](STATUS.md) conserve la provenance de cette déclaration.
+Candidat local non publié. [Historique des boutiques](STATUS.md).
 
 ## Paquet et fiche
 
-- Module soumis : [`HangarExportJson-0.4.1-chrome.zip`](../../deliverables/0.4.1/HangarExportJson-0.4.1-chrome.zip), sans modification après soumission.
-- SHA-256 : `493abb8e12c8cc159237bc75dd89c1954a0166c404d1535ab6bafd32a9d5339b`.
-- Nom : HangarExportJson ; version : 0.4.1 ; Chrome minimum : 121 ; Manifest V3 avec service worker.
+- Archive locale à vérifier dans `output/installable/HangarExportJson-0.5.0-chrome.zip`.
+- Comparer le SHA-256 au fichier joint avant tout envoi.
+- Nom : HangarExportJson ; version : 0.5.0 ; Chrome minimum : 121 ; Manifest V3 avec service worker.
 - Langue de fiche : français ; catégorie conseillée : Outils / Tools ; gratuit ; visibilité publique souhaitée ; sans contenu réservé aux adultes.
 - Le nom et le résumé court sont issus du manifeste du ZIP. Le résumé embarqué reste en anglais ; la description détaillée française est une donnée de fiche distincte. Ne pas modifier le paquet déjà soumis pour une simple mise à jour documentaire.
 
@@ -15,27 +15,27 @@ Description détaillée retenue : [fiche française](listing-fr.md). Pour Chrome
 ## Objectif unique
 
 ```text
-Exporter l’inventaire des véhicules du hangar RSI en JSON et permettre son rapprochement avec le hangar personnel Juliet, avec ajout facultatif des exemplaires manquants après validation explicite par un utilisateur autorisé.
+Exporter l’inventaire des véhicules du hangar RSI en JSON et permettre son rapprochement avec le hangar personnel Juliet, avec ajouts et retraits facultatifs après validation explicite par un utilisateur autorisé.
 ```
 
 ## Justification de storage
 
 ```text
-Conserver temporairement le dernier export dans le stockage de session afin de le transmettre à la page de comparaison. Le stockage local conserve uniquement la préférence d’ouverture automatique de cette comparaison après un export. Aucun cookie, mot de passe ou jeton de connexion n’est enregistré dans le stockage de l’extension.
+Conserver le dernier rapport réussi, la tentative et les numéros d’onglets RSI en session. Mémoriser localement la préférence, le journal et les compteurs de reprise. Aucun cookie, mot de passe ou jeton de connexion n’est enregistré dans le stockage de l’extension.
 ```
 
 ## Justification de scripting
 
 ```text
-Exécuter le client Juliet dans le contexte isolé de l’onglet Juliet choisi et autorisé par l’utilisateur. Cette exécution permet de vérifier le compte et ses droits, de lire le catalogue et le hangar personnel, puis d’effectuer les ajouts explicitement validés avec les protections de session du site.
+Exécuter le client Juliet dans le contexte isolé de l’onglet Juliet choisi et autorisé par l’utilisateur. Cette exécution permet de vérifier le compte et ses droits, de lire le catalogue et le hangar personnel, puis d’effectuer les ajouts et retraits explicitement validés avec les protections de session du site.
 ```
 
 ## Justification des accès aux sites
 
 ```text
-L’accès aux pages robertsspaceindustries.com/account/pledges et /en/account/pledges permet d’afficher les boutons de l’extension et de lire les véhicules après une action de l’utilisateur. La collecte parcourt uniquement les pages du hangar RSI.
+L’accès aux pages robertsspaceindustries.com/account/pledges et /en/account/pledges permet de détecter les onglets et de lire les véhicules après une action de l’utilisateur. La collecte parcourt uniquement les pages du hangar RSI.
 
-L’accès facultatif à https://juliet.sibylla.fr/* permet de trouver l’onglet Juliet, de vérifier le compte connecté et de préparer la comparaison. Les requêtes utilisent exclusivement l’API https://api.juliet.sibylla.fr pour la session, le catalogue et le hangar personnel. Les ajouts nécessitent une validation explicite et restent soumis aux autorisations du serveur.
+L’accès facultatif à https://juliet.sibylla.fr/* permet de trouver l’onglet Juliet, de vérifier le compte connecté et de préparer la comparaison. Les requêtes utilisent exclusivement l’API https://api.juliet.sibylla.fr pour la session, le catalogue et le hangar personnel. Les ajouts et retraits nécessitent une validation explicite et restent soumis aux autorisations du serveur.
 ```
 
 ## Code distant
@@ -80,7 +80,7 @@ La synchronisation Juliet est réservée aux comptes connectés, vérifiés RSI 
 
 Un visiteur public ou un compte sans autorisation reçoit un refus explicite. L’export JSON reste disponible indépendamment de Juliet.
 
-Les ajouts nécessitent une validation explicite. L’extension revérifie les accès, contrôle les réponses d’ajout et relit le hangar. Elle ne supprime et ne renomme aucun véhicule.
+Les ajouts et retraits nécessitent une validation explicite. L’extension revérifie les accès, contrôle les reçus et relit le hangar. Seuls les retraits cochés sont exécutés. Aucun renommage.
 
 La synchronisation nécessite une version compatible de Juliet exposant le contrat de session avec rsiVerified booléen. La recette sur le site déployé n’est pas attestée par les tests locaux.
 

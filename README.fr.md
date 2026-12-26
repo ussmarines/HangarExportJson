@@ -4,11 +4,13 @@
 
 **Disponible en boutique :** installez HangarExportJson depuis le Chrome Web Store ou Mozilla Add-ons avec les liens ci-dessus. Le [statut daté et ses limites de vérification](docs/publication/STATUS.md) conserve les détails des soumissions précédentes. La [release GitHub 0.4.1 stable](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) est publiée avec les mêmes ZIP non signés et les notes de version françaises. Le [reçu de publication](docs/evidence/github-release-0.4.1.json) conserve le tag, le statut Latest et les empreintes des fichiers retéléchargés. Les [ZIP dédiés](deliverables/0.4.1/README.md) et le [guide de recette](TESTING.md) sont disponibles dans le dépôt. L’export JSON fonctionne sans Juliet. La synchronisation exige une session Juliet connectée et vérifiée RSI, les accès au catalogue et au hangar personnel, ainsi que les modules activés. Un utilisateur public reçoit un refus explicite. Voir les [codes d’erreur](docs/ERRORS.md), la [confidentialité](PRIVACY.md) et le [dossier de publication](docs/publication/README.md).
 
-Extension de bureau pour exporter les véhicules du hangar RSI en JSON, les comparer à votre hangar Juliet et ajouter les exemplaires manquants après validation. Firefox utilise son parseur HTML sécurisé natif ; Chrome embarque un nettoyage de secours local. Firefox 148+ et Chrome 121+ ; les autres navigateurs Chromium restent des cibles compatibles. [Compatibilité et preuves](docs/BROWSERS.md).
+**Version locale 0.5.0 en préparation.** Les liens de téléchargement ci-dessous restent ceux de la version publiée.
 
-[Préparer la soumission Firefox 0.4.1](docs/publication/FIREFOX.md) : correction du parseur signalé par Mozilla, Firefox 148 minimum.
+Extension de bureau pour exporter les véhicules du hangar RSI en JSON, les comparer à votre hangar Juliet et confirmer les ajouts et retraits. Firefox utilise son parseur HTML sécurisé natif ; Chrome embarque un nettoyage de secours local. Firefox 148+ et Chrome 121+ ; les autres navigateurs Chromium restent des cibles compatibles. [Compatibilité et preuves](docs/BROWSERS.md).
 
-**Synchronisation Juliet :** cliquez sur **Synchroniser avec Juliet** dans RSI, ou ouvrez l’extension pour choisir un JSON existant. Votre onglet Juliet connecté est détecté après accord d’accès au site. La comparaison conserve les quantités et signale les modèles inconnus, les noms différents et les véhicules présents uniquement dans Juliet. L’option automatique ouvre la comparaison après chaque export ; les ajouts exigent la validation du bilan. [Guide d’utilisation](docs/SYNCHRONISATION.md).
+[Préparer la soumission Firefox 0.5.0](docs/publication/FIREFOX.md) : correction du parseur signalé par Mozilla, Firefox 148 minimum.
+
+Ouvrez l’extension depuis son icône. Gardez Juliet ouvert et connecté pour comparer. Après analyse directe, vérifiez les ajouts et cochez les retraits voulus avant validation. Le panneau permet d’exporter le hangar et le journal en JSON. [Guide](docs/SYNCHRONISATION.md).
 
 **Inventaire expérimental : tous les exports portent `complete: false`.** Aucun véhicule absent de l’export n’est supprimé automatiquement. La synchronisation a été testée dans Firefox 161 et Chrome 158 avec leurs vrais écrans de permissions, sur des inventaires entièrement synthétiques. La recette sur un compte réel reste distincte. [Audit et résultats](docs/AUDIT-2026-12-03.md).
 
@@ -64,7 +66,7 @@ Ouvrez respectivement `edge://extensions`, `brave://extensions` ou `vivaldi://ex
 
 ## Utilisation
 
-Connectez-vous à RSI normalement. Cliquez sur **Export my fleet as JSON** dans votre hangar. La collecte commence uniquement à ce clic, parcourt les pages successivement et demande le téléchargement d’un fichier `hangar-export-YYYY-MM-DD-HH-mm-ss.json` en heure UTC. Gardez cet onglet ouvert. **Cancel** annule sans télécharger.
+Gardez un onglet My Hangar connecté. Dans le popup natif de l’extension, cliquez sur **Analyser le hangar**, puis **Exporter en JSON**. **Annuler** interrompt la lecture. Juliet est facultatif pour cet export.
 
 Le bilan d’export affiche le nombre d’exemplaires et signale une collecte interrompue. Les champs `warnings`, `unresolved` et `errors` restent disponibles dans le JSON et dans l’écran de comparaison Juliet. Le navigateur peut demander une autorisation de téléchargement ; l’extension ne peut pas garantir que le fichier a été enregistré. Les commandes historiques d’export restent en anglais ; la synchronisation est en français.
 

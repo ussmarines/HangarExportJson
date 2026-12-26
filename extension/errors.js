@@ -2,6 +2,13 @@
 (function (root) {
   'use strict';
   const definitions = {
+    HEJ_LIMIT_ROWS: ['EXPORT', 'Plus de 1 000 exemplaires. Export JSON disponible, comparaison bloquée.'],
+    HEJ_LIMIT_BYTES: ['EXPORT', 'Rapport supérieur à 2 Mio. Export JSON disponible, comparaison bloquée.'],
+    HEJ_LIMIT_NAME: ['EXPORT', 'Nom personnalisé de plus de 100 caractères. Export JSON disponible, comparaison bloquée.'],
+    HEJ_LIMIT_MODEL: ['EXPORT', 'Modèle de plus de 160 caractères. Export JSON disponible, comparaison bloquée.'],
+    HEJ_RSI_TAB: ['CONNECTION', 'Ouvrez un seul hangar RSI connecté, actualisez la page puis relancez l’analyse.'],
+    HEJ_DELETE_RECEIPT: ['CONTRACT', 'Retrait non confirmé par Juliet. Comparez à nouveau avant de reprendre.'],
+    HEJ_DELETE_READBACK: ['SYNC', 'Un exemplaire retiré est encore présent dans Juliet. Relancez la comparaison.'],
     HEJ_AUTH_REQUIRED: ['AUTH', 'Accès refusé : connectez-vous à Juliet avec un compte autorisé, puis relancez la comparaison.'],
     HEJ_AUTH_SESSION_INVALID: ['AUTH', 'La session Juliet est invalide. Reconnectez-vous puis relancez la comparaison.'],
     HEJ_AUTH_ACCOUNT_CHANGED: ['AUTH', 'Le compte Juliet a changé. Vérifiez le compte puis relancez la comparaison.'],
@@ -10,7 +17,7 @@
     HEJ_ACCESS_MODULE_DISABLED: ['ACCESS', 'Accès refusé : le catalogue ou le hangar Juliet est désactivé. Contactez un administrateur Juliet. L’export JSON reste disponible.'],
     HEJ_ACCESS_RSI_REQUIRED: ['ACCESS', 'Accès refusé : faites vérifier votre compte RSI dans Juliet avant de synchroniser. L’export JSON reste disponible.'],
     HEJ_PERMISSION_SITE_DENIED: ['PERMISSION', 'Accès au site Juliet refusé dans le navigateur. Autorisez ce site pour synchroniser. L’export JSON reste disponible.'],
-    HEJ_PERMISSION_DATA_DENIED: ['PERMISSION', 'Transmission à Juliet refusée. Aucun ajout effectué.'],
+    HEJ_PERMISSION_DATA_DENIED: ['PERMISSION', 'Transmission à Juliet refusée. Aucune modification effectuée.'],
     HEJ_CONNECTION_TAB_CHANGED: ['CONNECTION', 'L’onglet Juliet a changé. Détectez à nouveau votre onglet puis relancez la comparaison.'],
     HEJ_CONNECTION_TAB_UNAVAILABLE: ['CONNECTION', 'Onglet Juliet inaccessible. Ouvrez Juliet, connectez-vous puis relancez la détection.'],
     HEJ_NETWORK_TIMEOUT: ['NETWORK', 'Juliet ne répond pas dans le délai prévu. Relancez la comparaison avant de reprendre.'],
@@ -25,10 +32,7 @@
     HEJ_CONTRACT_OWNER: ['CONTRACT', 'Propriétaire du hangar inattendu. Synchronisation bloquée ; reconnectez-vous à Juliet.'],
     HEJ_CONTRACT_RECEIPT: ['CONTRACT', 'Réponse d’ajout Juliet invalide. Vérifiez le hangar et rechargez la comparaison avant de reprendre.'],
     HEJ_EXPORT_INVALID: ['EXPORT', 'Export HangarExportJson format 2 invalide ou trop volumineux. Exportez à nouveau votre hangar.'],
-    HEJ_EXPORT_JSON: ['EXPORT', 'JSON illisible. Exportez à nouveau votre hangar.'],
-    HEJ_EXPORT_SIZE: ['EXPORT', 'Le fichier dépasse la limite de 2 Mio. Utilisez l’importeur Juliet pour ce fichier.'],
     HEJ_EXPORT_REPLACED: ['EXPORT', 'Un nouvel export est disponible. Rechargez la page et validez la nouvelle comparaison.'],
-    HEJ_EXPORT_TRANSFER: ['EXPORT', 'Export non transféré (limite : 1 000 exemplaires / 2 Mio). Utilisez l’export JSON et l’importeur Juliet.'],
     HEJ_EXPORT_CANCELLED: ['EXPORT', 'Collecte annulée. Aucun fichier téléchargé.'],
     HEJ_EXPORT_TIME_LIMIT: ['EXPORT', 'Durée maximale de collecte atteinte. Aucun fichier téléchargé.'],
     HEJ_EXPORT_FAILED: ['EXPORT', 'Échec de la collecte. Aucun fichier téléchargé. Réessayez depuis votre hangar RSI connecté.'],

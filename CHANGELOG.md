@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 — Unreleased
+
+Native toolbar popup, local JSON export independent of Juliet limits, indexed comparison, individually confirmed removals, recovery information and searchable local diagnostics. Removed the RSI overlay and file import.
+
 ## 0.4.1 — 2026-12-10
 
 - Publish the stable [GitHub release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) as Latest, with French release notes, the unchanged Firefox/Chrome ZIPs and their checksums. Verify the remote tag commit, both public release endpoints and all four downloaded asset files; retain the [release receipt](docs/evidence/github-release-0.4.1.json).

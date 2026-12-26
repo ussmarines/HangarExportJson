@@ -23,7 +23,7 @@ from native_fixture import JULIET, API
 class BackendFixture:
     def __init__(self, juliet, config):
         self.juliet, self.config = juliet, config
-        self.state = types.SimpleNamespace(mode='normal', release=threading.Event(), errors=[], reads=[], preflights=0)
+        self.state = types.SimpleNamespace(report=json.loads((ROOT/'contracts/juliet-v2.synthetic.json').read_text('utf-8')),mode='normal', release=threading.Event(), errors=[], reads=[], preflights=0)
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self.observations = []
         outer = self
@@ -37,6 +37,7 @@ class BackendFixture:
                         self.send_header(key,value)
                 self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
             def do_GET(self): self.dispatch()
+            def do_DELETE(self): self.dispatch()
             def do_POST(self): self.dispatch()
             def do_OPTIONS(self): self.dispatch()
             def dispatch(self):
@@ -54,9 +55,11 @@ class BackendFixture:
                         cookie='juliet_session='+value+'; Secure; HttpOnly; SameSite=Lax; Path=/api/v1'
                     self.respond(200,b'Synthetic API session bootstrap',{'Content-Type':'text/html','Set-Cookie':cookie});return
                 if parsed.path=='/favicon.ico':self.respond(404,b'');return
-                if parsed.path not in ('/api/v1/session','/api/v1/catalog/models','/api/v1/hangar/me'):
+                own_item=self.command in ('OPTIONS','DELETE') and re.fullmatch(r'/api/v1/hangar/me/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}',parsed.path)
+                if self.command=='DELETE' and not own_item:self.respond(403,b'');return
+                if not own_item and parsed.path not in ('/api/v1/session','/api/v1/catalog/models','/api/v1/hangar/me'):
                     outer.state.errors.append('UNEXPECTED_API_PATH');self.respond(404,b'');return
-                body=self.rfile.read(int(self.headers.get('Content-Length','0'))) if self.command=='POST' else None
+                body=self.rfile.read(int(self.headers.get('Content-Length','0'))) if self.command in ('POST','DELETE') else None
                 headers={k:v for k,v in self.headers.items() if k.lower() in ('cookie','origin','content-type','x-csrf-token','idempotency-key','access-control-request-method','access-control-request-headers')}
                 req=urllib.request.Request(config['origin']+self.path,data=body,headers=headers,method=self.command)
                 try:
@@ -152,8 +155,7 @@ class BackendRun(NativeRun):
         report=json.loads((ROOT/'contracts/juliet-v2.synthetic.json').read_text('utf-8'))
         report['fleet']=report['fleet'][:1];report['fleet'][0]['quantity']=1
         report['fleet'][0]['instances']=report['fleet'][0]['instances'][:1]
-        source=self.output/'transport-report.json';source.write_text(json.dumps(report),encoding='utf-8')
-        self.element('file').send_keys(str(source));self.wait_text('1 à ajouter','summary');self.idle()
+        self.load(report);self.wait_text('1 à ajouter','summary');self.idle()
         f.control('assert',index,'empty');self.check('targeted real API comparison after transport header correction')
         self.apply(data_prompt=True if self.browser=='firefox' else None);self.wait_text('après vérification')
         state=f.control('assert',index,'single')

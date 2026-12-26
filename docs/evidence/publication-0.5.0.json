@@ -1,0 +1,90 @@
+{
+  "version": "0.5.0",
+  "date": "2026-12-26",
+  "status": "LOCAL_SYNTHETIC_QUALIFIED",
+  "published": false,
+  "productionRequests": false,
+  "realAccounts": false,
+  "sha256": {
+    "HangarExportJson-0.5.0-chrome.zip": "188e68d63e042a8c1807c024d3c3c11d8699cf5af69b636a2bcbfb28b2074e40",
+    "HangarExportJson-0.5.0-firefox.zip": "122c5e1e7cf646813842715794472b1f233b1986aaa5d9b7a5a3ef056c06fa08"
+  },
+  "unitPassed": 36,
+  "collectorChecksPerBrowser": 27,
+  "collectorBrowsers": [
+    "Chromium 160",
+    "Chrome 159",
+    "Edge 159"
+  ],
+  "nativePopupChromium": {
+    "1920x1080": [
+      760,
+      600
+    ],
+    "800x600": [
+      790,
+      510
+    ],
+    "extraTabs": 0
+  },
+  "workflow": "PASS synthetic Chromium comparison, selective removals, stale plan, interrupted writes, permission revocation and log export",
+  "nativeWorkflowHarness": "Packaged extensions with synthetic sites and internal popup document. Actual toolbar popup dimensions verified separately on Chromium.",
+  "native": {
+    "native-chrome-full": {
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "passed": 30,
+      "skipped": []
+    },
+    "native-firefox": {
+      "browser": "firefox",
+      "version": "162.0.2",
+      "passed": 33,
+      "skipped": []
+    },
+    "native-chrome-readback": {
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "passed": 3,
+      "skipped": []
+    },
+    "native-firefox-readback": {
+      "browser": "firefox",
+      "version": "162.0.2",
+      "passed": 4,
+      "skipped": []
+    },
+    "pinned-chrome": {
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "passed": 30,
+      "skipped": []
+    },
+    "pinned-firefox": {
+      "browser": "firefox",
+      "version": "162.0.2",
+      "passed": 33,
+      "skipped": []
+    }
+  },
+  "firefoxLint": {
+    "errors": 0,
+    "warnings": 0,
+    "notices": 0
+  },
+  "performance": {
+    "rsi": 1000,
+    "juliet": 10000,
+    "baselineSingleMs": 8248,
+    "medianMs": 19.9,
+    "runs": 7,
+    "differentialChecks": 100
+  },
+  "julietPhpMysql": "NOT EXECUTED - no active local test instance declared",
+  "nativeTestArchivesSha256": {
+    "HangarExportJson-0.5.0-chrome.zip": "47cd9f68e54ff0df010e3c2ad8b219457053e67e5ddcd564660a5993f13203c6",
+    "HangarExportJson-0.5.0-firefox.zip": "22b237d0fd1355a0f454b7a715b68848afa7fc1a876d815e6f82f6fe6f214305"
+  },
+  "repackVerification": "Only sync.css line endings changed to LF after native workflow tests. All other entries byte-identical. Chromium popup retested at both screen sizes.",
+  "sourceCommittedAtTestTime": false
+}

@@ -21,10 +21,10 @@
       if (!['catalog', 'hangars'].every((mod) => session.enabledModules.includes(mod))) fail('HEJ_ACCESS_MODULE_DISABLED');
     }
     try {
-      if (expectedOrigin !== webOrigin || location.origin !== webOrigin || !['snapshot', 'add'].includes(operation))
+      if (expectedOrigin !== webOrigin || location.origin !== webOrigin || !['snapshot', 'add', 'remove'].includes(operation))
         fail('HEJ_CONNECTION_TAB_CHANGED');
       async function request(path, init = {}) {
-        if (init.method === 'POST') writeStarted = true;
+        if (init.method === 'POST' || init.method === 'DELETE') writeStarted = true;
         const response = await fetch(apiOrigin + path, { ...init, credentials: 'include', mode: 'cors', redirect: 'error',
           signal: AbortSignal.timeout(15000), headers: { Accept: 'application/json', ...init.headers } });
         // Authentication refusals remain explicit even when a proxy returns HTML.
@@ -55,9 +55,18 @@
       }
       const session = await request('/api/v1/session');
       authorize(session);
-      if (operation === 'add') {
+      if (operation !== 'snapshot') {
         if (session.accountId !== input?.accountId) fail('HEJ_AUTH_ACCOUNT_CHANGED');
         if (typeof session.csrfToken !== 'string' || !session.csrfToken) fail('HEJ_AUTH_SESSION_INVALID');
+        if (operation === 'remove') {
+          if (!/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(input.id) ||
+              !Number.isSafeInteger(input.version) || input.version < 1) fail('HEJ_SYNC_STALE');
+          const receipt = await request('/api/v1/hangar/me/' + input.id, { method: 'DELETE',
+            headers: { 'Content-Type': 'application/json', 'x-csrf-token': session.csrfToken, 'idempotency-key': input.key },
+            body: JSON.stringify({ version: input.version }) });
+          if (receipt?.deleted !== true || receipt.id !== input.id) fail('HEJ_DELETE_RECEIPT');
+          return { ok: true };
+        }
         const saved = await request('/api/v1/hangar/me', { method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-csrf-token': session.csrfToken, 'idempotency-key': input.key },
           body: JSON.stringify({ shipModelId: input.modelId, origin: 'pledge', details: { callsign: input.callsign ?? null } }) });
@@ -93,11 +102,11 @@
       authorize(after);
       if (after.accountId !== session.accountId) fail('HEJ_AUTH_ACCOUNT_CHANGED');
       return { ok: true, accountId: session.accountId, displayName: session.discordName || session.accountId,
-        canWrite: true, models, hangar };
+        models, hangar };
     } catch (error) {
       const code = typeof error.code === 'string' && /^HEJ_[A-Z_]+$/.test(error.code) ? error.code : (error.name === 'TimeoutError' ? 'HEJ_NETWORK_TIMEOUT' :
         error instanceof SyntaxError ? 'HEJ_CONTRACT_RESPONSE' : 'HEJ_NETWORK_UNAVAILABLE');
-      return { ok: false, error: code, code, httpStatus: error.httpStatus, serverCode: error.serverCode,
+      return { ok: false, code, httpStatus: error.httpStatus, serverCode: error.serverCode,
         uncertain: writeStarted && !(error.httpStatus >= 400 && error.httpStatus < 500) };
     }
   }

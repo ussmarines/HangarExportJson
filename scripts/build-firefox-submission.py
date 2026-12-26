@@ -38,7 +38,10 @@ for locale, headings in [('fr', ['Résumé court', 'Description']), ('en', ['Sho
     for field, heading in zip(['resume', 'description'], headings):
         files[f'textes/{field}-{locale}.txt'] = section(listing, heading).encode('utf-8')
 add('textes/notes-version-fr.txt', ROOT / 'docs/publication/release-notes.md')
-add('textes/reviewer-notes-en.txt', ROOT / 'docs/publication/reviewer-notes.md')
+add('textes/notes-version-en.txt', ROOT / 'docs/publication/release-notes-en.md')
+english_notes = ROOT / 'docs/publication/reviewer-notes.md'
+assert len(english_notes.read_bytes().decode('utf-8')) <= 3000, 'English reviewer notes exceed the AMO field limit'
+add('textes/reviewer-notes-en.txt', english_notes)
 add('textes/permissions-et-donnees.md', ROOT / 'docs/publication/permission-disclosures.md')
 reviewer_notes = ROOT / 'docs/publication/reviewer-notes-fr.md'
 assert len(reviewer_notes.read_text('utf-8')) <= 3000, 'French reviewer notes exceed the AMO field limit'

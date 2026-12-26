@@ -1,4 +1,4 @@
-# English listing — 0.4.1
+# English listing — 0.5.0
 
 ## Name
 
@@ -6,25 +6,15 @@ HangarExportJson
 
 ## Short summary
 
-Export your RSI hangar as JSON. Compare and add missing vehicles to Juliet when your account has access.
+Export your RSI fleet as JSON and review additions and removals in your Juliet hangar.
 
 ## Description
 
-Export RSI hangar vehicles to a local JSON file, keeping quantities, variants and custom names. JSON download works without a Juliet account.
+Sign in to a single My Hangar tab, open the toolbar popup and scan your fleet. Download models, quantities and custom names as JSON without connecting to Juliet. Packs and included vehicles may require manual checks.
 
-Click “Export my fleet as JSON” in your RSI hangar. Collection reads the pages and requests a file download. Read failures and unrecognized entries remain visible in the report. Every export carries `complete: false`; it is not proof of a complete inventory.
+To compare, keep a signed-in Juliet tab open in the same browser. A verified RSI account and catalog and personal hangar permissions are required. Check manually that the accounts match. Review additions, select any removals individually and confirm. No removals are preselected. In-game purchases and name differences are left alone. Keep the popup open until verification finishes.
 
-Use Juliet? “Synchroniser avec Juliet” prepares a comparison with your personal hangar. You can also select an existing HangarExportJson format-2 file. Open Juliet in the same browser and sign in with an account authorized for the catalog and personal hangar. Public visitors and accounts without access receive an explicit refusal. The synchronization interface is in French.
-
-Synchronization requires a Juliet version supporting the new session and RSI-verification contract. Older deployments are not declared compatible; JSON export remains available.
-
-Review models, quantities and diagnostics before confirming additions. Only recognized missing instances are added. Name differences and ambiguous models require manual review. The extension never deletes or renames Juliet possessions. In-game purchases remain outside the comparison.
-
-Juliet access is optional and limited to juliet.sibylla.fr. After approval, only selected model IDs and custom names are sent to your own hangar. Custom names may identify you; review them before transmission. Firefox separately requests data-transmission consent. Refusing synchronization leaves local JSON export available.
-
-No advertising, telemetry or remote code. The latest report remains in session storage; only the automatic-comparison preference persists across sessions. This optional mode opens a comparison after an export and never applies additions automatically.
-
-Free and open source under the MIT License, created by ussmarines. Independent community project, not affiliated with Cloud Imperium Games. Store screenshots contain fictitious demonstration data. Desktop Firefox 148+ and Chrome 121+ are declared targets; every intermediate browser version is not individually qualified.
+Additions send model IDs and optional names to your Juliet hangar. Removals send possession IDs and versions. Firefox asks for separate consent before writing. The last 500 diagnostic events are stored locally and exportable as JSON. No telemetry.
 
 ## Links
 

@@ -43,6 +43,7 @@ class State:
         self.hangar += [self.possession(f'extra{i}', 4) for i in range(102)]
         self.hangar += [self.possession('game', 0, origin='in_game')]
         self.posts = []
+        self.deleted = []
         self.receipts = {}
         self.reads = []
         self.errors = []
@@ -97,10 +98,10 @@ class Fixture:
             def do_OPTIONS(self):
                 allowed={'content-type','x-csrf-token','idempotency-key'}
                 requested={v.strip().lower() for v in self.headers.get('Access-Control-Request-Headers','').split(',') if v.strip()}
-                if self.headers.get('Host','').split(':')[0] != API or self.headers.get('Origin') != f'https://{JULIET}' or self.headers.get('Access-Control-Request-Method') not in ('GET','POST') or not requested.issubset(allowed):
+                if self.headers.get('Host','').split(':')[0] != API or self.headers.get('Origin') != f'https://{JULIET}' or self.headers.get('Access-Control-Request-Method') not in ('GET','POST','DELETE') or not requested.issubset(allowed):
                     state.errors.append('INVALID_PREFLIGHT');self.send({'code':'CORS_REJECTED'},403);return
                 state.preflights += 1
-                self.send('',204,'text/plain',{'Access-Control-Allow-Methods':'GET, POST, OPTIONS',
+                self.send('',204,'text/plain',{'Access-Control-Allow-Methods':'GET, POST, DELETE, OPTIONS',
                     'Access-Control-Allow-Headers':', '.join(sorted(allowed))})
 
             def do_GET(self):
@@ -139,6 +140,20 @@ class Fixture:
                     for row in data:
                         if row['id'].startswith('saved-'):row['callsign']='Changed after save'
                 self.send(dict(data=data, page=dict(offset=offset,limit=limit,total=len(rows)))); return
+
+            def do_DELETE(self):
+                target=self.path.rsplit('/',1)[-1]
+                row=next((v for v in state.hangar if v['id']==target),None)
+                body=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+                if (self.path!='/api/v1/hangar/me/'+target or self.headers.get('Host','').split(':')[0]!=API
+                    or self.headers.get('Origin')!='https://'+JULIET or not state.can_write
+                    or 'native_session=synthetic' not in self.headers.get('Cookie','')
+                    or self.headers.get('x-csrf-token')!='csrf-native-only' or not self.headers.get('idempotency-key')
+                    or not row or row['origin']!='pledge' or row['ownerId']!=state.account
+                    or body!={'version':row['version']}):
+                    state.errors.append('INVALID_REMOVAL');self.send({'code':'FORBIDDEN'},403);return
+                state.deleted.append(target);state.hangar.remove(row)
+                self.send(dict(id=target,deleted=True))
 
             def do_POST(self):
                 if self.headers.get('Host','').split(':')[0] != API or self.path != '/api/v1/hangar/me' or self.headers.get('Origin') != f'https://{JULIET}':

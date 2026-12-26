@@ -1,41 +1,9 @@
-HangarExportJson 0.4.1 — Firefox 148 minimum
+HangarExportJson 0.5.0
 
-FONCTIONNEMENT
+Ouvrez un seul onglet My Hangar connecté, puis cliquez sur l’icône de HangarExportJson. Analysez votre flotte et exportez les modèles, quantités et noms en JSON. L’export fonctionne sans Juliet. Les packs et véhicules inclus peuvent nécessiter une vérification.
 
-L’extension exporte les véhicules du hangar RSI connecté vers un fichier JSON local, avec leurs quantités, variantes et noms personnalisés. Cet export fonctionne sans compte Juliet.
+Pour comparer, ouvrez Juliet dans le même navigateur avec un compte connecté, vérifié RSI et autorisé. Vérifiez manuellement que les comptes correspondent. Consultez le bilan, cochez les exemplaires à retirer et confirmez les ajouts et retraits. Aucun retrait n’est présélectionné. Les achats en jeu et les différences de nom restent inchangés. Gardez le panneau ouvert jusqu’à la fin.
 
-Une fonction facultative permet de comparer cet inventaire avec le hangar personnel Juliet et d’ajouter les exemplaires manquants après validation explicite.
+Les ajouts transmettent modèle et nom éventuel à votre hangar Juliet. Les retraits transmettent identifiant et version de la possession. Firefox demande un consentement distinct avant écriture. Le journal local conserve les 500 derniers événements et peut être exporté en JSON. Aucune télémétrie.
 
-La synchronisation Juliet est réservée aux utilisateurs connectés, vérifiés RSI et disposant des autorisations nécessaires. Elle n’est pas proposée en démonstration publique. Aucun compte de test ni environnement d’essai Juliet n’est fourni.
-
-Un visiteur public ou un compte sans autorisation reçoit un refus explicite. L’export JSON local reste disponible. L’extension ne supprime et ne renomme aucun véhicule dans Juliet.
-
-Les exports portent toujours complete: false et contiennent les diagnostics de collecte. Ils ne constituent pas une garantie d’exhaustivité du hangar.
-
-CORRECTION DU SIGNALEMENT
-
-L’affectation dynamique à innerHTML précédemment signalée dans content.js a été supprimée.
-
-La version 0.4.1 utilise Document.parseHTML(), le parseur sécurisé natif de Firefox, avec une configuration supprimant les scripts, styles, médias, cadres et autres éléments actifs. Seuls les attributs class et href sont conservés.
-
-Le document obtenu est uniquement lu pour extraire les données et la pagination. Il n’est jamais inséré dans la page affichée. Les messages de l’interface utilisent textContent.
-
-Cette modification nécessite Firefox 148 ou supérieur. Si le nettoyage sécurisé est indisponible, la collecte s’arrête avec le code SANITIZER_UNAVAILABLE.
-
-Le ZIP Firefox passe le validateur local web-ext 10.9.0 avec zéro erreur et zéro avertissement, sans exclusion de fichier ni désactivation de règle. Ce résultat ne constitue pas une acceptation par Mozilla.
-
-PERMISSIONS ET DONNÉES
-
-Les scripts RSI sont limités aux pages de hangar /account/pledges et /en/account/pledges.
-
-storage conserve le dernier export pendant la session du navigateur et la préférence de comparaison automatique.
-
-scripting permet l’exécution du client dans le contexte isolé de l’onglet Juliet choisi.
-
-L’accès à https://juliet.sibylla.fr/* est facultatif. Les requêtes utilisent la session normale du navigateur vers https://api.juliet.sibylla.fr. Aucune API de lecture des cookies n’est utilisée.
-
-Les ajouts transmettent le modèle, l’origine pledge et le nom personnalisé éventuel, après validation et consentement Firefox.
-
-Le paquet Firefox contient du JavaScript lisible, sans minification, bibliothèque tierce ou code distant. Aucune publicité, télémétrie ou transmission automatique de rapports n’est intégrée.
-
-Les captures de présentation utilisent des données fictives.
+Firefox 148 minimum. Le paquet Firefox utilise Document.parseHTML sans bibliothèque distante. Aucun accès de démonstration à Juliet n’est fourni. Les tests fournis utilisent uniquement des sessions fictives. Un refus ne bloque pas l’export local.

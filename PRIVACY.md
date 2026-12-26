@@ -1,6 +1,6 @@
 # Confidentialité / Privacy — HangarExportJson
 
-Versions concernées : 0.4.0 et 0.4.1 (traitements inchangés). Mise à jour : 9 décembre 2026. Mainteneur : ussmarines.
+Version de travail / Development version. Mainteneur : ussmarines.
 
 ## Français
 
@@ -10,11 +10,11 @@ Le téléchargement JSON fonctionne sans Juliet. L’extension n’envoie pas vo
 
 La synchronisation facultative utilise l’onglet `https://juliet.sibylla.fr` et son API fixe `https://api.juliet.sibylla.fr`. Après votre autorisation d’accès au site, elle lit votre session, le catalogue et votre hangar personnel afin de préparer la comparaison. L’identifiant du compte, le nom d’affichage, les droits et les modules activés servent à vérifier et afficher le compte utilisé. Votre session doit être connectée et autorisée. Un accès public ou insuffisant est refusé.
 
-Après votre validation du bilan, l’extension transmet à Juliet uniquement les identifiants des modèles manquants, la catégorie de hangar `pledge` et leurs noms personnalisés éventuels. Le JSON brut, ses diagnostics et les références des parents des véhicules inclus ne font pas partie des ajouts. La comparaison automatique après un export reste facultative ; elle n’autorise aucun ajout automatique.
+Après votre validation du bilan, l’extension transmet à Juliet pour les ajouts les identifiants des modèles manquants, la catégorie de hangar `pledge` et leurs noms personnalisés éventuels. Le JSON brut, ses diagnostics et les références des parents des véhicules inclus ne font pas partie des ajouts. La comparaison automatique après un export reste facultative ; elle n’autorise aucun ajout automatique.
 
 Les requêtes utilisent la session normale de l’onglet Juliet. L’extension ne vous demande aucun mot de passe, ne lit pas les cookies par une API et ne copie pas votre session dans son stockage. Le jeton de protection CSRF est utilisé uniquement dans le contexte isolé de l’onglet Juliet, sans être renvoyé au stockage de l’extension. Les services RSI et Juliet reçoivent aussi les données habituelles d’une requête réseau, notamment l’adresse IP et les en-têtes gérés par le navigateur. Leurs propres règles de conservation s’appliquent aux données qu’ils reçoivent.
 
-Le dernier export est conservé dans le stockage de session de l’extension ; il est effacé à la fin de la session du navigateur ou lors du rechargement/désinstallation de l’extension. Seule la préférence d’ouverture automatique est conservée entre sessions. Les fichiers téléchargés restent sur votre disque jusqu’à leur suppression par vos soins. Désinstaller l’extension n’efface ni ces fichiers ni les possessions déjà ajoutées dans Juliet ; gérez ces dernières depuis votre compte Juliet.
+Le dernier rapport réussi, la date et l’état de la tentative ainsi que les numéros locaux des onglets RSI sont conservés dans le stockage de session de l’extension ; ils sont effacés à la fin de la session du navigateur ou lors du rechargement/désinstallation de l’extension. Les retraits confirmés transmettent à Juliet l’identifiant et la version de chaque possession. La préférence de comparaison, la date et les compteurs d’une synchronisation interrompue et les 500 derniers événements restent en local entre sessions. Le journal JSON contient dates, version, opérations, compteurs, codes et motifs, sans inventaire ni nom de compte. Les fichiers téléchargés restent sur votre disque jusqu’à leur suppression par vos soins. Désinstaller l’extension n’efface ni ces fichiers ni les possessions déjà ajoutées dans Juliet ; gérez ces dernières depuis votre compte Juliet.
 
 Les erreurs sont affichées localement avec des codes fixes. Aucun rapport automatique n’est transmis au mainteneur. Si vous ouvrez une demande d’assistance, partagez une reproduction synthétique et les codes d’erreur, sans export personnel, cookie, jeton ou capture privée. L’extension n’utilise ni ne transfère les données pour la publicité, la revente ou une activité étrangère à l’export et à la synchronisation demandés. Son utilisation des données respecte les exigences Limited Use de la politique des données utilisateur du Chrome Web Store.
 
@@ -32,7 +32,7 @@ After explicit review approval, additions send only missing model IDs, the `pled
 
 The extension uses the selected Juliet tab’s existing session, does not ask for passwords, does not inspect cookies through an API, and does not store login credentials. The CSRF token stays in the isolated Juliet tab context. RSI and Juliet receive normal request metadata, including IP address and browser-managed headers; their own retention rules apply.
 
-The latest export stays in extension session storage until the browser session ends or the extension is reloaded/uninstalled. Only the automatic-comparison preference persists. Downloaded files remain until you delete them. Uninstalling does not delete downloaded files or possessions already added to Juliet; manage the latter through Juliet.
+The last successful scan, attempt time and status, and local RSI tab numbers stay in extension session storage until the browser session ends or the extension is reloaded/uninstalled. Confirmed removals send possession IDs and versions to Juliet. The comparison preference, interrupted sync time and counts, and last 500 events persist locally. The JSON log includes timestamps, version, operations, counts, codes and reasons without inventory or account names. Downloaded files remain until you delete them. Uninstalling does not delete downloaded files or possessions already added to Juliet; manage the latter through Juliet.
 
 Error codes are displayed locally; no automatic report is sent. Support requests should contain synthetic reproductions and error codes, never personal exports, cookies, tokens or private captures. Data is not used or transferred for advertising, resale or purposes unrelated to the requested export and synchronization. Its use complies with the Chrome Web Store User Data Policy, including Limited Use requirements.
 

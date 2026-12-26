@@ -4,7 +4,7 @@ $manifestPath = Join-Path $projectRoot 'extension/manifest.json'
 $sourceManifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
 $releaseRoot = Join-Path $projectRoot 'output/installable'
 # Explicit allowlist: never ship profiles, exports, dependencies or old build files.
-$commonFiles = @('errors.js', 'core.js', 'rsi-html.js', 'content.js', 'sync-core.js', 'juliet-client.js', 'background.js', 'sync.html', 'sync.css', 'sync.js')
+$commonFiles = @('errors.js', 'core.js', 'rsi-html.js', 'content.js', 'journal.js', 'sync-core.js', 'juliet-client.js', 'background.js', 'sync.html', 'sync.css', 'sync.js')
 $iconFiles = @('16', '32', '48', '64', '96', '128') | ForEach-Object { "icons/icon-$_.png" }
 foreach ($browserTarget in @('chrome', 'firefox')) {
     $extensionFiles = $commonFiles

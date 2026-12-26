@@ -4,11 +4,13 @@
 
 **Available in stores:** install HangarExportJson from the Chrome Web Store or Mozilla Add-ons using the links above. The [dated store status and evidence limits](docs/publication/STATUS.md) record earlier submission details. The [stable GitHub 0.4.1 release](https://github.com/ussmarines/HangarExportJson/releases/tag/v0.4.1) is published with the exact unsigned ZIPs and French release notes. The [release receipt](docs/evidence/github-release-0.4.1.json) records the verified tag, Latest status and downloaded asset hashes. The repository includes [browser-specific ZIPs](deliverables/0.4.1/README.md) and a [test guide](TESTING.md). JSON export works without Juliet. Synchronization requires a signed-in, RSI-verified Juliet session with catalog access, own-hangar read/write permissions and enabled modules; public users receive an explicit access refusal. See the [error codes (French)](docs/ERRORS.md), [privacy policy](PRIVACY.md) and [publication dossier (French)](docs/publication/README.md).
 
-Export RSI hangar vehicles as JSON, compare them with your Juliet hangar and add missing instances after review. Firefox uses its native safe HTML parser; Chrome bundles a local sanitizer fallback. Targets Firefox 148+ and Chrome 121+; other desktop Chromium browsers remain compatibility targets. [Browser evidence](docs/BROWSERS.md).
+**Local development version 0.5.0.** Download links still refer to the published version.
 
-[Firefox 0.4.1 submission guide (French)](docs/publication/FIREFOX.md): Mozilla parser warning corrected; Firefox 148 minimum.
+Export RSI hangar vehicles as JSON, compare them with your Juliet hangar and review additions and removals. Firefox uses its native safe HTML parser; Chrome bundles a local sanitizer fallback. Targets Firefox 148+ and Chrome 121+; other desktop Chromium browsers remain compatibility targets. [Browser evidence](docs/BROWSERS.md).
 
-**Juliet synchronization:** click **Synchroniser avec Juliet** in RSI, or open the extension to select an existing format-2 file. Grant optional site access to discover your connected Juliet tab. Compare quantities, unknown models, name differences and Juliet-only possessions. Automatic mode opens a comparison after each export; additions still require explicit review. [Usage guide (French)](docs/SYNCHRONISATION.md).
+[Firefox 0.5.0 submission guide (French)](docs/publication/FIREFOX.md): Mozilla parser warning corrected; Firefox 148 minimum.
+
+Open the native toolbar popup and keep Juliet signed in for comparison. Review additions and selected removals before applying. Only a fresh direct scan can enable removals. [Guide (French)](docs/SYNCHRONISATION.md).
 
 **Experimental inventory: all exports report `complete: false`.** Missing export rows never trigger automatic deletion. Native Firefox 161 and Chrome 158 synchronization tests use real permission prompts and entirely synthetic inventories. Live-account acceptance remains a separate step. [Audit and results (French)](docs/AUDIT-2026-12-03.md).
 
@@ -64,7 +66,7 @@ Open `edge://extensions`, `brave://extensions` or `vivaldi://extensions`, respec
 
 ## Use
 
-Sign in to RSI normally. In My Hangar, select **Export my fleet as JSON**. Collection starts only on this click, reads pages sequentially and requests a download named `hangar-export-YYYY-MM-DD-HH-mm-ss.json` (UTC). Keep the tab open. Select **Cancel** to stop without downloading. Browser download policies may require allowing the download.
+Keep one signed-in My Hangar tab open. In the toolbar popup choose **Analyser le hangar**, then **Exporter en JSON**. **Annuler** stops collection. Juliet is optional for exports.
 
 The export summary shows the number of vehicle instances written to JSON, without displaying unresolved-item lists. Interrupted collection is marked as partial. Diagnostic arrays remain in the JSON. Explicit non-fleet types and narrowly recognized untyped upgrade/non-fleet labels are excluded; unknown items remain unresolved. Review `warnings`, `unresolved` and `errors` in the file when investigating an export. A download request is not confirmation that the browser saved the file. No dashboard or configuration is needed.
 

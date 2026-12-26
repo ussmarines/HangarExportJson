@@ -15,7 +15,7 @@ test('comparison preserves duplicate instances, exact callsigns and included chi
   assert.equal(plan.rows[0].state, 'present');
   assert.equal(plan.rows[1].state, 'missing');
   assert.equal(plan.rows.find((r) => r.source === 'included').includedWith.length, 2);
-  assert.equal(plan.needsAcknowledgment, true);
+  assert.equal(plan.extras.length, 0);
 });
 test('in-game copies do not mask missing pledges and Juliet-only copies are retained', () => {
   const plan = sync.compare(copy(), models, [possession('game', 'm0', null, 'in_game'), possession('extra', 'other')]);
@@ -93,4 +93,37 @@ test('real Juliet adapter bounds pagination, rejects changed accounts and uses C
   assert.equal(writes[0].init.headers['idempotency-key'], 'synthetic-key');
   assert.deepEqual(JSON.parse(writes[0].init.body), { shipModelId: 'm0', origin: 'pledge', details: { callsign: 'New' } });
   assert.equal((await request('https://other.invalid', 'snapshot')).ok, false);
+});
+
+test('local download stays lossless beyond Juliet limits', () => {
+  for (const [field, limit, code] of [['customName',100,'HEJ_LIMIT_NAME'], ['model',160,'HEJ_LIMIT_MODEL']]) {
+    const data = copy(), group = data.fleet[0];
+    const target = field === 'model' ? group : group.instances[0];
+    for (const size of [limit - 1, limit, limit + 1, 200]) {
+      target[field] = 'a'.repeat(size);
+      assert.equal(sync.validate(data, true), data);
+      if (size > limit) assert.throws(() => sync.validate(data), {code});
+      else sync.validate(data);
+    }
+    target[field] = 'a'.repeat(201);
+    assert.throws(() => sync.validate(data,true));
+  }
+  const data = copy(); data.fleet = data.fleet.slice(0,1);
+  const group = data.fleet[0];
+  for (const quantity of [999,1000,1001]) {
+    group.quantity = quantity;
+    group.instances = Array(quantity).fill(group.instances[0]);
+    assert.equal(sync.validate(data,true),data);
+    if (quantity > 1000) assert.throws(() => sync.validate(data), {code:'HEJ_LIMIT_ROWS'});
+    else sync.validate(data);
+  }
+  const big = copy();
+  big.warnings = [''];
+  const overhead = Buffer.byteLength(JSON.stringify(big));
+  for (const delta of [-1,0,1]) {
+    big.warnings[0] = 'x'.repeat(sync.MAX_BYTES-overhead+delta);
+    sync.validate(big,true);
+    if (delta > 0) assert.throws(() => sync.validate(big), {code:'HEJ_LIMIT_BYTES'});
+    else sync.validate(big);
+  }
 });

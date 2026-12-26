@@ -25,11 +25,11 @@ def write_zip(target, entries):
         assert set(archive.namelist()) == set(entries)
         assert all(archive.read(name) == data for name, data in entries.items())
 
-# Only repository files, including intended new files; never output or profiles.
-names = subprocess.check_output(['git', 'ls-files', '-c', '-o', '--exclude-standard', '-z'], cwd=ROOT).decode().split('\0')
+# Only tracked files, never local output or profiles.
+names = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
 root_files = {'README.md', 'README.fr.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', 'PRIVACY.md', 'TESTING.md', 'package.json', 'package-lock.json'}
 source_roots = {'extension', 'scripts', 'tests', 'contracts', 'docs', 'assets', 'deliverables'}
-suffixes = {'.md', '.js', '.cjs', '.mjs', '.py', '.ps1', '.json', '.svg', '.png', '.txt'}
+suffixes = {'.md', '.html', '.css', '.js', '.cjs', '.mjs', '.py', '.ps1', '.json', '.svg', '.png', '.txt'}
 sources = {}
 for name in sorted(set(filter(None, names))):
     relative = pathlib.PurePosixPath(name)
@@ -57,6 +57,7 @@ for browser in ('chrome', 'firefox'):
             relative = pathlib.PurePosixPath(entry)
             assert not relative.is_absolute() and '..' not in relative.parts and '\\' not in entry
             expected = ROOT / ('LICENSE' if entry == 'LICENSE' else 'extension/' + entry)
+            assert 'extension/' + entry in sources or entry == 'LICENSE', entry
             if entry != 'manifest.json':
                 assert package.read(entry) == expected.read_bytes(), entry
     files[name] = archive.read_bytes()
@@ -64,8 +65,13 @@ for browser in ('chrome', 'firefox'):
 files[source_zip.name] = source_zip.read_bytes()
 files['PRIVACY.md'] = (ROOT / 'PRIVACY.md').read_bytes()
 for source in sorted((ROOT / 'docs/publication').glob('*.md')):
+    assert source.relative_to(ROOT).as_posix() in sources, source
     files['submission/' + source.name] = source.read_bytes()
+screens = json.loads((ROOT / 'assets/store/screenshots.json').read_text('utf-8'))
+assert screens['version'] == VERSION and screens['synthetic'] and not screens['realAccounts']
+assert set(screens['screenshots']) == {k+'-1280x800.png' for k in ('export','comparison','access-denied')}
 for source in sorted((ROOT / 'assets/store').iterdir()):
+    assert source.relative_to(ROOT).as_posix() in sources, source
     if source.suffix not in ('.png', '.json'):
         continue
     data = source.read_bytes()

@@ -1,29 +1,33 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Synchroniser avec Juliet · HangarExportJson</title><link rel="stylesheet" href="sync.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mon hangar · HangarExportJson</title><link rel="stylesheet" href="sync.css"></head>
 <body><main>
-  <header><p>HangarExportJson</p><h1>Synchroniser avec Juliet</h1><p>Comparez votre export RSI avec votre hangar Juliet, puis ajoutez les exemplaires manquants.</p></header>
-  <section aria-labelledby="source-title"><h2 id="source-title">Votre hangar RSI</h2>
-    <p>Exportez depuis le hangar RSI avec « Synchroniser avec Juliet », ou choisissez un fichier JSON existant.</p>
-    <label for="file">Fichier HangarExportJson (format 2, 2 Mio maximum)</label><input id="file" type="file" accept=".json,application/json">
-    <p id="source">Aucun export chargé.</p>
-    <label class="check"><input id="automatic" type="checkbox"> Ouvrir automatiquement la comparaison après chaque export RSI</label>
-    <p class="muted">La collecte démarre à votre clic dans RSI. Le dernier export reste en mémoire jusqu’à la fermeture du navigateur.</p>
-  </section>
-  <section aria-labelledby="juliet-title"><h2 id="juliet-title">Votre compte Juliet</h2>
-    <p>La synchronisation est réservée aux comptes connectés à Juliet et autorisés à utiliser le catalogue et leur hangar. Un accès public ou insuffisant est refusé. L’export JSON reste accessible sans Juliet.</p>
-    <button id="connect">Détecter mon onglet Juliet</button>
-    <label for="tab">Onglet Juliet à utiliser</label><select id="tab" disabled><option value="">Connectez Juliet pour afficher les onglets</option></select>
-    <button id="compare" disabled>Comparer les hangars</button>
-  </section>
-  <p id="status" role="status" aria-live="polite">Prêt à comparer.</p>
-  <section id="review" hidden aria-labelledby="review-title"><h2 id="review-title">Résultat de la comparaison</h2>
-    <p id="identity"></p><p id="summary"></p>
-    <p>Les véhicules achetés en jeu restent hors comparaison. Un écart de nom demande une vérification dans Juliet. Les véhicules absents de l’export ne sont jamais supprimés automatiquement.</p>
-    <details><summary>Diagnostics de la collecte RSI</summary><pre id="diagnostics"></pre></details>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Exemplaires RSI et correspondances Juliet, tableau défilant"><table><caption>Exemplaires RSI et correspondances Juliet</caption><thead><tr><th scope="col">Modèle</th><th scope="col">Nom</th><th scope="col">Origine RSI</th><th scope="col">Comparaison</th></tr></thead><tbody id="rows"></tbody></table></div>
-    <details id="extras"><summary id="extras-title"></summary><ul id="extra-rows"></ul></details>
-    <label class="check"><input id="ack" type="checkbox"> J’ai vérifié les modèles et les diagnostics ; j’accepte l’ajout des seuls exemplaires manquants de cet export potentiellement incomplet.</label>
-    <button id="apply" disabled>Synchroniser les exemplaires manquants</button>
-  </section>
-</main><script src="errors.js"></script><script src="sync-core.js"></script><script src="juliet-client.js"></script><script src="sync.js"></script></body></html>
+<header><img src="icons/icon-48.png" width="44" height="44" alt=""><div><small>HangarExportJson</small><h1>Mon hangar</h1></div>
+
+<nav aria-label="Vues"><button id="home" aria-pressed="true">Hangar</button><button id="results" aria-pressed="false" disabled>Bilan</button><button id="journal" aria-pressed="false">Journal</button></nav></header>
+<div id="workspace">
+<section id="log" hidden><div class="line"><h2>Journal local</h2><button id="saveLog">Exporter en JSON</button></div>
+<p>500 derniers événements sur ce navigateur. Aucun inventaire ni identifiant de compte.</p>
+<div class="actions"><input id="search" type="search" aria-label="Rechercher dans le journal" placeholder="Rechercher un code, une opération…"><select id="level" aria-label="Niveau"><option value="">Tous les niveaux</option><option value="error">Erreurs</option><option value="warning">Avertissements</option><option value="info">Informations</option></select></div><ol id="events"></ol></section>
+<div id="overview"><div class="line"><h2><span class="step">01</span>Hangar RSI</h2><a href="https://robertsspaceindustries.com/en/account/pledges" target="_blank" rel="noopener noreferrer">Ouvrir RSI ↗</a></div>
+<p>Gardez un seul onglet My Hangar ouvert et connecté. Juliet est facultatif pour l’export.</p>
+<div class="actions"><button id="scan" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5 M4 12h16"/></svg>Analyser le hangar</button><button id="cancel" hidden>Annuler</button>
+<button id="download" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Exporter en JSON</button></div>
+<p id="attempt" hidden></p><button id="recover" hidden>Reprendre le dernier inventaire réussi</button><p id="source">Aucun inventaire chargé.</p>
+<section><div class="line"><h2 ><span class="step">02</span>Synchronisation Juliet</h2><a href="https://juliet.sibylla.fr/" target="_blank" rel="noopener noreferrer">Ouvrir Juliet ↗</a></div>
+<p>Ouvrez Juliet et connectez-vous au compte à mettre à jour.</p>
+<div class="actions"><button id="connect"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Détecter Juliet</button><select aria-label="Onglet Juliet" id="tab" disabled><option value="">Aucun onglet sélectionné</option></select><button id="compare" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>Comparer</button></div>
+<label><input id="automatic" type="checkbox"> Comparer automatiquement après analyse</label>
+</section></div>
+<p id="status" role="status" aria-live="polite">Lancez l’analyse pour obtenir le détail de votre flotte.</p>
+<section id="review" hidden><h2 id="identity"></h2><p id="summary"></p>
+<details id="extras"><summary id="extras-title"></summary><p id="policy"></p><ul id="extra-rows"></ul></details>
+<p>Les achats en jeu et les différences de nom restent inchangés.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Comparaison par exemplaire"><table><thead><tr><th>Modèle</th><th>Nom</th><th>Origine RSI</th><th>État</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>Diagnostics de la collecte RSI</summary><pre id="diagnostics"></pre></details>
+<div class="approval"><p>Vérifiez les comptes manuellement. Gardez le panneau ouvert jusqu’à la fin.</p>
+<label><input id="ack"  type="checkbox"><span id="confirmation"></span></label>
+<button class="primary" id="apply" disabled>Synchroniser</button></div>
+</section>
+<p id="interrupted" role="alert" hidden></p><p id="storageError" role="alert" hidden>HEJ_STORAGE_UNAVAILABLE · Stockage local indisponible.</p>
+</div></main><script src="errors.js"></script><script src="journal.js"></script><script src="sync-core.js"></script><script src="juliet-client.js"></script><script src="sync.js"></script></body></html>
